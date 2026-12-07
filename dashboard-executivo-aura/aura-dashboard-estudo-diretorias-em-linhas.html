@@ -388,12 +388,23 @@ body .recent table>tbody>tr>td.project-row-action>.rdicon{position:absolute;righ
 .project-table-frame::after{right:0;background:linear-gradient(to left,rgba(30,48,70,.09),transparent)}
 .project-table-frame[data-can-scroll-left]::before,.project-table-frame[data-can-scroll-right]::after{opacity:1}
 #project-table-viewport:focus-visible{outline:2px solid var(--item-focus);outline-offset:-2px}
-@media(min-width:1366px){
- #project-table-viewport>table>thead>tr>th:nth-child(2){width:12%}
- #project-table-viewport>table>thead>tr>th:nth-child(3){width:13%}
- #project-table-viewport>table>tbody>tr>td:is(:nth-child(2),:nth-child(3))>.txt{
-  max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;
- }
+#project-table-viewport{
+ container-type:inline-size;
+ --project-vp-min:148px;
+ --project-directory-min:160px;
+ /* At 1366px, the table has 1240px after the sidebar and page gutters. */
+ --project-column-room:max(0px,100cqi - 1240px);
+}
+#project-table-viewport>table>thead>tr>th:nth-child(2){
+ min-width:var(--project-vp-min);
+ width:min(240px,calc(var(--project-vp-min) + .72 * var(--project-column-room)));
+}
+#project-table-viewport>table>thead>tr>th:nth-child(3){
+ min-width:var(--project-directory-min);
+ width:min(190px,calc(var(--project-directory-min) + .24 * var(--project-column-room)));
+}
+#project-table-viewport>table>tbody>tr>td:is(:nth-child(2),:nth-child(3))>.txt{
+ max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;
 }
 </style><style id="cost-table-alignment-styles">
 /* Center cost headings independently of inline font baselines. */
