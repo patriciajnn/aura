@@ -1329,6 +1329,7 @@ function prepareStickyTableHeaders(){
       row.deleteCell(2);
       row.deleteCell(1);
     }
+    projectTable.tHead.rows[0].cells[2].querySelector('br').remove();
   }
   options(vp,areas.map(a=>a.vp),'Todas as VPs');
   const fillDirs=()=>{
