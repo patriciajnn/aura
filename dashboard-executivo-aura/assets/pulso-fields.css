@@ -5659,6 +5659,11 @@ body[data-report-view="diretor"] .overview > .panel .tools table tr > :nth-child
 body[data-report-view="diretor"] #project-table-viewport:not([data-paginated]) {
   min-height:var(--project-five-row-height,0px)
 }
+#project-table-viewport th.project-management { width:clamp(148px,18cqi,220px) }
+.recent .project-management .txt { font-size:14px; white-space:normal }
+@container (min-width:1100px) {
+  body[data-report-view="diretor"] #project-table-viewport>table th:nth-last-child(4) { min-width:160px }
+}
 #dashboard-filters{
   --area-filter-width:clamp(145px,14vw,225px);
   --period-filter-width:clamp(190px,14vw,225px);
@@ -5795,12 +5800,11 @@ input::placeholder,textarea::placeholder{font-family:inherit}
 #project-table-viewport>table>tbody>tr>td{padding-block:12px}
 #projetos .project-name-cell{position:relative}
 .project-alert-indicator{position:absolute;inset-inline-start:var(--project-row-inset);inset-block-start:10px}
-.project-alert-trigger{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--color-fill-warning-default);color:var(--color-text-warning-default)}
-.project-alert-trigger:hover{background:var(--color-fill-warning-alternative)}
-.project-alert-trigger:active{background:var(--color-border-warning-alternative)}
-.project-alert-trigger:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.project-alert-trigger>.rdicon-warning{font:normal 18px/1 AuraPulsoIcons}
-.project-alert-trigger>.rdicon-warning::before{content:"\ea32"}
+.project-alert-trigger{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:#c44700}
+.project-alert-trigger:hover,.project-alert-trigger:active{background:transparent;color:#913500}
+.project-alert-trigger:focus-visible{outline:2px solid #006f83;outline-offset:2px}
+.project-alert-trigger>.rdicon-warning{font:normal 20px/1 AuraPulsoIcons}
+.project-alert-trigger>.rdicon-warning::before{content:"\ea15"}
 .project-alert-details{display:grid;gap:8px;margin-bottom:24px}
 .project-alert-details p+p{margin-block-start:var(--spacing-stack-onepulse)}
 .project-alert-tooltip-list{margin:2px 0 0;padding-inline-start:14px;list-style:disc}
