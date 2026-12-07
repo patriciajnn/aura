@@ -257,6 +257,7 @@ function showWelcomeOptions({instant = false, confirmation} = {}) {
   const welcome = document.querySelector('#welcome');
   const original = document.querySelector('#welcome-message').closest('.reply');
   const message = original.cloneNode(true);
+  message.hidden = false;
   const prompt = message.querySelector('p');
   prompt.removeAttribute('id');
   prompt.tabIndex = -1;
@@ -388,6 +389,19 @@ messageForm.addEventListener('submit', event => {
   if (!infoTopics.hidden) {
     showInfoAnswer(request, topic?.dataset);
     return;
+  }
+
+  const wantsToResume = /^(quero )?(continuar de onde paramos|retomar o projeto)\b/.test(normalized);
+  const wantsOtherOptions = /^(quero )?(fazer outra coisa|ver opcoes do menu principal)\b/.test(normalized);
+  if (wantsToResume || wantsOtherOptions) {
+    const action = wantsToResume ? 'resume' : 'welcome';
+    const returningButton = document.querySelector(
+      ':is(#returning-welcome, #returning-summary):not([hidden]) button[data-menu-action="' + action + '"]:enabled'
+    );
+    if (returningButton) {
+      returningButton.click();
+      return;
+    }
   }
 
   const release = /\b(projeto pronto|pronto para uso|liberar|liberacao|avaliar|avaliacao|aprovar|aprovacao)\b/;

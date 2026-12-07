@@ -59,6 +59,28 @@
     <h1 class="page-title">Aura Responde</h1>
 <section class="chat" aria-label="Prévia da conversa">
 <div class="history" id="welcome">
+  <article class="reply" id="returning-welcome" aria-label="Aura" hidden>
+    <span class="avatar" aria-hidden="true">✧</span>
+    <div class="bubble">
+      <p>Que bom ter você de volta!</p>
+      <p>Quer continuar de onde paramos ou fazer outra coisa hoje?</p>
+    </div>
+    <div class="shortcuts choice-cards" data-menu-options>
+      <button type="button" data-menu-action="resume"><strong>Continuar de onde paramos</strong><small>Relembre o projeto da última conversa.</small></button>
+      <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Veja as opções de cadastro, liberação para uso e consulta sobre IA.</small></button>
+    </div>
+  </article>
+  <article class="reply" id="returning-summary" aria-label="Aura" hidden>
+    <span class="avatar" aria-hidden="true">✧</span>
+    <div class="bubble" tabindex="-1">
+      <p id="returning-summary-text"></p>
+      <p>Se o projeto já estiver pronto, posso ajudar você a solicitar a liberação para uso.</p>
+    </div>
+    <div class="shortcuts choice-cards" data-menu-options>
+      <button type="button" data-menu-action="resume-evaluation"><strong>Solicitar liberação para uso</strong><small>Revise os dados desse projeto e siga para a avaliação.</small></button>
+      <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Veja as outras opções do menu principal.</small></button>
+    </div>
+  </article>
   <article class="reply" aria-label="Aura">
     <span class="avatar" aria-hidden="true">✧</span>
     <p class="bubble" id="welcome-message"></p>

@@ -26,6 +26,10 @@
     projects.set('INI-1037', {title: 'Atas e ações de reuniões no Teams', description: 'Preparar atas com decisões e responsáveis.', tools: ['Microsoft 365 Copilot']});
     projects.set('INI-1040', {title: 'Resumo de reuniões operacionais', description: 'Resumir os próximos passos das reuniões.', tools: []});
   }
+  const previousConversation = scenario === 'pendentes' ? {
+    projectCode: 'INI-1037',
+    goal: 'registrar as decisões das reuniões e quem ficou responsável por cada tarefa'
+  } : null;
   function updateWelcome() {
     const pending = [...projects.values()].filter(project => !project.approved && !project.inReview).length;
     const message = el('welcome-message');
@@ -45,6 +49,10 @@
     }
   }
   updateWelcome();
+  if (previousConversation) {
+    el('welcome-message').closest('.reply').hidden = true;
+    el('returning-welcome').hidden = false;
+  }
   let position = -1;
   let code = '';
   let loaded;
@@ -101,7 +109,7 @@
     show(nextStep, {firstMessage});
   }
 
-  function start(resumeCode, firstMessage) {
+  function start(resumeCode, firstMessage, resumeStep) {
     form.reset();
     position = -1;
     form.hidden = false;
@@ -123,7 +131,7 @@
       addProjectButton(details, () => selectProject(id));
     }
     if (resumeCode && projects.has(resumeCode) && !projects.get(resumeCode).approved && !projects.get(resumeCode).inReview) {
-      selectProject(resumeCode, 2, firstMessage);
+      selectProject(resumeCode, resumeStep, firstMessage);
       return;
     }
     if (!list.children.length) {
@@ -300,7 +308,7 @@
     move(1);
   });
   el('eval-back').onclick = () => edit ? returnToReview(true) : move(-1);
-  function openFlow(flow, {forRelease = false, resumeCode, keepCurrentHistory = true, completed = false, confirmation} = {}) {
+  function openFlow(flow, {forRelease = false, resumeCode, resumeStep = 2, keepCurrentHistory = true, completed = false, confirmation} = {}) {
     const welcome = el('welcome');
     const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
     if (active && keepCurrentHistory) {
@@ -315,7 +323,7 @@
     for (const id of ['registration', 'evaluation']) el(id).hidden = id !== flow;
     if (flow !== 'welcome') welcome.append(el(flow));
     syncMessageComposer();
-    if (flow === 'evaluation') start(resumeCode, confirmation);
+    if (flow === 'evaluation') start(resumeCode, confirmation, resumeStep);
     if (flow === 'registration') startRegistration(forRelease);
     if (flow === 'welcome') {
       updateWelcome();
@@ -329,6 +337,32 @@
       openFlow('welcome', {completed: true});
     }
   });
-  document.addEventListener('aura:open-flow', event => openFlow(event.detail));
+  document.addEventListener('aura:open-flow', event => {
+    const flow = event.detail;
+    if (flow !== 'resume' && flow !== 'resume-evaluation') {
+      openFlow(flow);
+      return;
+    }
+    const project = projects.get(previousConversation?.projectCode);
+    if (!project || project.approved || project.inReview) {
+      openFlow('welcome');
+      return;
+    }
+    const {projectCode, goal} = previousConversation;
+    if (flow === 'resume-evaluation') {
+      openFlow('evaluation', {resumeCode: projectCode, resumeStep: 1});
+      return;
+    }
+    const summary = el('returning-summary');
+    el('returning-summary-text').replaceChildren(
+      'Na última conversa, você cadastrou ',
+      projectReference(project.title, projectCode),
+      ' para ' + goal + '.'
+    );
+    resetChoices(summary.querySelector('[data-menu-options]'));
+    el('welcome').append(summary);
+    summary.hidden = false;
+    revealChatMessage(summary, summary.querySelector('.bubble'), {alignTop: true});
+  });
   el('switch-flow').onclick = () => openFlow('welcome');
 })();
