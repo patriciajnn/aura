@@ -61,8 +61,8 @@ function startRegistration(forRelease = false) {
   registrationForRelease = forRelease;
   for (const entry of document.querySelectorAll('#registration > [data-registration-history]')) entry.remove();
   document.querySelector('#project-start-prompt').textContent = forRelease
-    ? 'Descreva o que o seu projeto faz.'
-    : 'Descreva o projeto que você tem em mente. Pode começar com uma ideia inicial.';
+    ? 'Me conte o que seu projeto faz.'
+    : 'Me conte sobre o projeto que você tem em mente. Pode começar com uma ideia inicial.';
   document.querySelector('#back-to-similar-projects').hidden = forRelease;
   registrationCode = undefined;
   document.querySelector('#similar-projects-intro').textContent = 'Encontrei 3 projetos parecidos com o seu.';
@@ -105,7 +105,7 @@ function showStep(step, tools = '', firstMessage) {
 
   if (step === 'results') resetChoices(resultActions);
   if (returningToProjects) {
-    document.querySelector('#similar-projects-intro').textContent = 'Aqui estão os projetos parecidos para você consultar de novo.';
+    document.querySelector('#similar-projects-intro').textContent = 'Trouxe de volta os projetos parecidos para você consultar.';
   }
   licenseActions.hidden = !offerLicenses;
   document.querySelector('#review-title').textContent = title;
@@ -221,7 +221,7 @@ licenseForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const selected = new FormData(licenseForm).getAll('tool');
   if (!selected.length) {
-    toolFeedback.textContent = 'Marque pelo menos uma ferramenta para enviar o pedido.';
+    toolFeedback.textContent = 'Para eu abrir o pedido, selecione pelo menos uma ferramenta.';
     licenseForm.elements.tool[0].focus();
     return;
   }
@@ -322,7 +322,7 @@ function showInfoAnswer(question, topic) {
   }
   document.querySelector('#info-question-echo').textContent = question;
   document.querySelector('#info-answer-text').textContent = topic?.answer
-    || 'Ainda não tenho uma resposta para essa pergunta. Você pode escolher um dos temas acima ou perguntar de outra forma.';
+    || 'Ainda não tenho uma resposta para essa pergunta. Posso ajudar com um dos temas acima. Você também pode escrever a pergunta de outro jeito.';
   const learnMore = document.querySelector('#info-learn-more');
   learnMore.hidden = !topic;
   if (topic) {
@@ -406,7 +406,7 @@ messageForm.addEventListener('submit', event => {
     if (topic) showInfoAnswer(request, topic.dataset);
   } else {
     messageInput.value = request;
-    messageFeedback.textContent = 'Você quer cadastrar um projeto, solicitar liberação para uso ou consultar informações sobre IA?';
+    messageFeedback.textContent = 'Posso ajudar você a cadastrar um projeto, solicitar liberação para uso ou consultar informações sobre IA. O que você quer fazer?';
     messageInput.focus();
   }
 });

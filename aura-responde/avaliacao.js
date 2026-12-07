@@ -10,7 +10,7 @@
     audience: 'Público do projeto',
     data: 'Uso de informações de planilhas, arquivos ou sistemas',
     types: 'Tipos de informação',
-    outside: 'Uso fora do ambiente controlado pela RD',
+    outside: 'Uso fora do ambiente controlado pela RD Saúde',
     human: 'Recomendações ou decisões sem revisão humana',
     legal: 'Obrigação legal ou do setor'
   };
@@ -35,13 +35,13 @@
     if (pending) {
       registrationButton.before(releaseButton);
       const count = pending === 1 ? '1 projeto cadastrado' : pending + ' projetos cadastrados';
-      message.textContent = 'Você tem ' + count + ' com opção de solicitar liberação para uso. Se algum já está pronto, você pode começar por ele.';
+      message.textContent = 'Encontrei ' + count + ' com opção de solicitar liberação para uso. Se algum já está pronto, posso ajudar você a começar por ele.';
     } else if (!projects.size) {
-      message.textContent = 'Olá! Sou a Aura, assistente da área de IA da RD. O que você gostaria de fazer?';
+      message.textContent = 'Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?';
     } else if ([...projects.values()].every(project => project.approved)) {
-      message.textContent = 'Seus projetos cadastrados já estão liberados para uso. O que você gostaria de fazer?';
+      message.textContent = 'Vi que seus projetos cadastrados já estão liberados para uso. Como posso ajudar agora?';
     } else {
-      message.textContent = 'Você tem projeto em análise pelo Comitê de IA. O que você gostaria de fazer?';
+      message.textContent = 'Vi que você tem projeto em análise pelo Comitê de IA. Como posso ajudar agora?';
     }
   }
   updateWelcome();
@@ -95,8 +95,8 @@
       el('additional-tools').value = '';
       for (const input of form.querySelectorAll('[name=used]')) input.checked = project.tools.includes(input.value);
       el('used-hint').textContent = project.tools.length
-        ? 'As ferramentas para as quais você pediu licença já estão marcadas. Ajuste a lista para mostrar o que você realmente usou.'
-        : 'Marque as ferramentas que você usou. Inclua também ferramentas fora do catálogo.';
+        ? 'Deixei marcadas as ferramentas para as quais você pediu licença. Ajuste a lista para incluir só as que você usou no projeto.'
+        : 'Quero registrar as ferramentas que você usou. Se alguma estiver fora do catálogo, inclua o nome dela também.';
     }
     show(nextStep, {firstMessage});
   }
@@ -249,9 +249,9 @@
     const setOutcome = (status, message, approved) => {
       status.textContent = approved ? 'Projeto liberado para uso' : 'Projeto encaminhado ao Comitê de IA';
       message.replaceChildren(
-        approved ? 'A avaliação foi concluída. Você já pode disponibilizar ' : 'Aguarde a análise de ',
+        approved ? 'Recebi a confirmação de que você já pode disponibilizar ' : 'Encaminhei ',
         projectReference(projectName, projectCode),
-        approved ? ' para o público informado.' : ' antes de disponibilizá-lo. O Comitê de IA entrará em contato com você.'
+        approved ? ' para o público informado.' : ' para análise. Aguarde o contato do Comitê de IA antes de disponibilizar o projeto.'
       );
       projects.get(projectCode).approved = approved;
       projects.get(projectCode).inReview = !approved;
@@ -277,7 +277,7 @@
       for (const input of [el('eval-title'), el('eval-description')]) input.value = input.value.trim();
       if (!form.reportValidity()) return;
     } else if (key !== 'review' && !(key === 'tools' ? toolsUsed().length : selection.length)) {
-      el('eval-error').textContent = key === 'tools' ? 'Selecione uma ferramenta ou escreva o nome da que você usou.' : 'Escolha uma resposta para continuar.';
+      el('eval-error').textContent = key === 'tools' ? 'Para eu registrar as ferramentas, selecione uma opção ou escreva o nome da que você usou.' : 'Para eu continuar, preciso que você escolha uma resposta.';
       return;
     }
     if (key === 'review') {
