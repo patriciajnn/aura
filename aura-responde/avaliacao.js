@@ -29,7 +29,6 @@
   const pendingProjects = () => [...projects].filter(([, project]) => !project.approved && !project.inReview);
   const projectCount = count => count + (count === 1 ? ' projeto cadastrado' : ' projetos cadastrados');
   const chooseProjectCopy = {
-    prompt: el('choose-project-prompt').textContent,
     context: el('choose-project-context').textContent,
     hint: el('choose-project-hint').textContent
   };
@@ -126,12 +125,11 @@
     const list = el('pending-projects');
     list.replaceChildren();
     const pending = pendingProjects();
-    el('choose-project-prompt').textContent = returning ? 'Qual projeto você quer revisar?' : chooseProjectCopy.prompt;
     el('choose-project-context').textContent = returning
       ? 'Na última conversa, ficou pendente pedir a avaliação de ' + projectCount(pending.length) + '.'
       : chooseProjectCopy.context;
     el('choose-project-hint').textContent = returning
-      ? 'Escolha um projeto pronto para conferir os dados. A avaliação é feita um projeto por vez.'
+      ? 'A avaliação é feita um projeto por vez.'
       : chooseProjectCopy.hint;
     for (const [id, project] of pending) {
       const details = document.createElement('span');
