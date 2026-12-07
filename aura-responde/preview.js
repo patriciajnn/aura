@@ -67,8 +67,7 @@ function startRegistration(forRelease = false) {
   registrationCode = undefined;
   document.querySelector('#similar-projects-intro').textContent = 'Encontrei 3 projetos parecidos com o seu.';
   title = 'Organização das decisões das reuniões';
-  description = ['#project-description-message p', '#project-detail-message p']
-    .map(selector => document.querySelector(selector).textContent).join('\n\n');
+  description = document.querySelector('#project-description-message p').textContent;
   licenseForm.reset();
   toolFeedback.textContent = '';
   showStep(forRelease ? 'review' : 'results', '', document.querySelector('[data-panel="describe"]'));
