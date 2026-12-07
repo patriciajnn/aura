@@ -245,7 +245,17 @@ body{--item-hover:#edf2f7;--item-pressed:#dbe7f5;--item-selected:#e5edf7;--item-
 @media(prefers-reduced-motion:reduce){.user-account-chevron{transition:none}}
 </style><style id="directory-rows-study">
 /* Separate study: one directory per row, sharing the VP indicators. */
-.vp-workbench.directory-layout-study{container:director-study / inline-size;--vp-registered-width:172px;--vp-production-width:180px;--vp-agents-width:138px;--vp-cost-width:188px;--vp-metric-tracks:var(--vp-registered-width) var(--vp-production-width) var(--vp-agents-width) var(--vp-cost-width);--vp-action-width:56px;--vp-value-padding:16px;--directory-columns:minmax(144px,1fr) var(--vp-metric-tracks) calc(var(--vp-action-width) - 16px);--directory-row-min:calc(170px + var(--vp-registered-width) + var(--vp-production-width) + var(--vp-agents-width) + var(--vp-cost-width) + var(--vp-action-width))}
+.vp-workbench.directory-layout-study{
+ container:director-study / inline-size;
+ --directory-name-min:250px;
+ --vp-registered-width:172px;
+ --vp-production-width:180px;
+ --vp-agents-width:138px;
+ --vp-cost-width:188px;
+ --vp-action-width:56px;
+ --vp-value-padding:16px;
+ --directory-row-min:calc(var(--directory-name-min) + var(--vp-registered-width) + var(--vp-production-width) + var(--vp-agents-width) + var(--vp-cost-width) + var(--vp-action-width));
+}
 .directory-layout-study .vp-comparison-table .vp-metric-col:nth-child(2){width:var(--vp-registered-width)}
 .directory-layout-study .vp-comparison-table .vp-metric-col:nth-child(3){width:var(--vp-production-width)}
 .directory-layout-study .vp-comparison-table .vp-metric-col:nth-child(4){width:var(--vp-agents-width)}
@@ -301,7 +311,12 @@ body>aside{transition:width var(--sidebar-motion),padding-left var(--sidebar-mot
 @media(prefers-reduced-motion:reduce){body>aside{transition:none}}
 </style><style id="directory-hierarchy-study">
 /* Place directory indicators directly under their corresponding VP columns. */
-.vp-workbench.directory-layout-study{--directory-hit-inset:calc(var(--table-side-padding) - 8px);--directory-columns:minmax(0,1fr) var(--vp-metric-tracks) calc(var(--vp-action-width) - var(--directory-hit-inset))}
+.vp-workbench.directory-layout-study{--directory-hit-inset:calc(var(--table-side-padding) - 8px)}
+.directory-layout-study .vp-comparison-table{
+ --vp-metric-tracks:var(--vp-registered-width) var(--vp-production-width) var(--vp-agents-width) var(--vp-cost-width);
+ --directory-name-track-min:calc(var(--directory-name-min) + var(--vp-value-padding) + var(--table-side-padding) - var(--directory-hit-inset));
+ --directory-columns:minmax(var(--directory-name-track-min),1fr) var(--vp-metric-tracks) calc(var(--vp-action-width) - var(--directory-hit-inset));
+}
 .vp-workbench.directory-layout-study .vpbody{grid-template-columns:1fr;gap:8px;padding:8px 0 16px;background:transparent}
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage{background:#f0f5fb}
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before{z-index:2}
@@ -358,7 +373,7 @@ body .recent table>tbody>tr>td.project-row-action>.rdicon{position:absolute;righ
 .vp-workbench.directory-layout-study .director .directory-trigger{height:52px;min-height:52px;padding-top:7px;padding-bottom:7px}
 .vp-workbench.directory-layout-study .director .directory-trigger:last-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#cbd7e4;pointer-events:none}
 .vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,#directory-sidesheet .directory-consumption-table>thead>tr>th{height:52px!important}
-@media(min-width:1024px){
+@container director-study (width >= 1200px){
  .vp-workbench.directory-layout-study .vpbody{grid-template-columns:minmax(340px,calc(26% + 32px)) minmax(0,1fr);column-gap:calc(24px - var(--directory-hit-inset));align-items:start;padding-top:16px;padding-bottom:16px}
  .vp-workbench.directory-layout-study .vpbody>.director{grid-column:2;grid-row:1}
  .vp-workbench.directory-layout-study .vpbody>.vp-consumption{grid-column:1;grid-row:1;padding-right:0}
@@ -472,19 +487,14 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos>.tablewrap>table>tbody>tr>td:nth-child(n+5):nth-child(-n+7){padding-inline-end:calc(12px + var(--sort-arrow-space))}
 .vp-comparison-table>tbody>.vp-compare-row>td.vp-money:nth-child(5){padding-inline-end:calc(var(--vp-metric-inset) + var(--sort-arrow-space))!important}
 .vp-workbench.directory-layout-study .director .directory-study-stat[data-indicator="cost"]{padding-inline-end:calc(var(--vp-metric-inset) + var(--sort-arrow-space))}
-@container director-study (width < 1220px){
+@container director-study (width < 1480px){
  .vp-comparison-table{
   --vp-registered-width:124px;
   --vp-production-width:122px;
   --vp-agents-width:104px;
   --vp-cost-width:124px;
-  --vp-metric-tracks:var(--vp-registered-width) var(--vp-production-width) var(--vp-agents-width) var(--vp-cost-width);
-  --directory-columns:minmax(0,1fr) var(--vp-metric-tracks) calc(var(--vp-action-width) - var(--directory-hit-inset));
  }
  .vp-comparison-table>thead .table-sort-button>.txt{flex:0 1 auto;white-space:normal;text-wrap:balance}
- @media(min-width:1024px){
-  .vp-comparison-table{min-width:1000px}
- }
 }
 </style><style>#projetos>.tablewrap[data-paginated]{min-height:var(--project-page-height,0px)}</style><style>
 #project-restore-sort{order:2;display:none;padding:6px 8px;border:0;border-radius:4px;background:transparent;color:#006f83;font:600 12px/1.4 "RD Modern",sans-serif}
