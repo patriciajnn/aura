@@ -5634,20 +5634,20 @@ body[data-report-view="diretor"] .overview > :is(.panel,#ferramentas) {
   grid-column:span 2;
   min-width:0
 }
-body[data-report-view="diretor"] .overview #director-consumption .directory-consumption-table {
-  border:0;
-  border-radius:0
-}
-body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramentas) table > thead > tr > th {
+body[data-report-view="diretor"] .overview > .panel .tools table > thead > tr > th {
   height:48px!important;
   padding-block:8px!important;
   vertical-align:middle!important
 }
-body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramentas) table > :is(tbody,tfoot) > tr > :is(th,td) {
+body[data-report-view="diretor"] .overview > .panel .tools table > :is(tbody,tfoot) > tr > :is(th,td) {
   height:44px
 }
-body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramentas) table tr > :nth-child(n+2) {
+body[data-report-view="diretor"] .overview > .panel .tools table tr > :nth-child(n+2) {
   text-align:right
+}
+.overview #director-consumption .tools tfoot tr::after {
+  inset-block:0 auto;
+  height:3px
 }
 @container director-overview (min-width:900px) {
   body[data-report-view="diretor"] .overview > :is(.panel,#ferramentas) { grid-column:span 1 }

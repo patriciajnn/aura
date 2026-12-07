@@ -40,7 +40,7 @@
 .kpis .kpi .metric>.txt{align-self:end;white-space:normal;line-height:1.3}
 .kpis .kpi .value{align-self:start}
 .overview{grid-template-columns:repeat(3,minmax(0,1fr))}
-.chart-panel .chartbody{display:block;padding:24px 16px}.overview #ferramentas .tools{padding-top:10px}
+.chart-panel .chartbody{display:block;padding:24px 16px}.overview :is(#ferramentas,#director-consumption) .tools{padding-top:10px}
 .chart-panel .barrow{grid-template-columns:143px minmax(0,1fr)}
 .chart-panel .barrow.origin{grid-template-columns:143px minmax(0,1fr)}
 .chart-panel .barrow:first-child{margin-top:0}.chart-panel .barrow:last-child{margin-bottom:0}
@@ -278,17 +278,17 @@ body{--item-hover:#edf2f7;--item-pressed:#dbe7f5;--item-selected:#e5edf7;--item-
 .overview>.panel>.panelhead h2,.overview>.panel>.panelhead h2>.txt{font-size:14px!important}
 .kpis>.kpi{padding-left:24px;padding-right:24px}
 .overview>.chart-panel>.chartbody{padding-left:24px;padding-right:24px}
-.overview #ferramentas .tools th:first-child,.overview #ferramentas .tools td:first-child{padding-left:24px}
-.overview #ferramentas .tools th:last-child,.overview #ferramentas .tools td:last-child{padding-right:24px}
-.overview #ferramentas .tools tr::after{left:24px;right:24px}
+.overview :is(#ferramentas,#director-consumption) .tools th:first-child,.overview :is(#ferramentas,#director-consumption) .tools td:first-child{padding-left:24px}
+.overview :is(#ferramentas,#director-consumption) .tools th:last-child,.overview :is(#ferramentas,#director-consumption) .tools td:last-child{padding-right:24px}
+.overview :is(#ferramentas,#director-consumption) .tools tr::after{left:24px;right:24px}
 .chart-panel .chart{display:grid;row-gap:12px}
 .chart-panel .barrow{margin:0}
 .chart-panel .track{height:24px}
 body{--dashboard-header-height:64px}
 .overview>.panel>.panelhead{height:var(--dashboard-header-height);display:flex;align-items:center;padding-top:0;padding-bottom:0;padding-left:24px;padding-right:24px}
 body table>thead>tr>th{height:var(--dashboard-header-height)!important;padding-top:0!important;padding-bottom:0!important}
-.overview #ferramentas .tools{padding-top:10px}
-.overview #ferramentas .tools table>thead>tr>th{height:40px!important}
+.overview :is(#ferramentas,#director-consumption) .tools{padding-top:10px}
+.overview :is(#ferramentas,#director-consumption) .tools table>thead>tr>th{height:40px!important}
 .sectiontitle h2,.sectiontitle h2>.txt{font-size:12px!important;text-transform:uppercase}
 body:not(.collapsed)>aside{padding-left:20px;padding-right:20px}
 body>aside{transition:width var(--sidebar-motion),padding-left var(--sidebar-motion),padding-right var(--sidebar-motion)}
@@ -323,14 +323,14 @@ body>aside{transition:width var(--sidebar-motion),padding-left var(--sidebar-mot
 .vp-workbench.directory-layout-study .vp-consumption::before{display:none}
 .vp-workbench.directory-layout-study .vp-consumption>table{width:50%}
 @media(min-width:1151px){.vp-workbench.directory-layout-study .vp-consumption>table{width:calc(100% / 3)}}
-:is(#directory-sidesheet,#director-consumption) .directory-consumption-table{width:100%}
-.vp-workbench.directory-layout-study .vp-consumption>table,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table{border:1px solid #e4e8eb;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden;background:#fff}
-:is(#directory-sidesheet,#director-consumption) .directory-consumption-table th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table td{padding-left:0;padding-right:0}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th{height:48px!important}
-.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr>td{height:40px;padding-top:10px;padding-bottom:10px}
-.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>td{height:48px;padding-top:12px;padding-bottom:12px;border-top:0;box-shadow:inset 0 3px 0 #edf0ee}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th:first-child,.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td:first-child,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th:first-child,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th:first-child,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr>td:first-child,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>th:first-child{padding-left:16px}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th:last-child,.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td:last-child,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td:last-child,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th:last-child,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr>td:last-child,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>td:last-child{padding-right:16px}
+#directory-sidesheet .directory-consumption-table{width:100%}
+.vp-workbench.directory-layout-study .vp-consumption>table,#directory-sidesheet .directory-consumption-table{border:1px solid #e4e8eb;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden;background:#fff}
+#directory-sidesheet .directory-consumption-table th,#directory-sidesheet .directory-consumption-table td{padding-left:0;padding-right:0}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,#directory-sidesheet .directory-consumption-table>thead>tr>th{height:48px!important}
+.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td,#directory-sidesheet .directory-consumption-table>tbody>tr>td{height:40px;padding-top:10px;padding-bottom:10px}
+.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td,#directory-sidesheet .directory-consumption-table>tfoot>tr>th,#directory-sidesheet .directory-consumption-table>tfoot>tr>td{height:48px;padding-top:12px;padding-bottom:12px;border-top:0;box-shadow:inset 0 3px 0 #edf0ee}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th:first-child,.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td:first-child,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th:first-child,#directory-sidesheet .directory-consumption-table>thead>tr>th:first-child,#directory-sidesheet .directory-consumption-table>tbody>tr>td:first-child,#directory-sidesheet .directory-consumption-table>tfoot>tr>th:first-child{padding-left:16px}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th:last-child,.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td:last-child,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td:last-child,#directory-sidesheet .directory-consumption-table>thead>tr>th:last-child,#directory-sidesheet .directory-consumption-table>tbody>tr>td:last-child,#directory-sidesheet .directory-consumption-table>tfoot>tr>td:last-child{padding-right:16px}
 </style><style id="table-side-padding-styles">
 /* Shared table edge spacing; header copies inherit the same measurements. */
 body{--table-side-padding:16px}
@@ -349,14 +349,14 @@ body .recent tbody tr.is-selected>.project-row-action{background:var(--item-sele
 body .recent tbody tr.is-selected:hover>.project-row-action{background:var(--item-selected-hover)}
 body .recent tbody tr:active>.project-row-action,body .recent tbody tr.is-selected:active>.project-row-action{background:var(--item-pressed)}
 body .recent table>tbody>tr>td.project-row-action>.rdicon{position:absolute;right:var(--table-side-padding);top:50%;transform:translateY(-50%);width:24px;height:24px;margin:0;padding:0;box-sizing:border-box}
-.overview #ferramentas .tools tr::after{left:var(--table-side-padding);right:var(--table-side-padding)}
+.overview :is(#ferramentas,#director-consumption) .tools tr::after{left:var(--table-side-padding);right:var(--table-side-padding)}
 </style><style id="vp-side-by-side-study">
 /* Keep directory values aligned with the VP columns alongside the cost table. */
 .vp-workbench.directory-layout-study .vp-consumption>table>tbody .txt{font-weight:400!important}
 .vp-workbench.directory-layout-study .director .directory-study-list{grid-auto-rows:minmax(52px,auto)}
 .vp-workbench.directory-layout-study .director .directory-trigger{height:52px;min-height:52px;padding-top:7px;padding-bottom:7px}
 .vp-workbench.directory-layout-study .director .directory-trigger:last-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#cbd7e4;pointer-events:none}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th{height:52px!important}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,#directory-sidesheet .directory-consumption-table>thead>tr>th{height:52px!important}
 @container director-study (width >= 1200px){
  .vp-workbench.directory-layout-study .vpbody{grid-template-columns:minmax(340px,calc(26% + 32px)) minmax(0,1fr);column-gap:calc(24px - var(--directory-hit-inset));align-items:start;padding-top:16px;padding-bottom:16px}
  .vp-workbench.directory-layout-study .vpbody>.director{grid-column:2;grid-row:1}
@@ -393,17 +393,17 @@ body:not([data-report-view="diretor"]) #project-table-viewport>table>tbody>tr>td
 </style><style id="cost-table-alignment-styles">
 /* Center cost headings independently of inline font baselines. */
 #directory-sidesheet .directory-sheet-metrics-wrap{margin-bottom:24px}
-.vp-workbench.directory-layout-study .vp-consumption>table,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table{--table-side-padding:16px}
-:is(.vp-workbench.directory-layout-study .vp-consumption>table,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table){table-layout:fixed}
-:is(.vp-workbench.directory-layout-study .vp-consumption,#directory-sidesheet .directory-sheet-table-wrap,#director-consumption) table>thead th:first-child{width:49%}
-:is(.vp-workbench.directory-layout-study .vp-consumption,#directory-sidesheet .directory-sheet-table-wrap,#director-consumption) table>thead th:nth-child(2){width:22%}
-:is(.vp-workbench.directory-layout-study .vp-consumption,#directory-sidesheet .directory-sheet-table-wrap,#director-consumption) table>tbody td:first-child>.txt{white-space:normal;line-height:1.3}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th{vertical-align:middle!important}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th>.txt,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th>.txt{display:block;vertical-align:middle}
-.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr:last-child>td,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr:last-child>td{height:44px;padding-bottom:14px}
+.vp-workbench.directory-layout-study .vp-consumption>table,#directory-sidesheet .directory-consumption-table{--table-side-padding:16px}
+:is(.vp-workbench.directory-layout-study .vp-consumption>table,#directory-sidesheet .directory-consumption-table){table-layout:fixed}
+:is(.vp-workbench.directory-layout-study .vp-consumption,#directory-sidesheet .directory-sheet-table-wrap) table>thead th:first-child{width:49%}
+:is(.vp-workbench.directory-layout-study .vp-consumption,#directory-sidesheet .directory-sheet-table-wrap) table>thead th:nth-child(2){width:22%}
+:is(.vp-workbench.directory-layout-study .vp-consumption,#directory-sidesheet .directory-sheet-table-wrap) table>tbody td:first-child>.txt{white-space:normal;line-height:1.3}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,#directory-sidesheet .directory-consumption-table>thead>tr>th{vertical-align:middle!important}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th>.txt,#directory-sidesheet .directory-consumption-table>thead>tr>th>.txt{display:block;vertical-align:middle}
+.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr:last-child>td,#directory-sidesheet .directory-consumption-table>tbody>tr:last-child>td{height:44px;padding-bottom:14px}
 /* Center total text within the usable area below the 3px divider. */
-.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>td{vertical-align:middle!important;padding-top:15px;padding-bottom:12px}
-.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th>.txt,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td>.txt,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>th>.txt,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>td>.txt{display:block;vertical-align:middle}
+.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td,#directory-sidesheet .directory-consumption-table>tfoot>tr>th,#directory-sidesheet .directory-consumption-table>tfoot>tr>td{vertical-align:middle!important;padding-top:15px;padding-bottom:12px}
+.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>th>.txt,.vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>td>.txt,#directory-sidesheet .directory-consumption-table>tfoot>tr>th>.txt,#directory-sidesheet .directory-consumption-table>tfoot>tr>td>.txt{display:block;vertical-align:middle}
 </style><style id="sticky-table-header-styles">
 .sticky-table-header{position:fixed;top:0;z-index:4;overflow:hidden;pointer-events:none;background:#fff;box-shadow:0 4px 12px rgba(30,48,70,.14),0 1px 3px rgba(30,48,70,.08)}
 .sticky-table-header[hidden]{display:none}
@@ -418,20 +418,20 @@ body:not([data-report-view="diretor"]) #project-table-viewport>table>tbody>tr>td
 .chart-tooltip[data-copyable][data-placement="below"]::before{top:auto;bottom:100%}
 @media(prefers-reduced-motion:reduce){.chart-tooltip{transition:none}}
 </style><style id="tools-compact-layout">
-.overview #ferramentas .tools table{table-layout:fixed;width:100%}
-.overview #ferramentas .tools th,.overview #ferramentas .tools td{padding-inline:8px;white-space:normal;vertical-align:middle}
-.overview #ferramentas .tools tr>:first-child{padding-left:24px;width:37%}
-.overview #ferramentas .tools tr>:nth-child(2){width:26%}
-.overview #ferramentas .tools tr>:last-child{padding-right:24px;width:37%}
-.overview #ferramentas .tools tbody td{height:40px;padding-top:8px;padding-bottom:8px}
-.overview #ferramentas .tools .txt{white-space:normal;line-height:1.25;max-width:100%}
+.overview :is(#ferramentas,#director-consumption) .tools table{table-layout:fixed;width:100%}
+.overview :is(#ferramentas,#director-consumption) .tools th,.overview :is(#ferramentas,#director-consumption) .tools td{padding-inline:8px;white-space:normal;vertical-align:middle}
+.overview :is(#ferramentas,#director-consumption) .tools tr>:first-child{padding-left:24px;width:37%}
+.overview :is(#ferramentas,#director-consumption) .tools tr>:nth-child(2){width:26%}
+.overview :is(#ferramentas,#director-consumption) .tools tr>:last-child{padding-right:24px;width:37%}
+.overview :is(#ferramentas,#director-consumption) .tools tbody td,.overview #director-consumption .tools tfoot :is(td,th){height:40px;padding-top:8px;padding-bottom:8px}
+.overview :is(#ferramentas,#director-consumption) .tools .txt{white-space:normal;line-height:1.25;max-width:100%}
 </style><style id="tools-shared-header">
-.overview #ferramentas .tools{padding-top:0}
-.overview #ferramentas .tools table>thead>tr>th{height:var(--dashboard-header-height)!important;vertical-align:bottom!important;padding-block:14px!important}
-.overview #ferramentas .tools table>thead>tr>th>.txt{display:block;line-height:19px}
+.overview :is(#ferramentas,#director-consumption) .tools{padding-top:0}
+.overview :is(#ferramentas,#director-consumption) .tools table>thead>tr>th{height:var(--dashboard-header-height)!important;vertical-align:bottom!important;padding-block:14px!important}
+.overview :is(#ferramentas,#director-consumption) .tools table>thead>tr>th>.txt{display:block;line-height:19px}
 .overview #ferramentas .tools-card-heading{height:40px;padding:14px 24px 8px;text-align:left;caption-side:top}
 .overview #ferramentas .tools-card-heading h2,.overview #ferramentas .tools-card-heading h2>.txt{font-size:14px!important;line-height:18px}
-.overview #ferramentas .tools thead tr::after{left:0;right:0;background:#e7ece9}
+.overview :is(#ferramentas,#director-consumption) .tools thead tr::after{left:0;right:0;background:#e7ece9}
 </style><style id="vp-currency-column-alignment">
 .directory-layout-study .vp-comparison-table>thead .vp-money>.txt{display:flex;justify-content:flex-end;width:100%;white-space:nowrap}
 .vp-comparison-table>tbody.vp-open-group>.vp-compare-row>td.vp-money{text-align:right}
@@ -458,11 +458,11 @@ body:not([data-report-view="diretor"]) #project-table-viewport>table>tbody>tr>td
 </style><style>.filter-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin:16px 0 24px}.recent .filter-fields,.recent #project-empty{margin-inline:24px}.filter-fields > label{display:grid;gap:6px;font:600 14px "RD Modern",sans-serif}.filter-fields > :is(input,select,button){min-height:44px;border:1px solid #78827e;border-radius:8px;padding:8px 12px;font:400 16px "RD Modern",sans-serif;background:white;color:#303030;max-width:100%}.filter-fields > button{background:#176b3a;border-color:#176b3a;color:white;font-weight:600;cursor:pointer}.filter-fields > button:focus-visible{outline:2px solid #2277bb;outline-offset:2px}.filtered-grid{overflow:auto}.filtered-grid table{width:100%;border-collapse:collapse}.filtered-grid :is(th,td){text-align:left;padding:12px;border-bottom:1px solid #dce5e0}.filter-fields > label{min-width:0;max-width:100%}[hidden]{display:none!important}</style><link rel="stylesheet" href="assets/pulso-fields.css"><style>#project-table-viewport>table>tbody>tr>td:not(:first-child,:last-child):where(:not(:nth-last-child(5))){padding-inline:12px}</style><style>.sectiontitle h2.report-table-title,.sectiontitle h2.report-table-title>.txt{font-size:14px!important;font-weight:600!important;text-transform:none}</style><style>
 .vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr>td,
 .vp-workbench.directory-layout-study .vp-consumption>table>tfoot>tr>:is(th,td),
-:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr>td,
-:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr:last-child>td,
-:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tfoot>tr>:is(th,td){height:52px;vertical-align:middle;padding-block:10px}
-.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>thead>tr>th{border-bottom:0;box-shadow:inset 0 -3px 0 #edf0ee}
-.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr:not(:last-child)>td,:is(#directory-sidesheet,#director-consumption) .directory-consumption-table>tbody>tr:not(:last-child)>td{border-bottom:1px solid #edf0ee}
+#directory-sidesheet .directory-consumption-table>tbody>tr>td,
+#directory-sidesheet .directory-consumption-table>tbody>tr:last-child>td,
+#directory-sidesheet .directory-consumption-table>tfoot>tr>:is(th,td){height:52px;vertical-align:middle;padding-block:10px}
+.vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,#directory-sidesheet .directory-consumption-table>thead>tr>th{border-bottom:0;box-shadow:inset 0 -3px 0 #edf0ee}
+.vp-workbench.directory-layout-study .vp-consumption>table>tbody>tr:not(:last-child)>td,#directory-sidesheet .directory-consumption-table>tbody>tr:not(:last-child)>td{border-bottom:1px solid #edf0ee}
 </style><style>
 .project-owner-tooltip-anchor{position:relative;display:block}
 #project-owner-teams-tooltip{position:absolute;z-index:2;inset-inline-start:0;bottom:100%;width:max-content;max-width:100%;padding:8px 10px;border-radius:6px;background:#303030;color:#fff;font:400 12px/1.4 "RD Modern",sans-serif;visibility:hidden}
@@ -1308,21 +1308,16 @@ function prepareStickyTableHeaders(){
     fixedFilters.append(vp.closest('label'),dir.closest('label'));
     period.form.append(fixedFilters);
 
-    const title=one('#report-consumption-title h2');
-    title.id='director-consumption-heading';
-    title.querySelector('.txt').textContent='Consumo e custo com IA';
-    const panelHeading=title.parentElement;
-    panelHeading.className='panelhead';
+    one('#report-consumption-title').remove();
     const summary=document.createElement('section');
     summary.id='director-consumption';
     summary.className='panel';
-    summary.setAttribute('aria-labelledby',title.id);
     directorConsumption=sampleByVp.get(directorDirectory.vp).table.cloneNode(true);
-    directorConsumption.className='directory-consumption-table';
+    directorConsumption.setAttribute('aria-label','Consumo e custo com IA');
     const tableWrap=document.createElement('div');
-    tableWrap.className='directory-sheet-table-wrap';
+    tableWrap.className='tablewrap tools';
     tableWrap.append(directorConsumption);
-    summary.append(panelHeading,tableWrap);
+    summary.append(tableWrap);
     one('.overview').insertBefore(summary,one('#ferramentas'));
     one('.vp-workbench').remove();
 
@@ -1599,7 +1594,7 @@ function prepareStickyTableHeaders(){
     updateChart(1,scope.map(project=>originNames.indexOf(project.origin)),active);
     toolsTable.hidden=active;
     filteredTools.hidden=!active;
-    toolsEmptyHeader.hidden=!directorDirectory&&(!active||scope.length>0);
+    toolsEmptyHeader.hidden=Boolean(directorDirectory)||!active||scope.length>0;
     if(active){
       renderFilteredTools(scope.length?toolCatalog.map(tool=>[tool,scope.filter(project=>project.tools.includes(tool)).length]):[]);
     }
