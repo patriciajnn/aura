@@ -67,7 +67,9 @@
       const [id, project] = returningProjects[0];
       message.append('Que bom ter você de volta! Você cadastrou o projeto ', projectReference(project.title, id),
         '. Se ele já estiver pronto, posso ajudar você a solicitar a liberação para uso.');
-      el('returning-welcome').querySelector('[data-menu-action="resume"] strong').textContent = 'Solicitar liberação deste projeto';
+      const action = el('returning-welcome').querySelector('[data-menu-action="resume"]');
+      action.querySelector('strong').textContent = 'Iniciar pedido de liberação';
+      action.querySelector('small').textContent = 'Confira os dados deste projeto e responda às perguntas antes de enviá-lo para avaliação.';
     } else {
       message.textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningProjects.length) + '. Se algum deles já estiver pronto, posso ajudar você a solicitar a liberação para uso.';
     }
