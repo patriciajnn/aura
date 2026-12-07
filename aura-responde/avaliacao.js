@@ -44,9 +44,9 @@
   }
   updateMainMenuOrder();
   const greetings = {
-    primeiro: 'Oi! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você?',
-    'retorno-sem-projetos': 'Oi! Posso ajudar você com um projeto ou uma dúvida sobre IA.',
-    liberados: 'Oi! Seus projetos cadastrados já estão liberados para uso. Como posso ajudar você agora?'
+    primeiro: 'Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?',
+    'retorno-sem-projetos': 'Que bom ter você de volta! Posso ajudar você com um projeto ou uma dúvida sobre IA.',
+    liberados: 'Que bom ter você de volta! Seus projetos cadastrados já estão liberados para uso. Como posso ajudar você agora?'
   };
   const returningCount = scenario === 'pendentes' ? pendingProjects().length : 0;
   if (returningCount) {
