@@ -5800,8 +5800,8 @@ input::placeholder,textarea::placeholder{font-family:inherit}
 #project-table-viewport>table>tbody>tr>td{padding-block:12px}
 #projetos .project-name-cell{position:relative}
 .project-alert-indicator{position:absolute;inset-inline-start:var(--project-row-inset);inset-block-start:10px}
-.project-alert-trigger{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:#c44700}
-.project-alert-trigger:hover,.project-alert-trigger:active{background:transparent;color:#913500}
+.project-alert-trigger{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--color-text-warning-alternative)}
+.project-alert-trigger:hover,.project-alert-trigger:active{background:transparent;color:var(--color-text-warning-default)}
 .project-alert-trigger:focus-visible{outline:2px solid #006f83;outline-offset:2px}
 .project-alert-trigger>.rdicon-warning{font:normal 20px/1 AuraPulsoIcons}
 .project-alert-trigger>.rdicon-warning::before{content:"\ea15"}
