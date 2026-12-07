@@ -1,6 +1,6 @@
 @font-face {
   font-family: "RD Modern";
-  src: url("dashboard-executivo-aura/fonts/RDModern-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/RDModern-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "RD Modern";
-  src: url("dashboard-executivo-aura/fonts/RDModern-SemiBold.woff2") format("woff2");
+  src: url("../assets/fonts/RDModern-SemiBold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "RD Modern";
-  src: url("dashboard-executivo-aura/fonts/RDModern-Bold.woff2") format("woff2");
+  src: url("../assets/fonts/RDModern-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "RD Contrast";
-  src: url("dashboard-executivo-aura/fonts/RDContrast-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/RDContrast-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -32,7 +32,7 @@
 
 @font-face {
   font-family: "RD Contrast";
-  src: url("dashboard-executivo-aura/fonts/RDContrast-SemiBold.woff2") format("woff2");
+  src: url("../assets/fonts/RDContrast-SemiBold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: "RD Contrast";
-  src: url("dashboard-executivo-aura/fonts/RDContrast-Bold.woff2") format("woff2");
+  src: url("../assets/fonts/RDContrast-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -48,7 +48,7 @@
 
 @font-face {
   font-family: "RD Sans Symbols";
-  src: url("dashboard-executivo-aura/fonts/RD-Sans-Symbols.ttf") format("truetype");
+  src: url("../assets/fonts/RD-Sans-Symbols.ttf") format("truetype");
   font-display: block;
 }
 
