@@ -5624,7 +5624,37 @@ body[data-report-view="diretor"] #dashboard-filters {
   grid-template-columns:minmax(0,1fr);
   width:min(100%,var(--period-filter-width))
 }
-#director-consumption { margin-bottom:24px }
+body[data-report-view="diretor"] .overview {
+  container: director-overview / inline-size;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:24px
+}
+body[data-report-view="diretor"] .overview > .panel,
+body[data-report-view="diretor"] .overview > #ferramentas {
+  grid-column:span 12;
+  min-width:0
+}
+body[data-report-view="diretor"] .overview #director-consumption .directory-consumption-table {
+  border:0;
+  border-radius:0
+}
+body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramentas) table > thead > tr > th {
+  height:48px!important;
+  padding-block:8px!important;
+  vertical-align:middle!important
+}
+body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramentas) table > :is(tbody,tfoot) > tr > :is(th,td) {
+  height:44px
+}
+body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramentas) table tr > :nth-child(n+2) {
+  text-align:right
+}
+@container director-overview (min-width:900px) {
+  body[data-report-view="diretor"] .overview > .panel { grid-column:span 6 }
+  body[data-report-view="diretor"] .overview > #director-consumption { grid-column:span 5 }
+  body[data-report-view="diretor"] .overview > #ferramentas { grid-column:span 7 }
+}
 #dashboard-filters{
   --area-filter-width:clamp(145px,14vw,225px);
   --period-filter-width:clamp(190px,14vw,225px);

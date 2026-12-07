@@ -1311,14 +1311,20 @@ function prepareStickyTableHeaders(){
     const title=one('#report-consumption-title h2');
     title.id='director-consumption-heading';
     title.querySelector('.txt').textContent='Consumo e custo com IA';
+    const panelHeading=title.parentElement;
+    panelHeading.className='panelhead';
     const summary=document.createElement('section');
     summary.id='director-consumption';
-    summary.className='directory-sheet-table-wrap';
+    summary.className='panel';
     summary.setAttribute('aria-labelledby',title.id);
     directorConsumption=sampleByVp.get(directorDirectory.vp).table.cloneNode(true);
     directorConsumption.className='directory-consumption-table';
-    summary.append(directorConsumption);
-    one('.vp-workbench').replaceWith(summary);
+    const tableWrap=document.createElement('div');
+    tableWrap.className='directory-sheet-table-wrap';
+    tableWrap.append(directorConsumption);
+    summary.append(panelHeading,tableWrap);
+    one('.overview').prepend(summary,one('#ferramentas'));
+    one('.vp-workbench').remove();
 
     const availableRows=new Set(availableProjects.map(project=>project.row));
     for(const project of projects){
@@ -1584,7 +1590,7 @@ function prepareStickyTableHeaders(){
     updateChart(1,scope.map(project=>originNames.indexOf(project.origin)),active);
     toolsTable.hidden=active;
     filteredTools.hidden=!active;
-    toolsEmptyHeader.hidden=!active||scope.length>0;
+    toolsEmptyHeader.hidden=!directorDirectory&&(!active||scope.length>0);
     if(active){
       renderFilteredTools(scope.length?toolCatalog.map(tool=>[tool,scope.filter(project=>project.tools.includes(tool)).length]):[]);
     }
