@@ -66,11 +66,10 @@
   const checked = name => [...form.querySelectorAll('input:checked')].filter(i => i.name === name).map(i => i.value);
   const toolsUsed = () => [...new Set([...checked('used'), ...el('additional-tools').value.split(',').map(s => s.trim()).filter(Boolean)])];
   const toolOptions = el('used-tools');
-  for (const input of document.querySelectorAll('#license-form [name=tool]')) {
-    const label = document.createElement('label');
-    const option = document.createElement('input');
-    Object.assign(option, {type: 'checkbox', name: 'used', value: input.value});
-    label.append(option, input.value);
+  for (const source of document.querySelectorAll('#license-form .tool-options label')) {
+    const label = source.cloneNode(true);
+    label.querySelector('input').name = 'used';
+    label.querySelector('[data-license-only]')?.remove();
     toolOptions.append(label);
   }
 
