@@ -23,8 +23,11 @@
   if (scenario === 'pendentes' || scenario === 'liberados') {
     projects.set('INI-1038', {title: 'Consulta de materiais da equipe', description: 'Localizar materiais internos.', tools: [], approved: true});
   }
-  if (scenario === 'pendentes') {
+  const projectReturn = scenario === 'pendentes' || scenario === 'projeto-unico';
+  if (projectReturn) {
     projects.set('INI-1037', {title: 'Atas e ações de reuniões no Teams', description: 'Preparar atas com decisões e responsáveis.', tools: ['Microsoft 365 Copilot']});
+  }
+  if (scenario === 'pendentes') {
     projects.set('INI-1040', {title: 'Resumo de reuniões operacionais', description: 'Resumir os próximos passos das reuniões.', tools: []});
   }
   const denied = scenario === 'licenca-reprovada';
@@ -57,11 +60,17 @@
     'retorno-sem-projetos': 'Que bom ter você de volta! Posso ajudar você com um projeto ou uma dúvida sobre IA.',
     liberados: 'Que bom ter você de volta! Seus projetos cadastrados já estão liberados para uso. Como posso ajudar você agora?'
   };
-  const returningCount = scenario === 'pendentes' ? pendingProjects().length : 0;
-  if (returningCount) {
-    el('returning-projects-message').textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningCount) + '. ' + (returningCount === 1
-      ? 'Se ele já estiver pronto, posso ajudar você a solicitar a liberação para uso.'
-      : 'Se algum deles já estiver pronto, posso ajudar você a solicitar a liberação para uso.');
+  const returningProjects = projectReturn ? pendingProjects() : [];
+  if (returningProjects.length) {
+    const message = el('returning-projects-message');
+    if (returningProjects.length === 1) {
+      const [id, project] = returningProjects[0];
+      message.append('Que bom ter você de volta! Você cadastrou o projeto ', projectReference(project.title, id),
+        '. Se ele já estiver pronto, posso ajudar você a solicitar a liberação para uso.');
+      el('returning-welcome').querySelector('[data-menu-action="resume"] strong').textContent = 'Solicitar liberação deste projeto';
+    } else {
+      message.textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningProjects.length) + '. Se algum deles já estiver pronto, posso ajudar você a solicitar a liberação para uso.';
+    }
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
   } else if (licenseScenario) {
@@ -183,6 +192,10 @@
       details.append(name, description);
       addProjectButton(details, () => selectProject(id));
     }
+    if (returning && pending.length === 1) {
+      selectProject(pending[0][0]);
+      return;
+    }
     if (resumeCode && projects.has(resumeCode) && !projects.get(resumeCode).approved && !projects.get(resumeCode).inReview) {
       selectProject(resumeCode, 2, firstMessage);
       return;
@@ -281,7 +294,7 @@
     const step = steps[index];
     el('eval-error').textContent = '';
     const isReview = index === reviewIndex;
-    el('eval-back').hidden = index === 0 || isReview;
+    el('eval-back').hidden = index === 0 || isReview || (!edit && step.dataset.eval === 'identity' && el('pending-projects').childElementCount === 1);
     el('eval-back').textContent = edit ? 'Cancelar' : step.dataset.eval === 'identity' ? 'Escolher outro projeto' : 'Voltar';
     el('eval-next').hidden = index === 0;
     el('eval-next').textContent = isReview ? 'Enviar para avaliação' : edit ? 'Salvar alteração' : 'Continuar';
