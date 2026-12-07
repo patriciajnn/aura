@@ -413,8 +413,6 @@ messageForm.addEventListener('submit', event => {
 
 const sidebar = document.querySelector('#app-sidebar');
 const sidebarToggle = document.querySelector('#sidebar-toggle');
-const scenarioDock = document.querySelector('.scenario-dock');
-const scenarioToggle = document.querySelector('#scenario-toggle');
 
 function setSidebarExpanded(expanded) {
   sidebar.classList.toggle('is-expanded', expanded);
@@ -424,10 +422,6 @@ function setSidebarExpanded(expanded) {
 
 sidebarToggle.addEventListener('click', () => {
   setSidebarExpanded(!sidebar.classList.contains('is-expanded'));
-});
-
-scenarioToggle.addEventListener('click', () => {
-  scenarioToggle.setAttribute('aria-expanded', String(scenarioToggle.getAttribute('aria-expanded') === 'false'));
 });
 
 sidebar.addEventListener('click', event => {
@@ -445,17 +439,10 @@ sidebar.addEventListener('click', event => {
   infoTopicButtons.find(button => button.dataset.infoTopic === item.dataset.sidebarTopic).click();
 });
 
-document.addEventListener('click', event => {
-  if (!scenarioDock.contains(event.target)) scenarioToggle.setAttribute('aria-expanded', 'false');
-});
-
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   if (sidebar.classList.contains('is-expanded')) {
     setSidebarExpanded(false);
     sidebarToggle.focus({preventScroll: true});
-  } else if (scenarioToggle.getAttribute('aria-expanded') === 'true' && scenarioToggle.getClientRects().length) {
-    scenarioToggle.setAttribute('aria-expanded', 'false');
-    scenarioToggle.focus({preventScroll: true});
   }
 });

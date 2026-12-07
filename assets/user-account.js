@@ -1,0 +1,86 @@
+(() => {
+  const account = document.querySelector('.user-account');
+  const trigger = account.querySelector('.user-account-trigger');
+  const menu = account.querySelector('.user-account-menu');
+  const options = [...menu.querySelectorAll('[role="menuitemradio"]')];
+  const profile = account.querySelector('[data-current-profile]');
+
+  function close({restoreFocus = false} = {}) {
+    trigger.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    if (restoreFocus) trigger.focus({preventScroll: true});
+  }
+
+  function open(option) {
+    trigger.setAttribute('aria-expanded', 'true');
+    menu.hidden = false;
+    option.focus({preventScroll: true});
+  }
+
+  trigger.addEventListener('click', () => {
+    if (!menu.hidden) {
+      close({restoreFocus: true});
+      return;
+    }
+    open(options.find(option => option.getAttribute('aria-checked') === 'true') ?? options[0]);
+  });
+
+  trigger.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    open(event.key === 'ArrowUp' ? options.at(-1) : options[0]);
+  });
+
+  menu.addEventListener('click', event => {
+    const option = event.target.closest('[role="menuitemradio"]');
+    if (!option) return;
+    if (profile) {
+      options.forEach(item => item.setAttribute('aria-checked', String(item === option)));
+      profile.textContent = option.textContent.trim();
+    } else {
+      if (option.getAttribute('aria-checked') !== 'true') return;
+      event.preventDefault();
+    }
+    close({restoreFocus: true});
+  });
+
+  account.addEventListener('keydown', event => {
+    if (menu.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close({restoreFocus: true});
+    } else if (event.key === 'Tab') {
+      close({restoreFocus: true});
+    }
+  });
+
+  menu.addEventListener('keydown', event => {
+    const index = options.indexOf(document.activeElement);
+    const last = options.length - 1;
+    if (event.key === ' ' && document.activeElement.matches('a')) {
+      event.preventDefault();
+      document.activeElement.click();
+      return;
+    }
+    const next = {
+      ArrowDown: (index + 1) % options.length,
+      ArrowUp: (index + last) % options.length,
+      Home: 0,
+      End: last
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    options[next].focus({preventScroll: true});
+  });
+
+  document.addEventListener('pointerdown', event => {
+    if (!menu.hidden && !account.contains(event.target)) {
+      close({restoreFocus: menu.contains(document.activeElement)});
+    }
+  });
+
+  document.addEventListener('focusin', event => {
+    if (!menu.hidden && !account.contains(event.target)) close();
+  });
+})();

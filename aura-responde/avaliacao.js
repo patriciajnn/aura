@@ -15,10 +15,10 @@
     legal: 'Obrigação legal ou do setor'
   };
   const projects = savedPreviewProjects;
-  const tabs = [...document.querySelectorAll('.scenario-tabs a')];
+  const scenarioOptions = [...document.querySelectorAll('.user-account-menu a')];
   const scenario = new URLSearchParams(location.search).get('cenario');
-  const activeTab = tabs.find(tab => new URL(tab.href).searchParams.get('cenario') === scenario) || tabs[0];
-  activeTab.setAttribute('aria-current', 'page');
+  const activeScenario = scenarioOptions.find(option => new URL(option.href).searchParams.get('cenario') === scenario) || scenarioOptions[0];
+  scenarioOptions.forEach(option => option.setAttribute('aria-checked', String(option === activeScenario)));
   if (scenario === 'pendentes' || scenario === 'liberados') {
     projects.set('INI-1038', {title: 'Consulta de materiais da equipe', description: 'Localizar materiais internos.', tools: [], approved: true});
   }

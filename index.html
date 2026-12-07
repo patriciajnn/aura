@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
   <link rel="stylesheet" href="aura-responde/style.css">
+  <link rel="stylesheet" href="assets/user-account.css">
   <script src="aura-responde/preview.js" defer></script>
   <script src="aura-responde/avaliacao.js" defer></script>
+  <script src="assets/user-account.js" defer></script>
 </head>
 <body>
   <aside class="app-sidebar" id="app-sidebar" aria-label="Barra lateral da Aura">
@@ -39,9 +41,18 @@
   </aside>
   <header class="app-header">
     <svg role="img" aria-label="Notificações" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-    <div class="app-profile">
-      <img src="assets/images/jorge-avatar-ficticio.png" width="40" height="40" alt="">
-      <span class="app-profile-details"><strong>Jorge Silva</strong><small>Colaborador</small></span>
+    <div class="user-account">
+      <button class="user-account-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="user-account-menu">
+        <img class="user-account-avatar" src="assets/images/jorge-avatar-ficticio.png" width="40" height="40" alt="">
+        <span class="user-account-details"><strong>Jorge Silva</strong><small>Colaborador</small></span>
+        <span class="user-account-chevron" aria-hidden="true"></span>
+      </button>
+      <div class="user-account-menu" id="user-account-menu" role="menu" aria-labelledby="user-account-menu-label" hidden>
+        <p class="user-account-menu-label" id="user-account-menu-label">Cenários da prévia</p>
+        <a href="?cenario=primeiro" role="menuitemradio" aria-checked="true" tabindex="-1">Sem projetos</a>
+        <a href="?cenario=pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Com projetos para avaliar</a>
+        <a href="?cenario=liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</a>
+      </div>
     </div>
   </header>
   <main class="shell" id="aura-responde">
@@ -313,13 +324,5 @@
       </footer>
     </section>
   </main>
-  <div class="scenario-dock">
-    <button type="button" id="scenario-toggle" aria-expanded="false" aria-controls="scenario-tabs">Cenários da prévia</button>
-    <nav class="scenario-tabs" id="scenario-tabs" aria-label="Cenários da prévia">
-      <a href="?cenario=primeiro">Sem projetos</a>
-      <a href="?cenario=pendentes">Com projetos para avaliar</a>
-      <a href="?cenario=liberados">Só projetos liberados</a>
-    </nav>
-  </div>
 </body>
 </html>

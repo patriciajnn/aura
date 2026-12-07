@@ -251,17 +251,6 @@ small, .project-code {
   border-block-end: 1px solid #e1e7e4;
   background: var(--aura-surface);
 }
-.app-profile { display: flex; align-items: center; gap: 12px; }
-.app-profile img {
-  flex: none;
-  border: 1px solid var(--aura-hover-border);
-  border-radius: 50%;
-  object-fit: cover;
-}
-.app-profile-details { display: grid; gap: 3px; }
-.app-profile-details strong { font-weight: 600; }
-.app-profile-details small { color: var(--aura-text-placeholder); }
-
 .shell {
   grid-area: 2 / 2;
   min-width: 0;
@@ -540,52 +529,6 @@ button:focus-visible, a:focus-visible, .bubble:focus-visible, .tool-options labe
   .eval-summary-action button:enabled:hover { background: var(--aura-hover); }
 }
 
-.scenario-dock {
-  position: fixed;
-  z-index: 4;
-  inset-inline-end: max(12px, env(safe-area-inset-right));
-  inset-block-end: max(12px, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-end;
-  gap: 6px;
-  font-size: var(--font-size-threepulse);
-}
-.scenario-tabs {
-  display: grid;
-  gap: 4px;
-  width: 142px;
-}
-.scenario-tabs a, #scenario-toggle {
-  padding: 6px 8px;
-  border: 1px solid var(--aura-border);
-  border-radius: 8px;
-  background: var(--aura-surface);
-  color: var(--aura-text-muted);
-}
-.scenario-tabs a { text-decoration: none; }
-.scenario-tabs a[aria-current="page"] {
-  border-color: var(--aura-hover-border);
-  background: var(--aura-selected);
-  color: var(--aura-accent);
-  font-weight: 600;
-}
-#scenario-toggle { display: none; }
-@media (min-width: 1280px) and (max-width: 1469px) {
-  .shell { --scenario-gutter: 128px; }
-  .page-title, .chat {
-    align-self: start;
-    width: min(55rem, calc(100% - var(--scenario-gutter)));
-    margin-inline-start: clamp(0px, calc(100% - 55rem - var(--scenario-gutter)), calc((100% - 55rem) / 2));
-  }
-}
-@media (max-width: 1279px) {
-  .shell { padding-block-end: calc(56px + env(safe-area-inset-bottom)); }
-  #scenario-toggle { display: block; min-height: 44px; }
-  .scenario-tabs { display: none; }
-  #scenario-toggle[aria-expanded="true"] + .scenario-tabs { display: grid; }
-}
-
 .chat-flow { display: contents; }
 
 .welcome-info { margin-top: 14px; font-weight: 600; }
@@ -631,9 +574,7 @@ button:focus-visible, a:focus-visible, .bubble:focus-visible, .tool-options labe
   border-color: var(--color-action-fill-brand-primary-enabled);
 }
 @media (hover: hover) {
-  .tool-options label:has(input:is([type="checkbox"], [type="radio"])):hover,
-  .scenario-tabs a:not([aria-current]):hover,
-  #scenario-toggle:hover {
+  .tool-options label:has(input:is([type="checkbox"], [type="radio"])):hover {
     background-color: var(--aura-hover);
   }
 }
