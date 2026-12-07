@@ -111,6 +111,10 @@
   } else {
     el('welcome-message').textContent = greetings[scenario] ?? greetings.primeiro;
   }
+  if (scenario === 'fora-do-escopo') {
+    messageInput.value = 'Quantos dias de férias ainda tenho?';
+    messageForm.requestSubmit();
+  }
   let position = -1;
   let code = '';
   let loaded;

@@ -252,7 +252,7 @@ function archiveChatMessage(message, destination, before) {
   return copy;
 }
 
-function showWelcomeOptions({instant = false, confirmation} = {}) {
+function showWelcomeOptions({instant = false, confirmation, promptText = 'O que você gostaria de fazer agora?'} = {}) {
   const welcome = document.querySelector('#welcome');
   const original = document.querySelector('#welcome-message').closest('.reply');
   const message = original.cloneNode(true);
@@ -260,7 +260,7 @@ function showWelcomeOptions({instant = false, confirmation} = {}) {
   const prompt = message.querySelector('.bubble');
   prompt.removeAttribute('id');
   prompt.tabIndex = -1;
-  prompt.textContent = 'O que você gostaria de fazer agora?';
+  prompt.textContent = promptText;
   const options = message.querySelector('[data-menu-options]');
   resetChoices(options);
   for (const button of options.querySelectorAll('button')) {
@@ -370,6 +370,19 @@ function syncMessageComposer() {
   messageFeedback.textContent = '';
 }
 
+function guideFreeText(request, promptText) {
+  archiveInfo();
+  lockMenuOptions();
+  const message = document.createElement('article');
+  message.className = 'outgoing';
+  message.setAttribute('aria-label', 'Você');
+  const text = document.createElement('p');
+  text.textContent = request;
+  message.append(text);
+  document.querySelector('#welcome').append(message);
+  showWelcomeOptions({promptText});
+}
+
 messageForm.addEventListener('submit', event => {
   event.preventDefault();
   if (messageForm.hidden) return;
@@ -385,6 +398,15 @@ messageForm.addEventListener('submit', event => {
   const topic = findInfoTopic(normalized);
   messageInput.value = '';
   messageFeedback.textContent = '';
+  const unrelated = /\b(ferias|holerite|previsao do tempo|receita de bolo)\b/.test(normalized);
+  const aiContext = topic || /\b(ia|inteligencia artificial|automatizar|automacao)\b/.test(normalized);
+  if (unrelated && !aiContext) {
+    const limit = /\bferias\b/.test(normalized)
+      ? 'Não consigo consultar informações de férias por aqui.'
+      : 'Essa pergunta fica fora dos assuntos que consigo consultar por aqui.';
+    guideFreeText(request, limit + ' Posso ajudar com um projeto ou uma dúvida sobre IA na RD Saúde. O que você gostaria de fazer?');
+    return;
+  }
   if (!infoTopics.hidden) {
     showInfoAnswer(request, topic?.dataset);
     return;
@@ -418,9 +440,7 @@ messageForm.addEventListener('submit', event => {
     runMenuAction('info');
     if (topic) showInfoAnswer(request, topic.dataset);
   } else {
-    messageInput.value = request;
-    messageFeedback.textContent = 'Posso ajudar você a cadastrar um projeto, solicitar liberação para uso ou consultar informações sobre IA. O que você quer fazer?';
-    messageInput.focus();
+    guideFreeText(request, 'Me conte um pouco mais. Você tem uma ideia de projeto, quer liberar um projeto pronto ou tem uma dúvida sobre IA?');
   }
 });
 
