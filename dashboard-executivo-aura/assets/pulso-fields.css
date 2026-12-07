@@ -5707,7 +5707,7 @@ input::placeholder,textarea::placeholder{font-family:inherit}
 .project-toolbar h2{margin:0}
 .sectiontitle.project-toolbar::after{order:1}
 @media(min-width:850px){
-  .sectiontitle.project-toolbar>h2,.sectiontitle.project-toolbar::after{
+  .sectiontitle.project-toolbar>.project-table-heading,.sectiontitle.project-toolbar::after{
     align-self:flex-end;
     transform:translateY(calc((100% - var(--sizing-medium)) / 2))
   }
@@ -5745,9 +5745,9 @@ input::placeholder,textarea::placeholder{font-family:inherit}
 .pulso-field:has([data-filter-default="true"]) [data-testid="button-clear"]{display:none}
 
 :is(#projetos,.sticky-table-context.recent){--project-row-inset:8px;--project-alert-space:28px}
-:is(#projetos>.tablewrap,.sticky-table-context.recent)>table>thead>tr>th:first-child,
-#projetos>.tablewrap>table>tbody>tr>td:first-child{padding-inline-start:calc(var(--project-row-inset) + var(--project-alert-space))!important}
-#projetos>.tablewrap>table>tbody>tr>td{padding-block:12px}
+:is(#project-table-viewport,.sticky-table-context.recent)>table>thead>tr>th:first-child,
+#project-table-viewport>table>tbody>tr>td:first-child{padding-inline-start:calc(var(--project-row-inset) + var(--project-alert-space))!important}
+#project-table-viewport>table>tbody>tr>td{padding-block:12px}
 #projetos .project-name-cell{position:relative}
 .project-alert-indicator{position:absolute;inset-inline-start:var(--project-row-inset);inset-block-start:10px}
 .project-alert-trigger{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--color-fill-warning-default);color:var(--color-text-warning-default)}
