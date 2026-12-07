@@ -59,9 +59,9 @@
   };
   const returningCount = scenario === 'pendentes' ? pendingProjects().length : 0;
   if (returningCount) {
-    el('returning-projects-hint').textContent = returningCount === 1
-      ? 'Peça a avaliação do seu projeto cadastrado para liberá-lo para uso.'
-      : 'Peça a avaliação dos seus ' + projectCount(returningCount) + ' para liberá-los para uso.';
+    el('returning-projects-message').textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningCount) + '. ' + (returningCount === 1
+      ? 'Se ele já estiver pronto, posso ajudar você a solicitar a liberação para uso.'
+      : 'Se algum deles já estiver pronto, posso ajudar você a solicitar a liberação para uso.');
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
   } else if (licenseScenario) {

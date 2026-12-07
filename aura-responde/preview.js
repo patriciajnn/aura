@@ -390,7 +390,7 @@ messageForm.addEventListener('submit', event => {
     return;
   }
 
-  const wantsToResume = /^(quero )?(continuar de onde paramos|retomar o projeto)\b/.test(normalized);
+  const wantsToResume = /^(quero )?(escolher projeto para liberacao|continuar de onde paramos|retomar o projeto)\b/.test(normalized);
   const wantsOtherOptions = /^(quero )?(fazer outra coisa|ver opcoes do menu principal)\b/.test(normalized);
   if (wantsToResume || wantsOtherOptions) {
     const action = wantsToResume ? 'resume' : 'welcome';
