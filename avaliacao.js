@@ -1,0 +1,334 @@
+(() => {
+  const el = id => document.getElementById(id);
+  const form = el('eval-form');
+  const steps = [...form.querySelectorAll('[data-eval]')];
+  const reviewIndex = steps.length - 1;
+  const dataTypesIndex = steps.findIndex(step => step.dataset.eval === 'types');
+  const reviewLabels = {
+    identity: 'Dados do projeto',
+    tools: 'Ferramentas utilizadas',
+    audience: 'Público do projeto',
+    data: 'Uso de informações de planilhas, arquivos ou sistemas',
+    types: 'Tipos de informação',
+    outside: 'Uso fora do ambiente controlado pela RD',
+    human: 'Recomendações ou decisões sem revisão humana',
+    legal: 'Obrigação legal ou do setor'
+  };
+  const projects = savedPreviewProjects;
+  const tabs = [...document.querySelectorAll('.scenario-tabs a')];
+  const scenario = new URLSearchParams(location.search).get('cenario');
+  const activeTab = tabs.find(tab => new URL(tab.href).searchParams.get('cenario') === scenario) || tabs[0];
+  activeTab.setAttribute('aria-current', 'page');
+  if (scenario === 'pendentes' || scenario === 'liberados') {
+    projects.set('INI-1038', {title: 'Consulta de materiais da equipe', description: 'Localizar materiais internos.', tools: [], approved: true});
+  }
+  if (scenario === 'pendentes') {
+    projects.set('INI-1037', {title: 'Atas e ações de reuniões no Teams', description: 'Preparar atas com decisões e responsáveis.', tools: ['Microsoft 365 Copilot']});
+    projects.set('INI-1040', {title: 'Resumo de reuniões operacionais', description: 'Resumir os próximos passos das reuniões.', tools: []});
+  }
+  function updateWelcome() {
+    const pending = [...projects.values()].filter(project => !project.approved && !project.inReview).length;
+    const message = el('welcome-message');
+    const registrationButton = el('open-registration');
+    const releaseButton = el('open-evaluation');
+    if (!pending) releaseButton.before(registrationButton);
+    if (pending) {
+      registrationButton.before(releaseButton);
+      const count = pending === 1 ? '1 projeto cadastrado' : pending + ' projetos cadastrados';
+      message.textContent = 'Você tem ' + count + ' com opção de solicitar liberação para uso. Se algum já está pronto, você pode começar por ele.';
+    } else if (!projects.size) {
+      message.textContent = 'Olá! Sou a Aura, assistente da área de IA da RD. O que você gostaria de fazer?';
+    } else if ([...projects.values()].every(project => project.approved)) {
+      message.textContent = 'Seus projetos cadastrados já estão liberados para uso. O que você gostaria de fazer?';
+    } else {
+      message.textContent = 'Você tem projeto em análise pelo Comitê de IA. O que você gostaria de fazer?';
+    }
+  }
+  updateWelcome();
+  let position = -1;
+  let code = '';
+  let loaded;
+  let edit;
+
+  const checked = name => [...form.querySelectorAll('input:checked')].filter(i => i.name === name).map(i => i.value);
+  const toolsUsed = () => [...new Set([...checked('used'), ...el('additional-tools').value.split(',').map(s => s.trim()).filter(Boolean)])];
+  const toolOptions = el('used-tools');
+  for (const input of document.querySelectorAll('#license-form [name=tool]')) {
+    const label = document.createElement('label');
+    const option = document.createElement('input');
+    Object.assign(option, {type: 'checkbox', name: 'used', value: input.value});
+    label.append(option, input.value);
+    toolOptions.append(label);
+  }
+
+  function addProjectButton(label, onClick) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(label);
+    button.addEventListener('click', () => {
+      if (button.disabled) return;
+      commitChoice(button);
+      onClick();
+    });
+    el('pending-projects').append(button);
+    return button;
+  }
+
+  function projectReference(title, code, tagName = 'strong') {
+    const reference = document.createElement(tagName);
+    const codeLabel = document.createElement('span');
+    codeLabel.className = 'project-code';
+    codeLabel.textContent = '(' + code + ')';
+    reference.append(title + ' ', codeLabel);
+    return reference;
+  }
+
+  function selectProject(id, nextStep = 1, firstMessage) {
+    if (loaded !== id) {
+      loaded = id;
+      const project = projects.get(id);
+      for (const step of steps.slice(1)) {
+        for (const input of step.querySelectorAll('input')) input.checked = false;
+      }
+      el('eval-title').value = project.title;
+      el('eval-description').value = project.description;
+      el('additional-tools').value = '';
+      for (const input of form.querySelectorAll('[name=used]')) input.checked = project.tools.includes(input.value);
+      el('used-hint').textContent = project.tools.length
+        ? 'As ferramentas para as quais você pediu licença já estão marcadas. Ajuste a lista para mostrar o que você realmente usou.'
+        : 'Marque as ferramentas que você usou. Inclua também ferramentas fora do catálogo.';
+    }
+    show(nextStep, {firstMessage});
+  }
+
+  function start(resumeCode, firstMessage) {
+    form.reset();
+    position = -1;
+    form.hidden = false;
+    loaded = undefined;
+    code = '';
+    edit = undefined;
+    el('eval-receipt').hidden = true;
+    const list = el('pending-projects');
+    list.replaceChildren();
+    for (const [id, project] of projects) {
+      if (project.approved || project.inReview) continue;
+      const details = document.createElement('span');
+      details.className = 'pending-project-details';
+      const name = projectReference(project.title, id);
+      const description = document.createElement('span');
+      description.className = 'pending-project-description';
+      description.textContent = project.description;
+      details.append(name, description);
+      addProjectButton(details, () => selectProject(id));
+    }
+    if (resumeCode && projects.has(resumeCode) && !projects.get(resumeCode).approved && !projects.get(resumeCode).inReview) {
+      selectProject(resumeCode, 2, firstMessage);
+      return;
+    }
+    if (!list.children.length) {
+      form.hidden = true;
+      openFlow('registration', {forRelease: true});
+      return;
+    }
+    const newProjectButton = addProjectButton('Cadastrar outro projeto', () => openFlow('registration', {forRelease: true}));
+    newProjectButton.classList.add('compact-action');
+    show(0);
+  }
+
+  function archiveEvaluationStep() {
+    const entry = document.createElement('article');
+    entry.className = 'reply evaluation-history';
+    entry.setAttribute('aria-label', 'Aura');
+    const avatar = form.parentElement.querySelector('.avatar').cloneNode(true);
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble form-bubble';
+    archiveChatMessage(steps[position], bubble, null);
+    entry.append(avatar, bubble);
+    el('evaluation').before(entry);
+  }
+  
+  function renderReview() {
+    const summary = el('eval-summary');
+    summary.replaceChildren();
+    for (const [index, step] of steps.entries()) {
+      const key = step.dataset.eval;
+      const label = reviewLabels[key];
+      if (!label || (key === 'types' && checked('data')[0] !== 'Sim')) continue;
+
+      const row = document.createElement('div');
+      row.className = 'eval-summary-row';
+      const term = document.createElement('dt');
+      term.textContent = label;
+      const detail = document.createElement('dd');
+      if (key === 'identity') {
+        const title = document.createElement('p');
+        const titleLabel = document.createElement('b');
+        titleLabel.textContent = 'Título:';
+        title.append(titleLabel, ' ', projectReference(el('eval-title').value, loaded, 'span'));
+        const description = document.createElement('p');
+        const descriptionLabel = document.createElement('b');
+        descriptionLabel.textContent = 'Descrição:';
+        description.append(descriptionLabel, ' ', el('eval-description').value);
+        detail.append(title, description);
+      } else {
+        detail.textContent = key === 'tools' ? toolsUsed().join(', ') : checked(key).join('; ');
+      }
+      const action = document.createElement('dd');
+      action.className = 'eval-summary-action';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Editar';
+      button.setAttribute('aria-label', 'Editar: ' + label);
+      button.addEventListener('click', () => editAnswer(index));
+      action.append(button);
+      row.append(term, detail, action);
+      summary.append(row);
+    }
+  }
+
+  function editAnswer(index) {
+    const key = steps[index].dataset.eval;
+    const fields = [...steps[index].querySelectorAll('input, textarea')];
+    if (key === 'data') fields.push(...steps[dataTypesIndex].querySelectorAll('input'));
+    edit = {
+      usedData: checked('data')[0] === 'Sim',
+      fields: fields.map(field => ({field, value: field.value, checked: field.checked}))
+    };
+    archiveEvaluationStep();
+    show(index);
+  }
+
+  function returnToReview(cancelled = false) {
+    if (cancelled) {
+      for (const {field, value, checked} of edit.fields) {
+        field.value = value;
+        if (field instanceof HTMLInputElement) field.checked = checked;
+      }
+    }
+    edit = undefined;
+    show(reviewIndex, {archive: !cancelled});
+  }
+
+  function show(index, {firstMessage, archive = true} = {}) {
+    if (archive && position >= 0 && index > position) archiveEvaluationStep();
+    if (index === 0) resetChoices(el('pending-projects'));
+    position = index;
+    steps.forEach((step, i) => { step.hidden = step.disabled = i !== index; });
+    const step = steps[index];
+    el('eval-error').textContent = '';
+    const isReview = index === reviewIndex;
+    el('eval-back').hidden = index === 0 || isReview;
+    el('eval-back').textContent = edit ? 'Cancelar' : step.dataset.eval === 'identity' ? 'Escolher outro projeto' : 'Voltar';
+    el('eval-next').hidden = index === 0;
+    el('eval-next').textContent = isReview ? 'Enviar para avaliação' : edit ? 'Salvar alteração' : 'Continuar';
+    if (isReview) renderReview();
+    if (firstMessage) {
+      const confirmation = firstMessage.querySelector('.bubble');
+      confirmation.tabIndex = -1;
+      revealChatMessage(firstMessage, confirmation, {instant: true, alignTop: true});
+      animateChatMessage(form, 90);
+    } else {
+      revealChatMessage(form, step.querySelector('legend'), {alignTop: true, animate: false});
+    }
+  }
+
+  function move(direction) {
+    let index = position + direction;
+    if (steps[index].dataset.eval === 'types' && checked('data')[0] !== 'Sim') index += direction;
+    show(index);
+  }
+
+  function receipt() {
+    archiveEvaluationStep();
+    form.hidden = true;
+    el('eval-receipt').hidden = false;
+    const projectCode = code;
+    const projectName = projects.get(projectCode).title;
+    const confirmation = el('eval-receipt');
+    const setOutcome = (status, message, approved) => {
+      status.textContent = approved ? 'Projeto liberado para uso' : 'Projeto encaminhado ao Comitê de IA';
+      message.replaceChildren(
+        approved ? 'A avaliação foi concluída. Você já pode disponibilizar ' : 'Aguarde a análise de ',
+        projectReference(projectName, projectCode),
+        approved ? ' para o público informado.' : ' antes de disponibilizá-lo. O Comitê de IA entrará em contato com você.'
+      );
+      projects.get(projectCode).approved = approved;
+      projects.get(projectCode).inReview = !approved;
+    };
+    setOutcome(el('eval-status'), el('eval-message'), false);
+    const archived = archiveChatMessage(confirmation, el('welcome'), null);
+    archived.classList.add('reply');
+    const alternate = archived.querySelector('button');
+    alternate.disabled = false;
+    alternate.addEventListener('click', () => {
+      setOutcome(archived.querySelector('strong'), archived.querySelector('p'), !projects.get(projectCode).approved);
+      updateWelcome();
+    });
+    openFlow('welcome', {keepCurrentHistory: false, confirmation: archived});
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const key = steps[position].dataset.eval;
+    if (key === 'choose') return;
+    const selection = checked(key);
+    if (key === 'identity') {
+      for (const input of [el('eval-title'), el('eval-description')]) input.value = input.value.trim();
+      if (!form.reportValidity()) return;
+    } else if (key !== 'review' && !(key === 'tools' ? toolsUsed().length : selection.length)) {
+      el('eval-error').textContent = key === 'tools' ? 'Selecione uma ferramenta ou escreva o nome da que você usou.' : 'Escolha uma resposta para continuar.';
+      return;
+    }
+    if (key === 'review') {
+      code = loaded;
+      projects.set(code, {...projects.get(code), title: el('eval-title').value, description: el('eval-description').value, tools: projects.get(code)?.tools || []});
+      receipt();
+      return;
+    }
+    if (edit) {
+      if (key === 'data' && (selection[0] !== 'Sim' || !edit.usedData)) {
+        for (const input of steps[dataTypesIndex].querySelectorAll('input')) input.checked = false;
+        if (selection[0] === 'Sim') {
+          show(dataTypesIndex, {archive: false});
+          return;
+        }
+      }
+      returnToReview();
+      return;
+    }
+    move(1);
+  });
+  el('eval-back').onclick = () => edit ? returnToReview(true) : move(-1);
+  function openFlow(flow, {forRelease = false, resumeCode, keepCurrentHistory = true, completed = false, confirmation} = {}) {
+    const welcome = el('welcome');
+    const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
+    if (active && keepCurrentHistory) {
+      for (const message of active.children) {
+        if (!message.hidden) {
+          const archived = archiveChatMessage(message, welcome, active);
+          if (completed || resumeCode) confirmation = archived;
+        }
+      }
+    }
+    if (!el('info-topics').hidden) archiveInfo();
+    for (const id of ['registration', 'evaluation']) el(id).hidden = id !== flow;
+    if (flow !== 'welcome') welcome.append(el(flow));
+    syncMessageComposer();
+    if (flow === 'evaluation') start(resumeCode, confirmation);
+    if (flow === 'registration') startRegistration(forRelease);
+    if (flow === 'welcome') {
+      updateWelcome();
+      showWelcomeOptions({instant: Boolean(active), confirmation});
+    }
+  }
+  document.addEventListener('aura:registration-finished', event => {
+    if (event.detail) {
+      openFlow('evaluation', {resumeCode: event.detail});
+    } else {
+      openFlow('welcome', {completed: true});
+    }
+  });
+  document.addEventListener('aura:open-flow', event => openFlow(event.detail));
+  el('switch-flow').onclick = () => openFlow('welcome');
+})();

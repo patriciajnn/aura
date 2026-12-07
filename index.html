@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura Responde</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+  <script src="avaliacao.js" defer></script>
+</head>
+<body>
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Barra lateral da Aura">
+    <div class="app-brand">
+      <span class="sidebar-label">Logo Aura</span>
+      <button type="button" id="sidebar-toggle" aria-controls="app-navigation" aria-expanded="false" aria-label="Expandir menu">
+        <span class="app-symbol" aria-hidden="true">&#xe94a;</span>
+      </button>
+    </div>
+    <nav id="app-navigation" aria-label="Navegação principal">
+      <div class="app-nav-group">
+        <p class="sidebar-label">Visão geral</p>
+        <a class="app-nav-item" href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html" aria-label="Relatório Executivo" title="Relatório Executivo"><span class="app-symbol" aria-hidden="true">&#xe91b;</span><span class="sidebar-label">Relatório Executivo</span></a>
+      </div>
+      <div class="app-nav-group">
+        <p class="sidebar-label">Gestão de IA</p>
+        <button class="app-nav-item" type="button" data-sidebar-topic="portfolio" aria-label="Portfólio de projetos" title="Portfólio de projetos"><span class="app-symbol" aria-hidden="true">&#xe930;</span><span class="sidebar-label">Portfólio de projetos</span></button>
+        <a class="app-nav-item" href="#aura-responde" aria-label="Aura Responde" aria-current="page" title="Aura Responde"><span class="app-symbol" aria-hidden="true">&#xe941;</span><span class="sidebar-label">Aura Responde</span></a>
+        <a class="app-nav-item" href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html#ferramentas" aria-label="Ferramentas homologadas" title="Ferramentas homologadas"><span class="app-symbol" aria-hidden="true">&#xeb23;</span><span class="sidebar-label">Ferramentas homologadas</span></a>
+      </div>
+      <div class="app-nav-group">
+        <p class="sidebar-label">Capacitação</p>
+        <button class="app-nav-item" type="button" data-sidebar-topic="academia" aria-label="AcademIA" title="AcademIA"><span class="app-symbol" aria-hidden="true">&#xead5;</span><span class="sidebar-label">AcademIA</span></button>
+      </div>
+      <div class="app-nav-group">
+        <p class="sidebar-label">Governança</p>
+        <button class="app-nav-item" type="button" data-sidebar-topic="politicas" aria-label="Políticas e normas" title="Políticas e normas"><span class="app-symbol" aria-hidden="true">&#xea7a;</span><span class="sidebar-label">Políticas e normas</span></button>
+      </div>
+    </nav>
+  </aside>
+  <header class="app-header">
+    <svg role="img" aria-label="Notificações" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+    <div class="app-profile">
+      <img src="dashboard-executivo-aura/assets/jorge-avatar-ficticio.png" width="40" height="40" alt="">
+      <span class="app-profile-details"><strong>Jorge Silva</strong><small>Colaborador</small></span>
+    </div>
+  </header>
+  <main class="shell" id="aura-responde">
+    <h1 class="page-title">Aura Responde</h1>
+<section class="chat" aria-label="Prévia da conversa">
+<div class="history" id="welcome">
+  <article class="reply" aria-label="Aura">
+    <span class="avatar" aria-hidden="true">✧</span>
+    <p class="bubble" id="welcome-message"></p>
+    <div class="shortcuts choice-cards" data-menu-options>
+      <button type="button" id="open-registration" data-menu-action="registration"><strong>Cadastrar um projeto em fase inicial</strong><small>Registre o projeto que você está começando e, se precisar, solicite licenças de ferramentas de IA.</small></button>
+      <button type="button" id="open-evaluation" data-menu-action="evaluation"><strong>Solicitar liberação de um projeto para uso</strong><small>Se o projeto está pronto, peça a avaliação da RD para disponibilizá-lo às pessoas que vão usá-lo.</small></button>
+      <button type="button" id="open-info" data-menu-action="info" aria-expanded="false" aria-controls="info-topics"><strong>Consultar informações sobre IA</strong><small>Explore projetos, ferramentas aprovadas, normas, cursos e formas de desenvolver projetos de IA na RD.</small></button>
+    </div>
+</article>
+<article class="reply" id="info-topics" aria-label="Aura" hidden>
+  <span class="avatar" aria-hidden="true">✧</span>
+  <div class="bubble">
+    <p tabindex="-1">Sobre o que você gostaria de saber? Escolha um tema ou escreva sua pergunta.</p>
+    <div class="shortcuts choice-cards" role="group" aria-label="Temas de consulta" data-choice-group>
+      <button type="button" data-info-topic="portfolio" data-answer="O portfólio reúne projetos e agentes de IA desenvolvidos na RD. Use a descrição e o código de cada projeto para identificar soluções que podem servir de referência para a sua equipe." data-link="https://www.microsoft.com/en-us/ai/ai-customer-stories" data-link-label="casos públicos de uso de IA"><strong>Portfólio de projetos</strong><small>Projetos e agentes de IA que já existem na RD.</small></button>
+      <button type="button" data-info-topic="marketplace" data-answer="O Marketplace reúne as ferramentas aprovadas pela RD. Use a orientação de cada ferramenta para entender para que ela serve e como pedir ou ativar uma licença. Para conhecer uma das ferramentas, consulte a documentação do Copilot." data-link="https://learn.microsoft.com/en-us/copilot/" data-link-label="documentação do Microsoft Copilot"><strong>Marketplace de ferramentas</strong><small>Ferramentas aprovadas, pedidos de licença e ativação.</small></button>
+      <button type="button" data-info-topic="politicas" data-answer="As políticas orientam como usar IA na RD. Antes de disponibilizar um projeto, informe quais ferramentas e dados ele usa e quem vai utilizá-lo. A RD usa essas informações na avaliação para liberação." data-link="https://www.nist.gov/itl/ai-risk-management-framework" data-link-label="referência pública sobre gestão de riscos em IA"><strong>Políticas e normas</strong><small>Regras para usar IA e disponibilizar projetos na RD.</small></button>
+      <button type="button" data-info-topic="academia" data-answer="A AcademIA é o espaço de aprendizagem da RD. Se você está começando, procure uma formação sobre IA generativa e pratique com tarefas do cotidiano, como resumir um texto ou organizar ideias." data-link="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/" data-link-label="curso público de introdução à IA generativa"><strong>AcademIA</strong><small>Cursos e treinamentos sobre IA.</small></button>
+      <button type="button" data-info-topic="metodologias" data-answer="Projetos Wide costumam usar ferramentas prontas para automatizar tarefas. Projetos Deep podem exigir trabalho de ciência de dados para criar ou adaptar modelos. Para explorar um exemplo de ferramentas prontas, veja a introdução ao Power Platform." data-link="https://learn.microsoft.com/en-us/training/paths/pl-900-power-platform-fundamentals/" data-link-label="introdução a ferramentas de automação"><strong>Metodologias</strong><small>Abordagens Deep e Wide para desenvolver projetos de IA.</small></button>
+    </div>
+  </div>
+</article>
+<div class="reply" id="info-answer" aria-label="Aura" hidden>
+  <span class="avatar" aria-hidden="true">✧</span>
+  <div class="bubble" tabindex="-1">
+    <strong id="info-question-echo"></strong>
+    <p id="info-answer-text"></p>
+    <a class="project-contact" id="info-learn-more" target="_blank" rel="noopener noreferrer" hidden></a>
+  </div>
+  <div class="shortcuts" role="group" aria-label="Opções após a resposta">
+    <button type="button" id="ask-again">Fazer outra pergunta</button>
+
+    <button type="button" id="ask-about-topic" disabled hidden>Perguntar mais sobre este tema (em breve)</button>
+  </div>
+</div>
+<div class="chat-flow" id="registration" hidden>
+        <article class="reply" data-panel="describe" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <p class="bubble" id="project-start-prompt" tabindex="-1">Descreva o projeto que você tem em mente. Pode começar com uma ideia inicial.</p>
+        </article>
+
+        <article class="outgoing" id="project-description-message" aria-label="Você"><p>Quero organizar melhor as decisões das reuniões.</p></article>
+
+        <article class="reply" data-panel="clarify" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <p class="bubble" tabindex="-1">Que tarefa ou problema o projeto ajuda a resolver? Se já estiver usando alguma ferramenta, conte qual é.</p>
+        </article>
+
+        <article class="outgoing" id="project-detail-message" aria-label="Você"><p>As reuniões são no Microsoft Teams. Hoje, registro as decisões e acompanho os responsáveis manualmente.</p></article>
+
+        <article class="reply" data-panel="results" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <div class="bubble" tabindex="-1">
+            <p id="similar-projects-intro">Encontrei 3 projetos parecidos com o seu.</p>
+            <p>Você pode conversar com quem criou um deles no Teams para ver se ele atende ao que você precisa. Se preferir criar o seu, escolha <strong>Quero criar meu projeto</strong> abaixo da lista.</p>
+            <ul class="project-list" role="list">
+              <li>
+                <strong>Atas e ações de reuniões no Teams <span class="project-code">(INI-1037)</span></strong>
+                <span>Resume reuniões no Teams e identifica ações e responsáveis.</span>
+                <a href="https://teams.microsoft.com/l/chat/0/0?users=mariana.lima%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">
+                  <span>Conversar com Mariana Lima no Teams</span>
+                </a>
+              </li>
+              <li>
+                <strong>Acompanhamento de ações no Planner <span class="project-code">(INI-1038)</span></strong>
+                <span>Organiza as pendências das reuniões por responsável e prazo.</span>
+                <a href="https://teams.microsoft.com/l/chat/0/0?users=rafael.costa%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">
+                  <span>Conversar com Rafael Costa no Teams</span>
+                </a>
+              </li>
+              <li>
+                <strong>Resumos de reuniões no SharePoint <span class="project-code">(INI-1039)</span></strong>
+                <span>Reúne os resumos e as decisões em uma biblioteca compartilhada.</span>
+                <a href="https://teams.microsoft.com/l/chat/0/0?users=camila.santos%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">
+                  <span>Conversar com Camila Santos no Teams</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="shortcuts" id="result-actions" data-choice-group>
+            <button class="primary" type="button" data-step="review">Quero criar meu projeto</button>
+            <button type="button" data-step="reuse">Já encontrei um projeto</button>
+          </div>
+        </article>
+
+        <article class="reply" data-panel="reuse" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <p class="bubble" tabindex="-1">Tudo certo. Se precisar de ajuda com outro projeto, pode voltar aqui.</p>
+        </article>
+
+        <article class="reply" data-panel="review" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <div class="bubble form-bubble" tabindex="-1">
+            <p><strong>Revise os dados do projeto antes de cadastrar.</strong></p>
+            <dl class="project-summary">
+              <dt id="review-title-label">Título sugerido</dt>
+              <dd id="review-title"></dd>
+              <dt>Descrição</dt>
+              <dd id="review-description"></dd>
+            </dl>
+            <div class="shortcuts form-actions" role="group" aria-label="Revisão dos dados do projeto">
+              <button class="primary" type="button" data-step="registered">Cadastrar projeto</button>
+              <button type="button" data-step="edit">Editar dados</button>
+              <button type="button" id="back-to-similar-projects" data-step="results">Voltar aos projetos</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="reply" data-panel="edit" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <form class="bubble form-bubble preview-form" id="edit-project" tabindex="-1">
+            <div class="form-field">
+              <label for="project-title">Título</label>
+              <input id="project-title" required maxlength="120">
+            </div>
+            <div class="form-field">
+              <label for="project-description">Descrição</label>
+              <textarea id="project-description" required maxlength="600" rows="4"></textarea>
+            </div>
+            <div class="shortcuts form-actions" role="group" aria-label="Edição dos dados do projeto">
+              <button class="primary" type="submit">Salvar e revisar</button>
+              <button type="button" id="cancel-project-edit" data-step="review">Cancelar edição</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="reply" data-panel="registered" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <div class="bubble" tabindex="-1">
+            <p>Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong>.</p>
+          </div>
+        </article>
+
+        <article class="reply" data-panel="license-offer" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <div class="bubble">
+            <p>Para seu projeto, recomendo o <strong>Microsoft 365 Copilot</strong>. Você precisa pedir alguma licença?</p>
+          </div>
+          <div class="shortcuts form-actions" id="license-actions" role="group" aria-label="Opções de licença" data-choice-group>
+            <button class="primary" type="button" data-step="requested" data-tools="Microsoft 365 Copilot">Solicitar licença do Copilot</button>
+            <button type="button" data-step="tool">Escolher outras ferramentas</button>
+            <button type="button" data-step="no-request">Concluir sem pedir licença</button>
+          </div>
+        </article>
+
+        <article class="reply" data-panel="tool" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <form class="bubble form-bubble" id="license-form" tabindex="-1">
+            <fieldset class="tool-options" aria-describedby="tool-hint">
+              <legend>Para quais ferramentas você precisa de licença?</legend>
+              <p id="tool-hint">Selecione apenas as ferramentas que você vai usar neste projeto.</p>
+              <label><input type="checkbox" name="tool" value="Microsoft 365 Copilot"> <span class="tool-option-copy"><span>Microsoft 365 Copilot</span><small>Recomendado para este projeto</small></span></label>
+              <label><input type="checkbox" name="tool" value="Ferramenta de exemplo A"> Ferramenta de exemplo A</label>
+              <label><input type="checkbox" name="tool" value="Ferramenta de exemplo B"> Ferramenta de exemplo B</label>
+              <label><input type="checkbox" name="tool" value="Ferramenta de exemplo C"> Ferramenta de exemplo C</label>
+              <label><input type="checkbox" name="tool" value="Ferramenta de exemplo D"> Ferramenta de exemplo D</label>
+              <label><input type="checkbox" name="tool" value="Ferramenta de exemplo E"> Ferramenta de exemplo E</label>
+            </fieldset>
+            <p id="tool-feedback" role="status"></p>
+            <div class="shortcuts form-actions" role="group" aria-label="Ações do pedido de licença">
+              <button class="primary" type="submit">Enviar pedido de licença</button>
+              <button type="button" data-step="no-request">Finalizar sem solicitar licença</button>
+              <button type="button" class="compact-navigation" data-step="registered">Voltar</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="reply" data-panel="no-request" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <p class="bubble" tabindex="-1">Seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong> está cadastrado. Nenhum pedido de licença foi aberto.</p>
+        </article>
+
+        <article class="reply" data-panel="requested" aria-label="Aura" hidden>
+          <span class="avatar" aria-hidden="true">✧</span>
+          <div class="bubble" tabindex="-1">
+            <p><strong>Solicitação de licença aberta</strong>
+              <span class="request-code" id="requested-tools"></span>
+              <span class="request-code">Código do pedido <strong id="license-code">LIC-10482</strong></span>
+            </p>
+            <p>Quando houver uma atualização sobre o pedido, vou avisar aqui no chat. O sininho no topo da Aura também vai sinalizar a novidade.</p>
+          </div>
+        </article>
+      </div>
+
+<div class="chat-flow evaluation" id="evaluation" hidden>
+  <article class="reply" aria-label="Aura"><span class="avatar" aria-hidden="true">✧</span>
+    <form class="bubble form-bubble" id="eval-form">
+      <fieldset class="tool-options" data-eval="choose" disabled hidden><legend tabindex="-1">Para qual projeto você quer solicitar liberação para uso?</legend>
+<p>Antes que as pessoas comecem a usar um projeto, ele precisa passar pela avaliação da RD. Alguns também precisam da análise do Comitê de IA.</p><p>Escolha um projeto cadastrado para revisar seus dados ou cadastre um projeto que já está pronto.</p><div class="shortcuts choice-cards" id="pending-projects" data-choice-group></div>
+</fieldset>
+<fieldset class="tool-options" data-eval="identity" disabled hidden><legend tabindex="-1">Confira os dados do projeto</legend>
+<div class="preview-form">
+  <div class="form-field">
+    <label for="eval-title">Nome do projeto</label>
+    <input type="text" id="eval-title" required maxlength="120">
+  </div>
+  <div class="form-field">
+    <label for="eval-description">Descrição</label>
+    <textarea id="eval-description" required rows="3" maxlength="600"></textarea>
+  </div>
+</div>
+</fieldset>
+<fieldset class="tool-options" data-eval="tools" disabled hidden><legend tabindex="-1">Quais ferramentas você usou no projeto?</legend>
+<p id="used-hint"></p><div id="used-tools"></div>
+<div class="preview-form">
+  <div class="form-field">
+    <label for="additional-tools">Outras ferramentas utilizadas (opcional)</label>
+    <input id="additional-tools" placeholder="Separe os nomes por vírgula">
+  </div>
+</div>
+</fieldset>
+<fieldset class="tool-options" data-eval="audience" disabled hidden><legend tabindex="-1">Quem vai usar o projeto?</legend>
+<p>Selecione todas as opções que se aplicam.</p><label><input type="checkbox" name="audience" value="Minha equipe"> Minha equipe</label>
+<label><input type="checkbox" name="audience" value="Outras áreas da empresa"> Outras áreas da empresa</label>
+<label><input type="checkbox" name="audience" value="Lojas ou centros de distribuição"> Lojas ou centros de distribuição</label>
+<label><input type="checkbox" name="audience" value="Clientes ou parceiros externos"> Clientes ou parceiros externos</label>
+</fieldset>
+<fieldset class="tool-options" data-eval="data" disabled hidden><legend tabindex="-1">O projeto usa informações de planilhas, arquivos ou sistemas?</legend>
+<label><input type="radio" name="data" value="Sim"> Sim</label>
+<label><input type="radio" name="data" value="Não"> Não</label>
+<label><input type="radio" name="data" value="Não sei"> Não sei</label>
+</fieldset>
+<fieldset class="tool-options" data-eval="types" disabled hidden><legend tabindex="-1">Que tipos de informação o projeto usa?</legend>
+<p>Selecione todas as opções que se aplicam.</p><label><input type="checkbox" name="types" value="Dados pessoais, como nome, CPF ou e-mail de uma pessoa"> Dados pessoais, como nome, CPF ou e-mail de uma pessoa</label>
+<label><input type="checkbox" name="types" value="Dados pessoais sensíveis, como informações sobre a saúde de uma pessoa ou biometria"> Dados pessoais sensíveis, como informações sobre a saúde de uma pessoa ou biometria</label>
+<label><input type="checkbox" name="types" value="Outras informações, como códigos de produtos ou quantidades em estoque"> Outras informações, como códigos de produtos ou quantidades em estoque</label>
+<label><input type="checkbox" name="types" value="Não sei identificar"> Não sei identificar</label>
+</fieldset>
+<fieldset class="tool-options" data-eval="outside" disabled hidden><legend tabindex="-1">Alguma parte do projeto funciona fora do ambiente controlado pela RD?</legend>
+<p>Por exemplo, o projeto envia ou armazena informações em algum serviço externo ao ambiente da RD?</p><label><input type="radio" name="outside" value="Sim"> Sim</label>
+<label><input type="radio" name="outside" value="Não"> Não</label>
+<label><input type="radio" name="outside" value="Não sei"> Não sei</label>
+</fieldset>
+<fieldset class="tool-options" data-eval="human" disabled hidden><legend tabindex="-1">O projeto faz recomendações ou toma decisões sem que uma pessoa as revise?</legend>
+<label><input type="radio" name="human" value="Sim"> Sim</label>
+<label><input type="radio" name="human" value="Não"> Não</label>
+<label><input type="radio" name="human" value="Não sei"> Não sei</label>
+</fieldset>
+<fieldset class="tool-options" data-eval="legal" disabled hidden><legend tabindex="-1">Existe obrigação legal ou do setor envolvida?</legend>
+<label><input type="radio" name="legal" value="Sim"> Sim</label>
+<label><input type="radio" name="legal" value="Não"> Não</label>
+<label><input type="radio" name="legal" value="Não sei"> Não sei</label>
+</fieldset>
+<fieldset class="tool-options" data-eval="review" disabled hidden><legend tabindex="-1">Revise as respostas antes de enviar</legend>
+<dl class="project-summary" id="eval-summary"></dl>
+</fieldset>
+      <p id="eval-error" role="alert"></p>
+      <div class="shortcuts" role="group" aria-label="Navegação da avaliação"><button class="primary" id="eval-next">Continuar</button><button type="button" id="eval-back">Voltar</button></div>
+    </form>
+    <div class="bubble" id="eval-receipt" hidden tabindex="-1"><strong id="eval-status"></strong><p id="eval-message"></p><div class="shortcuts"><button type="button" id="eval-alternate">Ver outro resultado simulado</button></div></div>
+  </article>
+</div>
+</div>
+<footer class="composer">
+  <form id="chat-message-form" aria-label="Enviar mensagem à Aura">
+    <div class="input-row">
+      <input id="chat-message" name="message" type="text" required maxlength="300" aria-label="Digite o que você quer fazer" placeholder="Digite o que você quer fazer">
+      <button type="submit" class="primary">Enviar</button>
+    </div>
+    <p id="chat-feedback" role="status"></p>
+  </form>
+  <nav class="shortcuts" aria-label="Fluxos da prévia"><button type="button" id="switch-flow" hidden>Ver opções do menu principal</button></nav>
+      </footer>
+    </section>
+  </main>
+  <div class="scenario-dock">
+    <button type="button" id="scenario-toggle" aria-expanded="false" aria-controls="scenario-tabs">Cenários da prévia</button>
+    <nav class="scenario-tabs" id="scenario-tabs" aria-label="Cenários da prévia">
+      <a href="?cenario=primeiro">Sem projetos</a>
+      <a href="?cenario=pendentes">Com projetos para avaliar</a>
+      <a href="?cenario=liberados">Só projetos liberados</a>
+    </nav>
+  </div>
+</body>
+</html>

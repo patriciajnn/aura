@@ -1,0 +1,461 @@
+const savedPreviewProjects = new Map();
+const panels = [...document.querySelectorAll('[data-panel]')];
+const resultActions = document.querySelector('#result-actions');
+const licenseActions = document.querySelector('#license-actions');
+const projectForm = document.querySelector('#edit-project');
+const titleField = document.querySelector('#project-title');
+const descriptionField = document.querySelector('#project-description');
+
+const licenseForm = document.querySelector('#license-form');
+const toolFeedback = document.querySelector('#tool-feedback');
+
+let nextProjectNumber = 1042;
+let nextLicenseNumber = 10482;
+let registrationCode;
+let registrationForRelease = false;
+let title = '';
+let description = '';
+
+const chatMessageAnimations = new WeakMap();
+
+function animateChatMessage(message, delay = 0) {
+  chatMessageAnimations.get(message)?.cancel();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const animation = message.animate([{opacity: 0}, {opacity: 1}], {
+    duration: 180,
+    delay,
+    easing: 'ease-out',
+    fill: 'backwards'
+  });
+  chatMessageAnimations.set(message, animation);
+}
+
+function revealChatMessage(message, focusTarget, {
+  instant = false, animate = true, delay = 0, alignTop = false
+} = {}) {
+  chatMessageAnimations.get(message)?.cancel();
+  const history = message.closest('.history');
+  const inset = parseFloat(getComputedStyle(history).paddingTop);
+  const top = history.scrollTop + message.getBoundingClientRect().top
+    - history.getBoundingClientRect().top - history.clientTop - inset;
+  const previousSpace = parseFloat(history.style.getPropertyValue('--simulation-scroll-space')) || 0;
+  const extraSpace = Math.ceil(top + history.clientHeight - history.scrollHeight + previousSpace);
+  if (alignTop && extraSpace > 0) {
+    history.style.setProperty('--simulation-scroll-space', extraSpace + 'px');
+  } else {
+    history.style.removeProperty('--simulation-scroll-space');
+  }
+  if (animate) animateChatMessage(message, delay);
+  focusTarget.focus({preventScroll: true});
+  history.scrollTo({
+    top,
+    behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
+
+function allocateProjectCode() {
+  return 'INI-' + nextProjectNumber++;
+}
+
+function startRegistration(forRelease = false) {
+  registrationForRelease = forRelease;
+  for (const entry of document.querySelectorAll('#registration > [data-registration-history]')) entry.remove();
+  document.querySelector('#project-start-prompt').textContent = forRelease
+    ? 'Descreva o que o seu projeto faz.'
+    : 'Descreva o projeto que você tem em mente. Pode começar com uma ideia inicial.';
+  document.querySelector('#back-to-similar-projects').hidden = forRelease;
+  registrationCode = undefined;
+  document.querySelector('#similar-projects-intro').textContent = 'Encontrei 3 projetos parecidos com o seu.';
+  title = 'Organização das decisões das reuniões';
+  description = ['#project-description-message p', '#project-detail-message p']
+    .map(selector => document.querySelector(selector).textContent).join('\n\n');
+  licenseForm.reset();
+  toolFeedback.textContent = '';
+  showStep(forRelease ? 'review' : 'results', '', document.querySelector('[data-panel="describe"]'));
+}
+
+function showStep(step, tools = '', firstMessage) {
+  syncMessageComposer();
+  if (step === 'requested') document.querySelector('#license-code').textContent = 'LIC-' + nextLicenseNumber++;
+  if (step === 'registered' && !registrationCode) {
+    registrationCode = allocateProjectCode();
+    for (const label of document.querySelectorAll('#registration [data-registration-code]')) label.textContent = registrationCode;
+    savedPreviewProjects.set(registrationCode, {title, description, tools: []});
+  }
+  const beforeRegistration = ['results', 'reuse', 'review', 'edit'].includes(step);
+  if (step === 'registered') resetChoices(licenseActions);
+  const offerLicenses = step === 'registered' && !registrationForRelease;
+  const panel = panels.find(({ dataset }) => dataset.panel === step);
+  const alreadyVisible = panel && !panel.hidden;
+  const returningToProjects = step === 'results' && !firstMessage && alreadyVisible;
+
+  for (const panel of panels) {
+    const name = panel.dataset.panel;
+    const showReceipt = name === 'registered' && !beforeRegistration;
+    const showOffer = name === 'license-offer' && offerLicenses;
+    const showPrompt = name === 'describe' || name === 'clarify';
+    const showMatches = name === 'results' && !registrationForRelease;
+    const hide = name !== step && !showReceipt && !showOffer && !showPrompt && !showMatches;
+    if (!firstMessage && !panel.hidden && (hide || (returningToProjects && name === 'results'))) {
+      const entry = archiveChatMessage(panel, panel.parentElement, panel);
+      entry.setAttribute('data-registration-history', '');
+    }
+    panel.hidden = hide;
+  }
+
+  if (step === 'results') resetChoices(resultActions);
+  if (returningToProjects) {
+    document.querySelector('#similar-projects-intro').textContent = 'Aqui estão os projetos parecidos para você consultar de novo.';
+  }
+  licenseActions.hidden = !offerLicenses;
+  document.querySelector('#review-title').textContent = title;
+  document.querySelector('#review-description').textContent = description;
+  for (const label of document.querySelectorAll('#registration [data-registration-title]')) label.textContent = title;
+  document.querySelector('#requested-tools').textContent = tools;
+
+  if (step === 'registered' && registrationForRelease) {
+    panel.parentElement.append(panel);
+    document.dispatchEvent(new CustomEvent('aura:registration-finished', {detail: registrationCode}));
+    return;
+  }
+  if (['reuse', 'no-request', 'requested'].includes(step)) {
+    panel.parentElement.append(panel);
+    document.dispatchEvent(new CustomEvent('aura:registration-finished'));
+    return;
+  }
+  const nextFocus = panel ? panel.querySelector('[tabindex="-1"]') : resultActions.querySelector('button');
+  if (panel) {
+    if (firstMessage) {
+      revealChatMessage(firstMessage, firstMessage.querySelector('[tabindex="-1"]'), {instant: true, alignTop: true});
+    } else {
+      if (!alreadyVisible || returningToProjects) panel.parentElement.append(panel);
+      if (offerLicenses) panel.parentElement.append(document.querySelector('[data-panel="license-offer"]'));
+      const nextMessage = alreadyVisible && offerLicenses
+        ? document.querySelector('[data-panel="license-offer"]')
+        : panel;
+      revealChatMessage(nextMessage, nextMessage === panel ? nextFocus : nextMessage.querySelector('button'), {alignTop: step === 'registered'});
+    }
+    if (offerLicenses && !alreadyVisible) {
+      animateChatMessage(document.querySelector('[data-panel="license-offer"]'), 90);
+    }
+  } else {
+    nextFocus.focus({preventScroll: true});
+  }
+}
+
+function resetChoices(group) {
+  for (const option of group.querySelectorAll('button')) {
+    option.disabled = false;
+    option.classList.remove('choice-selected');
+    option.querySelector('.choice-status')?.remove();
+  }
+}
+
+function commitChoice(button) {
+  const group = button.closest('[data-choice-group], [data-menu-options]');
+  if (!group) return;
+
+  button.classList.add('choice-selected');
+  const status = document.createElement('span');
+  status.className = 'choice-status';
+  status.setAttribute('role', 'img');
+  status.setAttribute('aria-label', 'Selecionado');
+  status.textContent = '✓';
+  button.append(status);
+  for (const option of group.querySelectorAll('button')) option.disabled = true;
+}
+
+function lockMenuOptions() {
+  for (const button of document.querySelectorAll('[data-menu-options] button')) button.disabled = true;
+}
+
+function runMenuAction(action) {
+  lockMenuOptions();
+  if (action === 'info') {
+    openInfoTopics();
+  } else {
+    document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: action}));
+  }
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-menu-action]:enabled');
+  if (!button) return;
+  commitChoice(button);
+  runMenuAction(button.dataset.menuAction);
+});
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-step]:enabled');
+  if (!button) return;
+
+  commitChoice(button);
+
+  if (button.dataset.step === 'edit') {
+    titleField.value = title;
+    descriptionField.value = description;
+  }
+
+  if (button.dataset.step === 'requested') savedPreviewProjects.get(registrationCode).tools = [button.dataset.tools];
+  showStep(button.dataset.step, button.dataset.tools);
+});
+
+projectForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  for (const field of [titleField, descriptionField]) {
+    field.value = field.value.trim();
+  }
+  if (!projectForm.reportValidity()) return;
+
+  title = titleField.value;
+  description = descriptionField.value;
+  showStep('review');
+});
+
+licenseForm.addEventListener('change', () => {
+  toolFeedback.textContent = '';
+});
+
+licenseForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const selected = new FormData(licenseForm).getAll('tool');
+  if (!selected.length) {
+    toolFeedback.textContent = 'Marque pelo menos uma ferramenta para enviar o pedido.';
+    licenseForm.elements.tool[0].focus();
+    return;
+  }
+
+  savedPreviewProjects.get(registrationCode).tools = selected;
+  showStep('requested', new Intl.ListFormat('pt-BR').format(selected));
+});
+
+const infoButton = document.querySelector('#open-info');
+const infoTopics = document.querySelector('#info-topics');
+const messageForm = document.querySelector('#chat-message-form');
+const messageInput = document.querySelector('#chat-message');
+const messageFeedback = document.querySelector('#chat-feedback');
+const infoAnswer = document.querySelector('#info-answer');
+
+function archiveChatMessage(message, destination, before) {
+  const copy = message.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.removeAttribute('tabindex');
+  for (const element of copy.querySelectorAll('[id], [tabindex]')) {
+    element.removeAttribute('id');
+    element.removeAttribute('tabindex');
+  }
+  for (const label of copy.querySelectorAll('label[for]')) label.removeAttribute('for');
+  for (const control of copy.querySelectorAll('button, input, select, textarea, fieldset')) {
+    control.disabled = true;
+  }
+  destination.insertBefore(copy, before);
+  return copy;
+}
+
+function showWelcomeOptions({instant = false, confirmation} = {}) {
+  const welcome = document.querySelector('#welcome');
+  const original = document.querySelector('#welcome-message').closest('.reply');
+  const message = original.cloneNode(true);
+  const prompt = message.querySelector('p');
+  prompt.removeAttribute('id');
+  prompt.tabIndex = -1;
+  prompt.textContent = 'O que você gostaria de fazer agora?';
+  const options = message.querySelector('[data-menu-options]');
+  resetChoices(options);
+  for (const button of options.querySelectorAll('button')) {
+    button.removeAttribute('id');
+    button.removeAttribute('aria-expanded');
+    button.removeAttribute('aria-controls');
+  }
+  welcome.append(message);
+  if (confirmation) {
+    const receipt = confirmation.matches('.bubble') ? confirmation : confirmation.querySelector('.bubble') || confirmation;
+    receipt.tabIndex = -1;
+    revealChatMessage(confirmation, receipt, {instant, alignTop: true});
+    animateChatMessage(message, 90);
+  } else {
+    revealChatMessage(message, prompt, {instant});
+  }
+}
+
+function archiveInfo() {
+  const welcome = document.querySelector('#welcome');
+  if (!infoTopics.hidden) {
+    archiveChatMessage(infoTopics, welcome, infoTopics);
+    if (!infoAnswer.hidden) archiveChatMessage(infoAnswer, welcome, infoAnswer);
+  }
+  infoTopics.hidden = true;
+  infoAnswer.hidden = true;
+  syncMessageComposer();
+  infoButton.setAttribute('aria-expanded', 'false');
+}
+
+function openInfoTopics() {
+  if (!infoTopics.hidden) {
+    revealChatMessage(infoTopics, infoTopics.querySelector('p'), {animate: false});
+    return;
+  }
+
+  resetChoices(infoTopics.querySelector('[data-choice-group]'));
+  document.querySelector('#welcome').append(infoTopics, infoAnswer);
+  infoTopics.hidden = false;
+  syncMessageComposer();
+  infoButton.setAttribute('aria-expanded', 'true');
+  revealChatMessage(infoTopics, infoTopics.querySelector('p'));
+}
+
+document.querySelector('#ask-again').addEventListener('click', () => {
+  messageInput.focus({preventScroll: true});
+});
+
+const infoTopicButtons = [...infoTopics.querySelectorAll('[data-info-topic]')];
+
+function showInfoAnswer(question, topic) {
+  const bubble = infoAnswer.querySelector('.bubble');
+  if (!infoAnswer.hidden) {
+    const previousAnswer = document.createElement('article');
+    previousAnswer.className = 'reply';
+    previousAnswer.setAttribute('aria-label', 'Aura');
+    archiveChatMessage(bubble, previousAnswer, null);
+    infoAnswer.before(previousAnswer);
+  }
+  document.querySelector('#info-question-echo').textContent = question;
+  document.querySelector('#info-answer-text').textContent = topic?.answer
+    || 'Ainda não tenho uma resposta para essa pergunta. Você pode escolher um dos temas acima ou perguntar de outra forma.';
+  const learnMore = document.querySelector('#info-learn-more');
+  learnMore.hidden = !topic;
+  if (topic) {
+    learnMore.href = topic.link;
+    learnMore.textContent = 'Saiba mais — ' + topic.linkLabel;
+  }
+  document.querySelector('#ask-about-topic').hidden = !topic;
+  infoAnswer.hidden = false;
+  revealChatMessage(infoAnswer, bubble);
+}
+
+for (const button of infoTopicButtons) {
+  button.addEventListener('click', () => {
+    if (button.disabled) return;
+    commitChoice(button);
+    showInfoAnswer(button.querySelector('strong').textContent, button.dataset);
+  });
+}
+
+const infoTopicsByKeyword = [
+  [/\b(cursos?|treinamentos?|academia|aprender|capacitacao)\b/, 'academia'],
+  [/\b(deep|wide|metodologias?)\b/, 'metodologias'],
+  [/\b(ferramentas?|licencas?|marketplace|copilot)\b/, 'marketplace'],
+  [/\b(politicas?|normas?|regras?|governanca|avaliacao|liberacao)\b/, 'politicas'],
+  [/\b(portfolio|projetos?|agentes?)\b/, 'portfolio'],
+];
+
+function normalizeRequest(request) {
+  return request.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function findInfoTopic(normalized) {
+  const topic = infoTopicsByKeyword.find(([keywords]) => keywords.test(normalized));
+  return infoTopicButtons.find(option => option.dataset.infoTopic === topic?.[1]);
+}
+
+function syncMessageComposer() {
+  const inFlow = !document.querySelector('#registration').hidden || !document.querySelector('#evaluation').hidden;
+  messageForm.hidden = inFlow;
+  document.querySelector('#switch-flow').hidden = !inFlow && infoTopics.hidden;
+  const prompt = infoTopics.hidden ? 'Digite o que você quer fazer' : 'Escreva sua pergunta sobre IA';
+  messageInput.placeholder = prompt;
+  messageInput.setAttribute('aria-label', prompt);
+  messageForm.reset();
+  messageFeedback.textContent = '';
+}
+
+messageForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (messageForm.hidden) return;
+
+  const request = messageInput.value.trim();
+  if (!request) {
+    messageInput.value = '';
+    messageForm.reportValidity();
+    return;
+  }
+
+  const normalized = normalizeRequest(request);
+  const topic = findInfoTopic(normalized);
+  messageInput.value = '';
+  messageFeedback.textContent = '';
+  if (!infoTopics.hidden) {
+    showInfoAnswer(request, topic?.dataset);
+    return;
+  }
+
+  const release = /\b(projeto pronto|pronto para uso|liberar|liberacao|avaliar|avaliacao|aprovar|aprovacao)\b/;
+  const registration = /\b(cadastrar|cadastro|registrar|inscrever|criar|ideia|novo projeto|pedir licencas?|solicitar licencas?)\b/;
+  const question = /[?]|\b(como|onde|quais?|qual|por que|o que|sobre)\b/;
+
+  if (topic && question.test(normalized)) {
+    runMenuAction('info');
+    showInfoAnswer(request, topic.dataset);
+  } else if (release.test(normalized)) {
+    runMenuAction('evaluation');
+  } else if (registration.test(normalized)) {
+    runMenuAction('registration');
+  } else if (topic || /\b(consultar|informacoes|duvidas?)\b/.test(normalized)) {
+    runMenuAction('info');
+    if (topic) showInfoAnswer(request, topic.dataset);
+  } else {
+    messageInput.value = request;
+    messageFeedback.textContent = 'Você quer cadastrar um projeto, solicitar liberação para uso ou consultar informações sobre IA?';
+    messageInput.focus();
+  }
+});
+
+const sidebar = document.querySelector('#app-sidebar');
+const sidebarToggle = document.querySelector('#sidebar-toggle');
+const scenarioDock = document.querySelector('.scenario-dock');
+const scenarioToggle = document.querySelector('#scenario-toggle');
+
+function setSidebarExpanded(expanded) {
+  sidebar.classList.toggle('is-expanded', expanded);
+  sidebarToggle.setAttribute('aria-expanded', String(expanded));
+  sidebarToggle.setAttribute('aria-label', expanded ? 'Recolher menu' : 'Expandir menu');
+}
+
+sidebarToggle.addEventListener('click', () => {
+  setSidebarExpanded(!sidebar.classList.contains('is-expanded'));
+});
+
+scenarioToggle.addEventListener('click', () => {
+  scenarioToggle.setAttribute('aria-expanded', String(scenarioToggle.getAttribute('aria-expanded') === 'false'));
+});
+
+sidebar.addEventListener('click', event => {
+  const item = event.target.closest('.app-nav-item');
+  if (!item) return;
+  setSidebarExpanded(false);
+  if (!item.dataset.sidebarTopic) return;
+
+  if (messageForm.hidden) {
+    document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: 'welcome'}));
+  } else {
+    archiveInfo();
+  }
+  runMenuAction('info');
+  infoTopicButtons.find(button => button.dataset.infoTopic === item.dataset.sidebarTopic).click();
+});
+
+document.addEventListener('click', event => {
+  if (!scenarioDock.contains(event.target)) scenarioToggle.setAttribute('aria-expanded', 'false');
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (sidebar.classList.contains('is-expanded')) {
+    setSidebarExpanded(false);
+    sidebarToggle.focus({preventScroll: true});
+  } else if (scenarioToggle.getAttribute('aria-expanded') === 'true' && scenarioToggle.getClientRects().length) {
+    scenarioToggle.setAttribute('aria-expanded', 'false');
+    scenarioToggle.focus({preventScroll: true});
+  }
+});
