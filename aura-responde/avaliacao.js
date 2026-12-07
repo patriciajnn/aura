@@ -93,9 +93,10 @@
     next.textContent = denied
       ? 'O pedido foi reprovado porque todas as licenças disponíveis já estão em uso. Você pode [ação].'
       : 'Vou avisar você por aqui quando houver novidade. Você também verá um aviso no sininho.';
-    const prompt = document.createElement('p');
-    prompt.textContent = 'O que você gostaria de fazer agora?';
-    el('welcome-message').append(intro, request, statuses, next, prompt);
+    const update = el('license-update');
+    update.querySelector('.bubble').append(intro, request, statuses, next);
+    update.hidden = false;
+    el('welcome-message').textContent = 'O que você gostaria de fazer agora?';
   } else {
     el('welcome-message').textContent = greetings[scenario] ?? greetings.primeiro;
   }
