@@ -396,7 +396,7 @@ messageForm.addEventListener('submit', event => {
   if (wantsToResume || wantsOtherOptions) {
     const action = wantsToResume ? 'resume' : 'welcome';
     const returningButton = document.querySelector(
-      ':is(#returning-welcome, #returning-summary):not([hidden]) button[data-menu-action="' + action + '"]:enabled'
+      '#returning-welcome:not([hidden]) button[data-menu-action="' + action + '"]:enabled'
     );
     if (returningButton) {
       returningButton.click();

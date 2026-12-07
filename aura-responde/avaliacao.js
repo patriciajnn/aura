@@ -26,20 +26,22 @@
     projects.set('INI-1037', {title: 'Atas e ações de reuniões no Teams', description: 'Preparar atas com decisões e responsáveis.', tools: ['Microsoft 365 Copilot']});
     projects.set('INI-1040', {title: 'Resumo de reuniões operacionais', description: 'Resumir os próximos passos das reuniões.', tools: []});
   }
-  const previousConversation = scenario === 'pendentes' ? {
-    projectCode: 'INI-1037',
-    goal: 'registrar as decisões das reuniões e quem ficou responsável por cada tarefa'
-  } : null;
+  const pendingProjects = () => [...projects].filter(([, project]) => !project.approved && !project.inReview);
+  const projectCount = count => count + (count === 1 ? ' projeto cadastrado' : ' projetos cadastrados');
+  const chooseProjectCopy = {
+    prompt: el('choose-project-prompt').textContent,
+    context: el('choose-project-context').textContent,
+    hint: el('choose-project-hint').textContent
+  };
   function updateWelcome() {
-    const pending = [...projects.values()].filter(project => !project.approved && !project.inReview).length;
+    const pending = pendingProjects().length;
     const message = el('welcome-message');
     const registrationButton = el('open-registration');
     const releaseButton = el('open-evaluation');
     if (!pending) releaseButton.before(registrationButton);
     if (pending) {
       registrationButton.before(releaseButton);
-      const count = pending === 1 ? '1 projeto cadastrado' : pending + ' projetos cadastrados';
-      message.textContent = 'Encontrei ' + count + ' com opção de solicitar liberação para uso. Se algum já está pronto, posso ajudar você a começar por ele.';
+      message.textContent = 'Encontrei ' + projectCount(pending) + ' com opção de solicitar liberação para uso. Se algum já está pronto, posso ajudar você a começar por ele.';
     } else if (!projects.size) {
       message.textContent = 'Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?';
     } else if ([...projects.values()].every(project => project.approved)) {
@@ -49,7 +51,11 @@
     }
   }
   updateWelcome();
-  if (previousConversation) {
+  const returningCount = scenario === 'pendentes' ? pendingProjects().length : 0;
+  if (returningCount) {
+    el('returning-projects-hint').textContent = returningCount === 1
+      ? 'Peça a avaliação do seu projeto cadastrado para liberá-lo para uso.'
+      : 'Peça a avaliação dos seus ' + projectCount(returningCount) + ' para liberá-los para uso.';
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
   }
@@ -109,7 +115,7 @@
     show(nextStep, {firstMessage});
   }
 
-  function start(resumeCode, firstMessage, resumeStep) {
+  function start(resumeCode, firstMessage, returning) {
     form.reset();
     position = -1;
     form.hidden = false;
@@ -119,8 +125,15 @@
     el('eval-receipt').hidden = true;
     const list = el('pending-projects');
     list.replaceChildren();
-    for (const [id, project] of projects) {
-      if (project.approved || project.inReview) continue;
+    const pending = pendingProjects();
+    el('choose-project-prompt').textContent = returning ? 'Qual projeto você quer revisar?' : chooseProjectCopy.prompt;
+    el('choose-project-context').textContent = returning
+      ? 'Na última conversa, ficou pendente pedir a avaliação de ' + projectCount(pending.length) + '.'
+      : chooseProjectCopy.context;
+    el('choose-project-hint').textContent = returning
+      ? 'Escolha um projeto pronto para conferir os dados. A avaliação é feita um projeto por vez.'
+      : chooseProjectCopy.hint;
+    for (const [id, project] of pending) {
       const details = document.createElement('span');
       details.className = 'pending-project-details';
       const name = projectReference(project.title, id);
@@ -131,7 +144,7 @@
       addProjectButton(details, () => selectProject(id));
     }
     if (resumeCode && projects.has(resumeCode) && !projects.get(resumeCode).approved && !projects.get(resumeCode).inReview) {
-      selectProject(resumeCode, resumeStep, firstMessage);
+      selectProject(resumeCode, 2, firstMessage);
       return;
     }
     if (!list.children.length) {
@@ -139,8 +152,10 @@
       openFlow('registration', {forRelease: true});
       return;
     }
-    const newProjectButton = addProjectButton('Cadastrar outro projeto', () => openFlow('registration', {forRelease: true}));
-    newProjectButton.classList.add('compact-action');
+    if (!returning) {
+      const newProjectButton = addProjectButton('Cadastrar outro projeto', () => openFlow('registration', {forRelease: true}));
+      newProjectButton.classList.add('compact-action');
+    }
     show(0);
   }
 
@@ -308,7 +323,7 @@
     move(1);
   });
   el('eval-back').onclick = () => edit ? returnToReview(true) : move(-1);
-  function openFlow(flow, {forRelease = false, resumeCode, resumeStep = 2, keepCurrentHistory = true, completed = false, confirmation} = {}) {
+  function openFlow(flow, {forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
     const welcome = el('welcome');
     const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
     if (active && keepCurrentHistory) {
@@ -323,7 +338,7 @@
     for (const id of ['registration', 'evaluation']) el(id).hidden = id !== flow;
     if (flow !== 'welcome') welcome.append(el(flow));
     syncMessageComposer();
-    if (flow === 'evaluation') start(resumeCode, confirmation, resumeStep);
+    if (flow === 'evaluation') start(resumeCode, confirmation, returning);
     if (flow === 'registration') startRegistration(forRelease);
     if (flow === 'welcome') {
       updateWelcome();
@@ -339,30 +354,15 @@
   });
   document.addEventListener('aura:open-flow', event => {
     const flow = event.detail;
-    if (flow !== 'resume' && flow !== 'resume-evaluation') {
+    if (flow !== 'resume') {
       openFlow(flow);
       return;
     }
-    const project = projects.get(previousConversation?.projectCode);
-    if (!project || project.approved || project.inReview) {
+    if (!pendingProjects().length) {
       openFlow('welcome');
       return;
     }
-    const {projectCode, goal} = previousConversation;
-    if (flow === 'resume-evaluation') {
-      openFlow('evaluation', {resumeCode: projectCode, resumeStep: 1});
-      return;
-    }
-    const summary = el('returning-summary');
-    el('returning-summary-text').replaceChildren(
-      'Na última conversa, você cadastrou ',
-      projectReference(project.title, projectCode),
-      ' para ' + goal + '.'
-    );
-    resetChoices(summary.querySelector('[data-menu-options]'));
-    el('welcome').append(summary);
-    summary.hidden = false;
-    revealChatMessage(summary, summary.querySelector('.bubble'), {alignTop: true});
+    openFlow('evaluation', {returning: true});
   });
   el('switch-flow').onclick = () => openFlow('welcome');
 })();

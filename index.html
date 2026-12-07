@@ -66,19 +66,8 @@
       <p>Quer continuar de onde paramos ou fazer outra coisa hoje?</p>
     </div>
     <div class="shortcuts choice-cards" data-menu-options>
-      <button type="button" data-menu-action="resume"><strong>Continuar de onde paramos</strong><small>Relembre o projeto da última conversa.</small></button>
+      <button type="button" data-menu-action="resume"><strong>Continuar de onde paramos</strong><small id="returning-projects-hint"></small></button>
       <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Veja as opções de cadastro, liberação para uso e consulta sobre IA.</small></button>
-    </div>
-  </article>
-  <article class="reply" id="returning-summary" aria-label="Aura" hidden>
-    <span class="avatar" aria-hidden="true">✧</span>
-    <div class="bubble" tabindex="-1">
-      <p id="returning-summary-text"></p>
-      <p>Se o projeto já estiver pronto, posso ajudar você a solicitar a liberação para uso.</p>
-    </div>
-    <div class="shortcuts choice-cards" data-menu-options>
-      <button type="button" data-menu-action="resume-evaluation"><strong>Solicitar liberação para uso</strong><small>Revise os dados desse projeto e siga para a avaliação.</small></button>
-      <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Veja as outras opções do menu principal.</small></button>
     </div>
   </article>
   <article class="reply" aria-label="Aura">
@@ -268,8 +257,8 @@
 <div class="chat-flow evaluation" id="evaluation" hidden>
   <article class="reply" aria-label="Aura"><span class="avatar" aria-hidden="true">✧</span>
     <form class="bubble form-bubble" id="eval-form">
-      <fieldset class="tool-options" data-eval="choose" disabled hidden><legend tabindex="-1">Para qual projeto você quer solicitar liberação para uso?</legend>
-<p>A RD Saúde avalia o projeto antes que as pessoas comecem a usá-lo. Em alguns casos, o Comitê de IA também precisa analisá-lo.</p><p>Posso ajudar você a revisar um projeto cadastrado ou a cadastrar um projeto que já está pronto.</p><div class="shortcuts choice-cards" id="pending-projects" data-choice-group></div>
+      <fieldset class="tool-options" data-eval="choose" disabled hidden><legend id="choose-project-prompt" tabindex="-1">Para qual projeto você quer solicitar liberação para uso?</legend>
+<p id="choose-project-context">A RD Saúde avalia o projeto antes que as pessoas comecem a usá-lo. Em alguns casos, o Comitê de IA também precisa analisá-lo.</p><p id="choose-project-hint">Posso ajudar você a revisar um projeto cadastrado ou a cadastrar um projeto que já está pronto.</p><div class="shortcuts choice-cards" id="pending-projects" data-choice-group></div>
 </fieldset>
 <fieldset class="tool-options" data-eval="identity" disabled hidden><legend tabindex="-1">Confira os dados que tenho do projeto</legend>
 <div class="preview-form">
