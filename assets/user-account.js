@@ -3,7 +3,6 @@
   const trigger = account.querySelector('.user-account-trigger');
   const menu = account.querySelector('.user-account-menu');
   const options = [...menu.querySelectorAll('[role="menuitemradio"]')];
-  const profile = account.querySelector('[data-current-profile]');
 
   function close({restoreFocus = false} = {}) {
     trigger.setAttribute('aria-expanded', 'false');
@@ -33,14 +32,8 @@
 
   menu.addEventListener('click', event => {
     const option = event.target.closest('[role="menuitemradio"]');
-    if (!option) return;
-    if (profile) {
-      options.forEach(item => item.setAttribute('aria-checked', String(item === option)));
-      profile.textContent = option.textContent.trim();
-    } else {
-      if (option.getAttribute('aria-checked') !== 'true') return;
-      event.preventDefault();
-    }
+    if (option?.getAttribute('aria-checked') !== 'true') return;
+    event.preventDefault();
     close({restoreFocus: true});
   });
 

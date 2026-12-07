@@ -5617,6 +5617,14 @@ input:-webkit-autofill,
   display:flex;align-items:center;min-block-size:var(--sizing-medium);
   margin:0;font-size:20px;white-space:nowrap
 }
+.report-heading { min-width:0 }
+#report-directory { margin:0; color:#575757; font-size:14px; line-height:1.4 }
+body[data-report-view="diretor"] .report-toolbar { align-items:center }
+body[data-report-view="diretor"] #dashboard-filters {
+  grid-template-columns:minmax(0,1fr);
+  width:min(100%,var(--period-filter-width))
+}
+#director-consumption { margin-bottom:24px }
 #dashboard-filters{
   --area-filter-width:clamp(145px,14vw,225px);
   --period-filter-width:clamp(190px,14vw,225px);
