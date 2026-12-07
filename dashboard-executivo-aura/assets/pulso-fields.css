@@ -5626,13 +5626,12 @@ body[data-report-view="diretor"] #dashboard-filters {
 }
 body[data-report-view="diretor"] .overview {
   container: director-overview / inline-size;
-  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
   margin-bottom:24px
 }
-body[data-report-view="diretor"] .overview > .panel,
-body[data-report-view="diretor"] .overview > #ferramentas {
-  grid-column:span 12;
+body[data-report-view="diretor"] .overview > :is(.panel,#ferramentas) {
+  grid-column:span 2;
   min-width:0
 }
 body[data-report-view="diretor"] .overview #director-consumption .directory-consumption-table {
@@ -5651,9 +5650,10 @@ body[data-report-view="diretor"] .overview > :is(#director-consumption,#ferramen
   text-align:right
 }
 @container director-overview (min-width:900px) {
-  body[data-report-view="diretor"] .overview > .panel { grid-column:span 6 }
-  body[data-report-view="diretor"] .overview > #director-consumption { grid-column:span 5 }
-  body[data-report-view="diretor"] .overview > #ferramentas { grid-column:span 7 }
+  body[data-report-view="diretor"] .overview > :is(.panel,#ferramentas) { grid-column:span 1 }
+}
+body[data-report-view="diretor"] #project-table-viewport:not([data-paginated]) {
+  min-height:var(--project-five-row-height,0px)
 }
 #dashboard-filters{
   --area-filter-width:clamp(145px,14vw,225px);

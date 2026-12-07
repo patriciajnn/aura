@@ -1323,7 +1323,7 @@ function prepareStickyTableHeaders(){
     tableWrap.className='directory-sheet-table-wrap';
     tableWrap.append(directorConsumption);
     summary.append(panelHeading,tableWrap);
-    one('.overview').prepend(summary,one('#ferramentas'));
+    one('.overview').insertBefore(summary,one('#ferramentas'));
     one('.vp-workbench').remove();
 
     const availableRows=new Set(availableProjects.map(project=>project.row));
@@ -1389,6 +1389,7 @@ function prepareStickyTableHeaders(){
   const projectTracks=projectHeaders.map(()=>projectColumns.appendChild(document.createElement('col')));
   const pagination=one('#project-pagination');
   const pageSize=10;
+  const directorMinimumRows=5;
   const projectsByRow=new Map(projects.map(project=>[project.row,project]));
   function updateProjectScroll() {
     const {clientWidth,scrollWidth,scrollLeft}=projectTableViewport;
@@ -1427,6 +1428,14 @@ function prepareStickyTableHeaders(){
     projectEmpty.hidden=true;
     projectTableViewport.style.minHeight='0px';
     projectSpace.style.setProperty('--project-page-height',projectTableViewport.getBoundingClientRect().height+'px');
+    if(directorDirectory){
+      const measuredRows=rows.slice(0,directorMinimumRows);
+      const bodyHeight=measuredRows.reduce((height,row)=>height+row.getBoundingClientRect().height,0);
+      const rowHeight=measuredRows.length?bodyHeight/measuredRows.length:64;
+      const headerHeight=projectTable.tHead.getBoundingClientRect().height;
+      const unusedRows=directorMinimumRows-measuredRows.length;
+      projectSpace.style.setProperty('--project-five-row-height',Math.ceil(headerHeight+bodyHeight+unusedRows*rowHeight)+'px');
+    }
     projectSpace.style.minHeight=projectPanel.getBoundingClientRect().height+'px';
     projectTableViewport.style.removeProperty('min-height');
     rows.forEach((row,index)=>{row.hidden=wasHidden[index]});
