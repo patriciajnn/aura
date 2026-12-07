@@ -5707,7 +5707,7 @@ input::placeholder,textarea::placeholder{font-family:inherit}
 .project-toolbar h2{margin:0}
 .sectiontitle.project-toolbar::after{order:1}
 @media(min-width:850px){
-  .sectiontitle.project-toolbar>.project-table-heading,.sectiontitle.project-toolbar::after{
+  .sectiontitle.project-toolbar>h2,.sectiontitle.project-toolbar::after{
     align-self:flex-end;
     transform:translateY(calc((100% - var(--sizing-medium)) / 2))
   }
