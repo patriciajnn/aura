@@ -273,7 +273,7 @@ small, .project-code {
   align-self: center;
   width: min(100%, 55rem);
 }
-.page-title { margin: 0 0 28px; font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.page-title { margin: 0 0 22px; font-size: 1.25rem; font-weight: 700; line-height: 1; }
 button, input, textarea, select { font: inherit; }
 button:disabled { opacity: 1; }
 

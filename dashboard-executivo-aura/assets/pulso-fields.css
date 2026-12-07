@@ -5612,8 +5612,11 @@ input:-webkit-autofill,
 
 }
 .pulso-field{width:min(100%,240px);min-width:0}.pulso-field:focus-within{position:relative;z-index:5}.pulso-field [data-testid="select-option-menu"]{max-height:300px;overflow:auto;background:white;z-index:9}
-.report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-.report-toolbar h1{margin:0;white-space:nowrap}
+.report-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.report-toolbar h1{
+  display:flex;align-items:center;min-block-size:var(--sizing-medium);
+  margin:0;font-size:20px;white-space:nowrap
+}
 #dashboard-filters{
   --area-filter-width:clamp(145px,14vw,225px);
   --period-filter-width:clamp(190px,14vw,225px);
