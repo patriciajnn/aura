@@ -16,8 +16,9 @@
   };
   const projects = savedPreviewProjects;
   const scenarioOptions = [...document.querySelectorAll('.user-account-menu a')];
-  const scenario = new URLSearchParams(location.search).get('cenario');
-  const activeScenario = scenarioOptions.find(option => new URL(option.href).searchParams.get('cenario') === scenario) || scenarioOptions[0];
+  const requestedScenario = new URLSearchParams(location.search).get('cenario');
+  const activeScenario = scenarioOptions.find(option => new URL(option.href).searchParams.get('cenario') === requestedScenario) || scenarioOptions[0];
+  const scenario = new URL(activeScenario.href).searchParams.get('cenario');
   scenarioOptions.forEach(option => option.setAttribute('aria-checked', String(option === activeScenario)));
   if (scenario === 'pendentes' || scenario === 'liberados') {
     projects.set('INI-1038', {title: 'Consulta de materiais da equipe', description: 'Localizar materiais internos.', tools: [], approved: true});
@@ -32,24 +33,21 @@
     context: el('choose-project-context').textContent,
     hint: el('choose-project-hint').textContent
   };
-  function updateWelcome() {
-    const pending = pendingProjects().length;
-    const message = el('welcome-message');
+  function updateMainMenuOrder() {
     const registrationButton = el('open-registration');
     const releaseButton = el('open-evaluation');
-    if (!pending) releaseButton.before(registrationButton);
-    if (pending) {
+    if (pendingProjects().length) {
       registrationButton.before(releaseButton);
-      message.textContent = 'Encontrei ' + projectCount(pending) + ' com opção de solicitar liberação para uso. Se algum já está pronto, posso ajudar você a começar por ele.';
-    } else if (!projects.size) {
-      message.textContent = 'Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?';
-    } else if ([...projects.values()].every(project => project.approved)) {
-      message.textContent = 'Vi que seus projetos cadastrados já estão liberados para uso. Como posso ajudar agora?';
     } else {
-      message.textContent = 'Vi que você tem projeto em análise pelo Comitê de IA. Como posso ajudar agora?';
+      releaseButton.before(registrationButton);
     }
   }
-  updateWelcome();
+  updateMainMenuOrder();
+  const greetings = {
+    primeiro: 'Oi! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você?',
+    'retorno-sem-projetos': 'Oi! Posso ajudar você com um projeto ou uma dúvida sobre IA.',
+    liberados: 'Oi! Seus projetos cadastrados já estão liberados para uso. Como posso ajudar você agora?'
+  };
   const returningCount = scenario === 'pendentes' ? pendingProjects().length : 0;
   if (returningCount) {
     el('returning-projects-hint').textContent = returningCount === 1
@@ -57,6 +55,8 @@
       : 'Peça a avaliação dos seus ' + projectCount(returningCount) + ' para liberá-los para uso.';
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
+  } else {
+    el('welcome-message').textContent = greetings[scenario] ?? greetings.primeiro;
   }
   let position = -1;
   let code = '';
@@ -284,7 +284,7 @@
     alternate.disabled = false;
     alternate.addEventListener('click', () => {
       setOutcome(archived.querySelector('strong'), archived.querySelector('p'), !projects.get(projectCode).approved);
-      updateWelcome();
+      updateMainMenuOrder();
     });
     openFlow('welcome', {keepCurrentHistory: false, confirmation: archived});
   }
@@ -339,7 +339,7 @@
     if (flow === 'evaluation') start(resumeCode, confirmation, returning);
     if (flow === 'registration') startRegistration(forRelease);
     if (flow === 'welcome') {
-      updateWelcome();
+      updateMainMenuOrder();
       showWelcomeOptions({instant: Boolean(active), confirmation});
     }
   }
