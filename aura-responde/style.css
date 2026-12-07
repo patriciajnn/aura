@@ -242,7 +242,7 @@ small, .project-code {
 
 .app-header {
   grid-area: 1 / 2;
-  min-height: 76px;
+  min-height: var(--account-header-height);
   padding-inline: 36px;
   display: flex;
   align-items: center;
@@ -370,7 +370,7 @@ p, ul { margin: 0; }
     line-height: 1.15;
   }
   .app-brand { margin-block-end: 26px; }
-  .app-header { min-height: 62px; padding-inline: 10px; gap: 10px; }
+  .app-header { padding-inline: 10px; gap: 10px; }
   .shell { padding-block: 20px 8px; }
   .page-title { margin-block-end: 16px; }
   .history { padding-inline: 32px 12px; }
