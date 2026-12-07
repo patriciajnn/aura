@@ -257,7 +257,7 @@ function showWelcomeOptions({instant = false, confirmation} = {}) {
   const original = document.querySelector('#welcome-message').closest('.reply');
   const message = original.cloneNode(true);
   message.hidden = false;
-  const prompt = message.querySelector('p');
+  const prompt = message.querySelector('.bubble');
   prompt.removeAttribute('id');
   prompt.tabIndex = -1;
   prompt.textContent = 'O que você gostaria de fazer agora?';
