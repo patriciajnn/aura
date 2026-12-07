@@ -27,12 +27,13 @@
     projects.set('INI-1037', {title: 'Atas e ações de reuniões no Teams', description: 'Preparar atas com decisões e responsáveis.', tools: ['Microsoft 365 Copilot']});
     projects.set('INI-1040', {title: 'Resumo de reuniões operacionais', description: 'Resumir os próximos passos das reuniões.', tools: []});
   }
-  const licenseScenario = scenario === 'licencas-pendentes' || scenario === 'licencas-parciais';
+  const denied = scenario === 'licenca-reprovada';
+  const licenseScenario = denied || scenario === 'licencas-pendentes' || scenario === 'licencas-parciais';
   if (licenseScenario) {
     projects.set('INI-1037', {
       title: 'Atas e ações de reuniões no Teams',
       description: 'Preparar atas com decisões e responsáveis.',
-      tools: ['Microsoft 365 Copilot', 'Ferramenta de exemplo A']
+      tools: denied ? ['Microsoft 365 Copilot'] : ['Microsoft 365 Copilot', 'Ferramenta de exemplo A']
     });
   }
   const pendingProjects = () => [...projects].filter(([, project]) => !project.approved && !project.inReview);
@@ -68,10 +69,14 @@
     const project = projects.get(projectCode);
     const partial = scenario === 'licencas-parciais';
     const intro = document.createElement('p');
-    intro.append('Que bom ter você de volta! ', partial
-      ? 'Tenho uma atualização sobre as licenças do projeto '
-      : 'As duas licenças que você pediu para o projeto ');
-    intro.append(projectReference(project.title, projectCode), partial ? '.' : ' ainda aguardam aprovação.');
+    if (denied) {
+      intro.append('Que bom ter você de volta! Recebi a resposta sobre seu pedido de licença para o projeto ', projectReference(project.title, projectCode), '.');
+    } else {
+      intro.append('Que bom ter você de volta! ', partial
+        ? 'Tenho uma atualização sobre as licenças do projeto '
+        : 'As duas licenças que você pediu para o projeto ');
+      intro.append(projectReference(project.title, projectCode), partial ? '.' : ' ainda aguardam aprovação.');
+    }
     const request = document.createElement('p');
     request.textContent = 'Pedido LIC-10481';
     const statuses = document.createElement('ul');
@@ -80,11 +85,14 @@
       const name = document.createElement('strong');
       name.textContent = tool;
       const approved = partial && tool === 'Microsoft 365 Copilot';
-      item.append(name, approved ? ' — licença aprovada' : ' — aguardando aprovação');
+      const status = denied ? 'licença reprovada' : approved ? 'licença aprovada' : 'aguardando aprovação';
+      item.append(name, ' — ' + status);
       statuses.append(item);
     }
     const next = document.createElement('p');
-    next.textContent = 'Vou avisar você por aqui quando houver novidade. Você também verá um aviso no sininho.';
+    next.textContent = denied
+      ? 'O pedido foi reprovado porque todas as licenças disponíveis já estão em uso. Você pode [ação].'
+      : 'Vou avisar você por aqui quando houver novidade. Você também verá um aviso no sininho.';
     const prompt = document.createElement('p');
     prompt.textContent = 'O que você gostaria de fazer agora?';
     el('welcome-message').append(intro, request, statuses, next, prompt);
