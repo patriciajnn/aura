@@ -324,6 +324,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 
 .directory-sheet {
   color: var(--report-ink);
+  box-shadow: -12px 0 32px rgb(30 48 70 / 20%), -2px 0 6px rgb(30 48 70 / 10%);
 }
 .directory-sheet-content { container: sheet-content / inline-size; }
 .directory-sheet .directory-sheet-metrics {
