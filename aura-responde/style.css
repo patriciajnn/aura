@@ -303,11 +303,19 @@ button:disabled { opacity: 1; }
 .avatar {
   position: absolute;
   inset-inline-start: calc(-1 * var(--chat-avatar-space));
-  top: 10px;
+  inset-block-start: 4px;
+  display: grid;
+  place-items: center;
   width: 18px;
   height: 18px;
-  background: url("../assets/images/aura-simbolo-chat.svg") center / contain no-repeat;
+  border-radius: 50%;
+  background: #E2F5EB;
+  color: var(--aura-accent-hover);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
 }
+.avatar::before { content: 'A'; }
 .bubble { background: var(--aura-surface-subtle); border-radius: 4px 13px 13px; padding: 10px 13px; line-height: var(--aura-leading-body); }
 p, ul { margin: 0; }
 .bubble p + p { margin-top: 8px; }
