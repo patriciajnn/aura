@@ -476,21 +476,8 @@ for (const button of infoTopicButtons) {
   });
 }
 
-const infoTopicsByKeyword = [
-  [/\b(cursos?|treinamentos?|academia|aprender|capacitacao)\b/, 'academia'],
-  [/\b(deep|wide|metodologias?)\b/, 'metodologias'],
-  [/\b(ferramentas?|licencas?|marketplace|copilot)\b/, 'marketplace'],
-  [/\b(politicas?|normas?|regras?|governanca|avaliacao|liberacao)\b/, 'politicas'],
-  [/\b(portfolio|projetos?|agentes?)\b/, 'portfolio'],
-];
-
 function normalizeRequest(request) {
   return request.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-
-function findInfoTopic(normalized) {
-  const topic = infoTopicsByKeyword.find(([keywords]) => keywords.test(normalized));
-  return infoTopicButtons.find(option => option.dataset.infoTopic === topic?.[1]);
 }
 
 function syncMessageComposer() {
@@ -511,22 +498,6 @@ function appendUserRequest(request, destination = document.querySelector('#welco
   return message;
 }
 
-function guideFreeText(request, promptText) {
-  lockMenuOptions();
-  document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: {flow: 'welcome', request, promptText}}));
-}
-
-function wantsMainMenu(text) {
-  const phrase = text.replace(/[!?.,]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (/\bnao quero (?:mais )?(?:continuar|seguir)\b/.test(phrase)) return true;
-  if (/\b(nao quero|nao gostaria|sem voltar)\b/.test(phrase)) return false;
-  const destination = /\b(menu(?: principal| inicial)?|opcoes (?:iniciais|do inicio|do menu)|tela inicial|inicio|comeco)\b/;
-  const navigation = /\b(voltar|volta|volte|ir|retornar|retorne|ver|mostrar|mostre|abrir|abra|levar|leva|acessar|rever)\b/;
-  return /^(?:menu(?: principal| inicial)?|opcoes iniciais|inicio|tela inicial|voltar|recomecar|comecar de novo|fazer outra coisa)$/.test(phrase)
-    || (navigation.test(phrase) && destination.test(phrase))
-    || /^(?:quero |gostaria de |prefiro )?(?:recomecar|comecar (?:de novo|do zero)|sair (?:daqui|deste fluxo|do cadastro|da avaliacao)|abandonar (?:o cadastro|a avaliacao|o fluxo)|fazer outra coisa)$/.test(phrase);
-}
-
 messageForm.addEventListener('submit', event => {
   event.preventDefault();
 
@@ -537,72 +508,27 @@ messageForm.addEventListener('submit', event => {
     return;
   }
 
-  const normalized = normalizeRequest(request);
-  const topic = findInfoTopic(normalized);
   messageInput.value = '';
   messageFeedback.textContent = '';
-  if (wantsMainMenu(normalized)) {
-    guideFreeText(request);
-    return;
-  }
-  const projectGoal = /\b(?:quero|queria|preciso|gostaria|pensei|pretendo|busco|procur[oa])\b.{0,65}\b(?:uma? (?:ferramenta|solucao|sistema|assistente|agente|aplicativo|bot|projeto) (?:que|para|pra)|automatizar|mapear|desenvolver|construir|organizar|criar (?:uma?|algo para)|usar ia para)\b/.test(normalized)
-    || /\b(?:minha ideia (?:e|seria)|meu projeto (?:e|consiste)|uma? (?:ferramenta|solucao|sistema) que)\b/.test(normalized);
-  // A pessoa também pode descrever a ideia como um nome de projeto.
-  const projectName = /^(?:(?:quero|preciso de|gostaria de)\s+)?(?:(?:um|uma)\s+)?(?:agendador[a]?|agendamento|gerador[a]?|classificador[a]?|organizador[a]?|monitoramento|automacao|assistente|bot|agente|sistema|ferramenta)\s+(?:de|do|da|dos|das|para|pra|que)\s+\S/.test(normalized)
-    && !/[?]/.test(request);
-  if (projectGoal || projectName) {
-    lockMenuOptions();
-    document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: {flow: 'registration', idea: request}}));
-    return;
-  }
-  const unrelated = /\b(ferias|holerite|previsao do tempo|receita de bolo)\b/.test(normalized);
-  const aiContext = topic || /\b(ia|inteligencia artificial|automatizar|automacao)\b/.test(normalized);
-  if (unrelated && !aiContext) {
-    const limit = /\bferias\b/.test(normalized)
-      ? 'Não consigo consultar informações de férias por aqui.'
-      : 'Essa pergunta fica fora dos assuntos que consigo consultar por aqui.';
-    guideFreeText(request, limit + ' Posso ajudar com um projeto ou uma dúvida sobre IA na RD Saúde. O que você gostaria de fazer?');
-    return;
-  }
-  if (!topic && !aiContext && /^(?:qual|quem|quando|quanto|quantos|onde|como)\b/.test(normalized) && !/\b(cadastr|liber|aprov|avali|ideia)/.test(normalized)) {
-    guideFreeText(request, 'Não identifiquei uma relação com projetos ou uso de IA na RD Saúde. Se sua pergunta for sobre um desses assuntos, me conte um pouco mais.');
-    return;
-  }
-  if (!infoTopics.hidden) {
-    showInfoAnswer(request, topic?.dataset);
-    return;
-  }
+  appendUserRequest(request);
 
-  const wantsToResume = /^(quero )?(iniciar pedido de liberacao|solicitar liberacao para uso|escolher um projeto para avaliacao|solicitar liberacao deste projeto|escolher projeto para liberacao|continuar de onde paramos|retomar o projeto)\b/.test(normalized);
-  const wantsOtherOptions = /^(quero )?(fazer outra coisa|ver opcoes do menu principal)\b/.test(normalized);
-  if (wantsToResume || wantsOtherOptions) {
-    const action = wantsToResume ? 'resume' : 'welcome';
-    const returningButton = document.querySelector(
-      '#returning-welcome:not([hidden]) button[data-menu-action="' + action + '"]:enabled'
-    );
-    if (returningButton) {
-      returningButton.click();
-      return;
-    }
-  }
+  const reply = document.createElement('article');
+  reply.className = 'reply';
+  reply.setAttribute('aria-label', 'Aura');
 
-  const release = /\b(projeto pronto|pronto para uso|liberar|liberacao|avaliar|avaliacao|aprovar|aprovacao)\b/;
-  const registration = /\b(cadastrar|cadastro|registrar|inscrever|criar|ideia|novo projeto|pedir licencas?|solicitar licencas?)\b/;
-  const question = /[?]|\b(como|onde|quais?|qual|por que|o que|sobre)\b/;
+  const avatar = document.createElement('span');
+  avatar.className = 'avatar';
+  avatar.setAttribute('aria-hidden', 'true');
+  avatar.textContent = '✧';
 
-  if (topic && question.test(normalized)) {
-    runMenuAction('info');
-    showInfoAnswer(request, topic.dataset);
-  } else if (release.test(normalized)) {
-    runMenuAction('evaluation');
-  } else if (registration.test(normalized)) {
-    runMenuAction('registration');
-  } else if (topic || /\b(consultar|informacoes|duvidas?)\b/.test(normalized)) {
-    runMenuAction('info');
-    if (topic) showInfoAnswer(request, topic.dataset);
-  } else {
-    guideFreeText(request, 'Me conte um pouco mais. Você tem uma ideia de projeto, quer liberar um projeto pronto ou tem uma dúvida sobre IA?');
-  }
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.tabIndex = -1;
+  bubble.textContent = '[Seguir as orientacoes do documento para o caso em que o cliente digita algo]';
+
+  reply.append(avatar, bubble);
+  document.querySelector('#welcome').append(reply);
+  revealChatMessage(reply, bubble);
 });
 
 document.querySelector('#app-sidebar').addEventListener('click', event => {
