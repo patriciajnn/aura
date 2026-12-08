@@ -238,17 +238,8 @@ body {
   background: #fff;
   border-bottom-color: transparent;
 }
-.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"]:hover > :is(th, td) {
-  background: #F2F9F7;
-}
-.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"]:active > :is(th, td) {
-  background: var(--report-vp-surface);
-}
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button {
   color: var(--report-chart);
-}
-.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button:hover {
-  background: var(--report-vp-surface);
 }
 .vp-comparison-table .vp-action button:focus-visible {
   outline: 2px solid var(--item-focus);
