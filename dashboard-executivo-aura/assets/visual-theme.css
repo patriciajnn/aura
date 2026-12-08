@@ -39,6 +39,10 @@ body {
 }
 
 .report-content { container: report / inline-size; }
+@media (min-width: 850px) {
+  /* Match the Projects title, which is centered on the filter controls. */
+  #report-consumption-title { min-block-size: var(--sizing-medium); }
+}
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
 }
