@@ -60,7 +60,11 @@ body {
   column-gap: 4px;
   row-gap: 4px;
 }
-.report-content .kpis > .kpi:first-child .value { row-gap: 8px; }
+.report-content .kpis > .kpi:first-child .value { flex-wrap: nowrap; }
+.report-content .kpis > .kpi:first-child .value > .txt {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .report-content .kpis .value > .txt {
   min-width: 0;
   max-width: 100%;
@@ -80,7 +84,7 @@ body {
   min-width: 0;
   flex-shrink: 1;
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 @container report (min-width: 480px) {
   .report-content .kpi-supporting { transform: translateY(-3px); }
@@ -102,6 +106,13 @@ body {
   .report-content .kpis > .kpi:last-child { grid-column: 1 / -1; }
   .report-content .kpis > .kpi:nth-child(odd)::after { display: none; }
   .report-content .kpis > .kpi:nth-child(4)::after { display: block; }
+}
+@container report (max-width: 479px) {
+  .report-content .kpis > .kpi:first-child { grid-column: 1 / -1; }
+  .report-content .kpis > .kpi:last-child { grid-column: auto; }
+  .report-content .kpis > .kpi:nth-child(n+2) { border-top: 1px solid var(--report-border); }
+  .report-content .kpis > .kpi:nth-child(even)::after { display: none; }
+  .report-content .kpis > .kpi:nth-child(odd):not(:first-child)::after { display: block; }
 }
 .report-content :is(.panel, .kpis, .kpi),
 .directory-sheet,

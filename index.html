@@ -4,16 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
-  <link rel="stylesheet" href="aura-responde/style.css?tema=10">
+  <link rel="stylesheet" href="aura-responde/style.css?tema=11">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=2">
   <script src="assets/sidebar.js" defer></script>
   <script src="aura-responde/preview.js?texto=4" defer></script>
-  <script src="aura-responde/texto-livre.js?avatar=2" defer></script>
+  <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
   <script src="aura-responde/avaliacao.js" defer></script>
   <script src="assets/user-account.js" defer></script>
   <link rel="stylesheet" href="assets/sidebar.css?nav=6">
 </head>
 <body>
+  <script>
+    if (new URLSearchParams(location.search).get('modo') === 'compacto') {
+      document.body.classList.add('report-chat-compact');
+    }
+  </script>
   <aside class="app-sidebar" id="app-sidebar" aria-label="Barra lateral da Aura">
     <div class="app-brand">
       <span class="sidebar-label"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/images/aura-logo.svg?marca=3"><img class="sidebar-logo" src="assets/images/aura-logo-abertura.svg?ciclo=3&amp;marca=3#sidebar" alt="Aura"></picture></span>

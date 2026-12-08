@@ -13,8 +13,7 @@ function appendUserRequest(request, destination = document.querySelector('#welco
   const form = document.querySelector('#chat-message-form');
   const input = document.querySelector('#chat-message');
   const history = document.querySelector('#welcome');
-  const compact = document.body.classList.contains('report-chat-compact');
-  const reportConversation = compact || new URLSearchParams(location.search).get('conversa') === 'relatorio';
+  const reportConversation = new URLSearchParams(location.search).get('conversa') === 'relatorio';
   const storageKey = 'aura.report-chat';
   const responseText = '[Seguir as orientacoes do documento para o caso em que o cliente digita algo]';
 
@@ -63,7 +62,7 @@ function appendUserRequest(request, destination = document.querySelector('#welco
   if (reportConversation) {
     input.value = conversation.draft;
     for (const request of conversation.messages) appendReply(request);
-    history.scrollTop = history.scrollHeight;
+    if (conversation.messages.length) history.scrollTop = history.scrollHeight;
     input.addEventListener('input', () => {
       conversation.draft = input.value;
       saveConversation();
@@ -95,11 +94,6 @@ function appendUserRequest(request, destination = document.querySelector('#welco
     }
 
     const {reply, bubble} = appendReply(request);
-    if (compact) {
-      bubble.focus({preventScroll: true});
-      history.scrollTop = history.scrollHeight;
-    } else {
-      revealChatMessage(reply, bubble);
-    }
+    revealChatMessage(reply, bubble);
   });
 })();

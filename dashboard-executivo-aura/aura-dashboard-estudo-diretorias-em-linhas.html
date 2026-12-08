@@ -132,9 +132,7 @@ header,main{transition:margin-left 240ms cubic-bezier(.2,0,0,1)}
 </style><style id="vp-cost-total-styles">
 .vp-workbench .vp-consumption tfoot th,.vp-workbench .vp-consumption tfoot td{padding:16px 0;border-top:2px solid #c4ced8;border-bottom:0;background:transparent;font-weight:600}
 </style><style id="directory-sidesheet-styles">
-.directory-sheet-backdrop{position:fixed;inset:0;z-index:79;background:rgba(31,41,51,.2)}
-.directory-sheet-backdrop[hidden]{display:none}
-.directory-sheet{position:fixed;inset:0 0 0 auto;z-index:80;width:min(560px,100vw);height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;background:#fff;border-left:1px solid #dce5e0;color:#303030;font-family:"RD Modern",sans-serif;transform:translateX(100%);transition:transform 240ms cubic-bezier(.2,0,0,1);overflow:hidden}
+.directory-sheet{position:fixed;inset:0 0 0 auto;z-index:80;width:var(--report-detail-width,min(560px,100vw));height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;background:#fff;border-left:1px solid #dce5e0;color:#303030;font-family:"RD Modern",sans-serif;transform:translateX(100%);transition:transform 240ms cubic-bezier(.2,0,0,1);overflow:hidden}
 .directory-sheet[hidden]{display:none}
 .directory-sheet.is-open{transform:translateX(0)}
 .directory-sheet:focus{outline:none}
@@ -530,7 +528,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=6"><link rel="stylesheet" href="assets/visual-theme.css?paleta=33"><link rel="stylesheet" href="assets/report-chat.css?ui=2"></head><body class="collapsed"><aside id="dashboard-sidebar"><div class="brand"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/aura-logo.svg?marca=3"><img class="sidebar-logo" src="../assets/images/aura-logo-abertura.svg?ciclo=3&amp;marca=3#sidebar" alt="Aura"></picture></span><button aria-label="Expandir menu" id="collapse" type="button" title="Expandir menu." aria-expanded="false" aria-controls="dashboard-sidebar"><svg class="icon rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div><nav><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Visão geral</span><a class="navitem active" href="#executivo" aria-label="Relatório Executivo"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15v-3m4 3V8m4 7v-5"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Relatório Executivo</span><span class="nav-caption" aria-hidden="true">Relatório Executivo</span></a></div><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Gestão de IA</span><button class="navitem reference" aria-label="Portifólio de iniciativas"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Portifólio de iniciativas</span><span class="nav-caption" aria-hidden="true">Portifólio de iniciativas</span></button><a class="navitem" href="../index.html" aria-label="Aura Responde"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-4 3v-3a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/><g fill="currentColor" stroke="none"><circle cx="8" cy="11" r=".85"/><circle cx="12" cy="11" r=".85"/><circle cx="16" cy="11" r=".85"/></g></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Aura Responde</span><span class="nav-caption" aria-hidden="true">Aura Responde</span></a><a class="navitem" href="#ferramentas" aria-label="Ferramentas homologadas"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 20.75H5a2.25 2.25 0 0 1-2.25-2.25V6A2.25 2.25 0 0 1 5 3.75h4A2.25 2.25 0 0 1 11.25 6v14.75zM2.75 12.75H18A2.25 2.25 0 0 1 20.25 15v3.5A2.25 2.25 0 0 1 18 20.75h-6.75"/><rect x="12.3" y="3.8" width="7.9" height="7.9" rx="2" transform="rotate(45 16.25 7.75)"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Ferramentas homologadas</span><span class="nav-caption" aria-hidden="true">Ferramentas homologadas</span></a></div><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Capacitação</span><button class="navitem reference" aria-label="AcademIA"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 4 9 4 12 0v-5m4-2v6"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">AcademIA</span><span class="nav-caption" aria-hidden="true">AcademIA</span></button></div><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Governança</span><button class="navitem reference" aria-label="Políticas & Normas"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 1.8 5.3 2.6 8 3v5c0 5-3.7 8.6-8 10-4.3-1.4-8-5-8-10V6c2.7-.4 5.4-1.2 8-3zM9 12l2 2 4-4"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Políticas &amp; Normas</span><span class="nav-caption" aria-hidden="true">Políticas &amp; Normas</span></button></div></nav><div class="sidebar-account-footer"><div class="sidebar-notifications-area">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=6"><link rel="stylesheet" href="assets/visual-theme.css?paleta=34"><link rel="stylesheet" href="assets/report-chat.css?ui=3"></head><body class="collapsed"><aside id="dashboard-sidebar"><div class="brand"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/aura-logo.svg?marca=3"><img class="sidebar-logo" src="../assets/images/aura-logo-abertura.svg?ciclo=3&amp;marca=3#sidebar" alt="Aura"></picture></span><button aria-label="Expandir menu" id="collapse" type="button" title="Expandir menu." aria-expanded="false" aria-controls="dashboard-sidebar"><svg class="icon rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div><nav><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Visão geral</span><a class="navitem active" href="#executivo" aria-label="Relatório Executivo"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15v-3m4 3V8m4 7v-5"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Relatório Executivo</span><span class="nav-caption" aria-hidden="true">Relatório Executivo</span></a></div><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Gestão de IA</span><button class="navitem reference" aria-label="Portifólio de iniciativas"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Portifólio de iniciativas</span><span class="nav-caption" aria-hidden="true">Portifólio de iniciativas</span></button><a class="navitem" href="../index.html" aria-label="Aura Responde"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-6l-4 3v-3a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/><g fill="currentColor" stroke="none"><circle cx="8" cy="11" r=".85"/><circle cx="12" cy="11" r=".85"/><circle cx="16" cy="11" r=".85"/></g></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Aura Responde</span><span class="nav-caption" aria-hidden="true">Aura Responde</span></a><a class="navitem" href="#ferramentas" aria-label="Ferramentas homologadas"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 20.75H5a2.25 2.25 0 0 1-2.25-2.25V6A2.25 2.25 0 0 1 5 3.75h4A2.25 2.25 0 0 1 11.25 6v14.75zM2.75 12.75H18A2.25 2.25 0 0 1 20.25 15v3.5A2.25 2.25 0 0 1 18 20.75h-6.75"/><rect x="12.3" y="3.8" width="7.9" height="7.9" rx="2" transform="rotate(45 16.25 7.75)"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Ferramentas homologadas</span><span class="nav-caption" aria-hidden="true">Ferramentas homologadas</span></a></div><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Capacitação</span><button class="navitem reference" aria-label="AcademIA"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 4 9 4 12 0v-5m4-2v6"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">AcademIA</span><span class="nav-caption" aria-hidden="true">AcademIA</span></button></div><div class="navgroup"><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:16px;color:inherit">Governança</span><button class="navitem reference" aria-label="Políticas & Normas"><svg class="rdicon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.6 1.8 5.3 2.6 8 3v5c0 5-3.7 8.6-8 10-4.3-1.4-8-5-8-10V6c2.7-.4 5.4-1.2 8-3zM9 12l2 2 4-4"/></svg><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:600;font-size:14px;color:inherit">Políticas &amp; Normas</span><span class="nav-caption" aria-hidden="true">Políticas &amp; Normas</span></button></div></nav><div class="sidebar-account-footer"><div class="sidebar-notifications-area">
       <button class="sidebar-notifications" type="button" aria-label="Notificações" popovertarget="sidebar-notification-panel"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notificações</span></button>
       <section class="sidebar-notification-panel" id="sidebar-notification-panel" popover aria-labelledby="sidebar-notification-title">
         <strong id="sidebar-notification-title">Notificações</strong>
@@ -814,8 +812,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  rows.forEach((row,index)=>setState(index,false));
 })();
 </script>
-<div class="directory-sheet-backdrop" id="directory-sheet-backdrop" aria-hidden="true" hidden></div>
-<section class="directory-sheet" id="directory-sidesheet" role="dialog" aria-modal="true" aria-labelledby="directory-sheet-title" aria-describedby="directory-sheet-context" tabindex="-1" hidden>
+<section class="directory-sheet" id="directory-sidesheet" role="dialog" aria-labelledby="directory-sheet-title" aria-describedby="directory-sheet-context" tabindex="-1" hidden>
  <div class="directory-sheet-header">
   <div><p class="directory-sheet-context" id="directory-sheet-context"></p><h2 id="directory-sheet-title"></h2></div>
   <button class="directory-sheet-close" type="button" aria-label="Fechar detalhes da diretoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -832,6 +829,21 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  </div>
 </section>
 <script id="directory-sidesheet-interaction">
+function bindReportDetailPanel(sheet, close, dismissTooltip){
+ sheet.querySelector('.directory-sheet-close').addEventListener('click',()=>close());
+ sheet.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!event.defaultPrevented){
+   event.preventDefault();
+   if(!dismissTooltip?.())close();
+  }
+ });
+ document.addEventListener('report-detail-open',event=>{
+  if(event.target!==sheet)close(false,true);
+ });
+ document.addEventListener('click',event=>{
+  if(!event.target.closest('.directory-sheet,.report-chat,.directory-trigger,.recent tbody tr'))close(false);
+ });
+}
 const readDashboardNumber=text=>Number(text.replace(/[^\d,-]/g,'').replace(',','.'));
 const allocateDashboardTotal=(total,shares)=>{
  if(!shares.length)return [];
@@ -844,36 +856,16 @@ const allocateDashboardTotal=(total,shares)=>{
 };
 (()=>{
  const sheet=document.getElementById('directory-sidesheet');
- const backdrop=document.getElementById('directory-sheet-backdrop');
  const triggers=Array.from(document.querySelectorAll('.directory-trigger'));
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const money=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
  const integer=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
  // Fictitious counts used only by this visual prototype.
  const people=[22,12,10,66,90];
- let active=null,closeTimer=null,backgroundState=null;
- const syncModal=()=>{
-  const modal=!sheet.hidden;
-  sheet.setAttribute('aria-modal',String(modal));
-  if(modal&&!backgroundState){
-   const scrollbar=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
-   backgroundState={overflow:document.body.style.overflow,rootOverflow:document.documentElement.style.overflow,paddingRight:document.body.style.paddingRight,x:window.scrollX,y:window.scrollY,nodes:Array.from(document.body.children).filter(node=>node!==sheet&&node!==backdrop&&!node.matches('script,style,link,#chart-item-tooltip')).map(node=>({node,inert:node.inert}))};
-   backgroundState.nodes.forEach(({node})=>node.inert=true);
-   if(scrollbar)document.body.style.paddingRight=(parseFloat(getComputedStyle(document.body).paddingRight)+scrollbar)+'px';
-   document.body.style.overflow='hidden';
-   document.documentElement.style.overflow='hidden';
-   if(!sheet.contains(document.activeElement))sheet.focus({preventScroll:true});
-  }else if(!modal&&backgroundState){
-   backgroundState.nodes.forEach(({node,inert})=>node.inert=inert);
-   document.body.style.overflow=backgroundState.overflow;
-   document.documentElement.style.overflow=backgroundState.rootOverflow;
-   document.body.style.paddingRight=backgroundState.paddingRight;
-   if(window.scrollX!==backgroundState.x||window.scrollY!==backgroundState.y)window.scrollTo({left:backgroundState.x,top:backgroundState.y,behavior:'instant'});
-   backgroundState=null;
-  }
- };
+ let active=null,closeTimer=null;
  const setText=(id,text)=>document.getElementById(id).textContent=text;
  const open=button=>{
+  sheet.dispatchEvent(new CustomEvent("report-detail-open", {bubbles:true}));
   clearTimeout(closeTimer);
   active?.setAttribute('aria-expanded','false');
   active=button;button.setAttribute('aria-expanded','true');
@@ -908,42 +900,27 @@ const allocateDashboardTotal=(total,shares)=>{
   document.getElementById('directory-sheet-table').replaceChildren(table);
   sheet.querySelector('.directory-sheet-content').scrollTop=0;
   sheet.hidden=false;
-  backdrop.hidden=false;
-  syncModal();
   sheet.getBoundingClientRect();
   sheet.classList.add('is-open');
   sheet.focus({preventScroll:true});
  };
- const close=()=>{
+ const close=(restoreFocus=true, immediate=false)=>{
   if(sheet.hidden||!sheet.classList.contains('is-open'))return;
   sheet.classList.remove('is-open');
   const origin=active;
   const finish=()=>{
-   sheet.hidden=true;backdrop.hidden=true;syncModal();
+   sheet.hidden=true;
    origin?.setAttribute('aria-expanded','false');if(active===origin)active=null;
    const target=origin?.getClientRects().length?origin:origin?.closest('.vp-inline-detail-row')?.previousElementSibling?.querySelector('.vp-action button');
-   target?.focus({preventScroll:true});
+   if(restoreFocus)target?.focus({preventScroll:true});
   };
-  if(reduced.matches)finish();else closeTimer=setTimeout(finish,240);
+  if(immediate||reduced.matches)finish();else closeTimer=setTimeout(finish,240);
  };
  triggers.forEach(button=>button.onclick=()=>open(button));
- sheet.querySelector('.directory-sheet-close').addEventListener('click',close);
- backdrop.addEventListener('click',close);
- document.addEventListener('keydown',event=>{
-  if(sheet.hidden)return;
-  if(event.key==='Escape'){event.preventDefault();close();return;}
-  if(event.key==='Tab'){
-   const controls=Array.from(sheet.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(node=>!node.disabled&&node.getClientRects().length);
-   const first=controls[0],last=controls[controls.length-1];
-   if(!sheet.contains(document.activeElement)||document.activeElement===sheet||(event.shiftKey&&document.activeElement===first)||(!event.shiftKey&&document.activeElement===last)){
-    event.preventDefault();(event.shiftKey?last:first)?.focus();
-   }
-  }
- });
+ bindReportDetailPanel(sheet,close);
 })();
 </script>
-<div class="directory-sheet-backdrop" id="project-sheet-backdrop" aria-hidden="true" hidden></div>
-<section class="directory-sheet project-sheet" id="project-sidesheet" role="dialog" aria-modal="true" aria-labelledby="project-sheet-title" aria-describedby="project-sheet-context" tabindex="-1" hidden>
+<section class="directory-sheet project-sheet" id="project-sidesheet" role="dialog" aria-labelledby="project-sheet-title" aria-describedby="project-sheet-context" tabindex="-1" hidden>
  <div class="directory-sheet-header">
   <div class="project-sheet-heading"><p class="directory-sheet-context" id="project-sheet-context"></p><h2 id="project-sheet-title"></h2></div>
   <button class="directory-sheet-close" type="button" aria-label="Fechar detalhes do projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -968,7 +945,6 @@ const allocateDashboardTotal=(total,shares)=>{
 <script id="project-sidesheet-interaction">
 (()=>{
  const sheet=document.getElementById('project-sidesheet');
- const backdrop=document.getElementById('project-sheet-backdrop');
  const rows=Array.from(document.querySelectorAll('.recent tbody tr'));
  const projectCells=new Map(rows.map(row=>[row,Array.from(row.cells)]));
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -976,24 +952,7 @@ const allocateDashboardTotal=(total,shares)=>{
  // Fictitious presentation data. Applicability and engagement formulas are not business rules.
  const methods=['IA Agêntica','IA Analítica','IA Pessoal','IA Processual'];
  const samples=projectExamples;
- let active=null,closeTimer=null,backgroundState=null;
- const syncModal=()=>{
-  const modal=!sheet.hidden;
-  sheet.setAttribute('aria-modal',String(modal));
-  if(modal&&!backgroundState){
-   const scrollbar=Math.max(0,window.innerWidth-document.documentElement.clientWidth);
-   backgroundState={overflow:document.body.style.overflow,rootOverflow:document.documentElement.style.overflow,paddingRight:document.body.style.paddingRight,x:window.scrollX,y:window.scrollY,nodes:Array.from(document.body.children).filter(node=>node!==sheet&&node!==backdrop&&!node.matches('script,style,link')).map(node=>({node,inert:node.inert}))};
-   backgroundState.nodes.forEach(({node})=>node.inert=true);
-   if(scrollbar)document.body.style.paddingRight=(parseFloat(getComputedStyle(document.body).paddingRight)+scrollbar)+'px';
-   document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
-   if(!sheet.contains(document.activeElement))sheet.focus({preventScroll:true});
-  }else if(!modal&&backgroundState){
-   backgroundState.nodes.forEach(({node,inert})=>node.inert=inert);
-   document.body.style.overflow=backgroundState.overflow;document.documentElement.style.overflow=backgroundState.rootOverflow;document.body.style.paddingRight=backgroundState.paddingRight;
-   if(window.scrollX!==backgroundState.x||window.scrollY!==backgroundState.y)window.scrollTo({left:backgroundState.x,top:backgroundState.y,behavior:'instant'});
-   backgroundState=null;
-  }
- };
+ let active=null,closeTimer=null;
  const setText=(id,text)=>document.getElementById(id).textContent=text;
  const addMetric=(text,count,id)=>{
   if(count===null||count===undefined)return;
@@ -1004,6 +963,7 @@ const allocateDashboardTotal=(total,shares)=>{
   metric.append(label,value);document.getElementById('project-sheet-fields').append(metric);
  };
  const open=(row,index)=>{
+  sheet.dispatchEvent(new CustomEvent("report-detail-open", {bubbles:true}));
   clearTimeout(closeTimer);active=row;
   const sample=samples[index%samples.length];
   const cells=projectCells.get(row);
@@ -1046,42 +1006,27 @@ const allocateDashboardTotal=(total,shares)=>{
   addMetric('Agentes criados',sample.agents,'project-sheet-agents');
   addMetric('Usuários cadastrados',sample.users,'project-sheet-users');
   sheet.querySelector('.directory-sheet-content').scrollTop=0;
-  sheet.hidden=false;backdrop.hidden=false;syncModal();sheet.getBoundingClientRect();sheet.classList.add('is-open');sheet.focus({preventScroll:true});
+  sheet.hidden=false;sheet.getBoundingClientRect();sheet.classList.add('is-open');sheet.focus({preventScroll:true});
  };
- const close=()=>{
+ const close=(restoreFocus=true, immediate=false)=>{
   if(sheet.hidden||!sheet.classList.contains('is-open'))return;
   sheet.classList.remove('is-open');const origin=active;active=null;
   const finish=()=>{
-   sheet.hidden=true;backdrop.hidden=true;syncModal();
+   sheet.hidden=true;
    origin?.classList.remove('is-selected');origin?.setAttribute('aria-selected','false');
    document.getElementById('project-selection-feedback').textContent='';
-   origin?.focus({preventScroll:true});
+   if(restoreFocus)origin?.focus({preventScroll:true});
   };
-  if(reduced.matches)finish();else closeTimer=setTimeout(finish,240);
+  if(immediate||reduced.matches)finish();else closeTimer=setTimeout(finish,240);
  };
  document.addEventListener('project-details-request',event=>{
   const index=rows.indexOf(event.target);if(index>=0)open(event.target,index);
  });
- sheet.querySelector('.directory-sheet-close').addEventListener('click',close);
- backdrop.addEventListener('click',close);
- document.addEventListener('keydown',event=>{
-  if(sheet.hidden)return;
-  if(event.key==='Escape'){
-   event.preventDefault();
-   const tooltip=sheet.querySelector('#project-owner-teams-tooltip');
-   if(getComputedStyle(tooltip).visibility==='visible'){
-    tooltip.parentElement.setAttribute('data-tooltip-dismissed','');
-    return;
-   }
-   close();return;
-  }
-  if(event.key==='Tab'){
-   const controls=Array.from(sheet.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(node=>!node.disabled&&node.getClientRects().length);
-   const first=controls[0],last=controls[controls.length-1];
-   if(!sheet.contains(document.activeElement)||document.activeElement===sheet||(event.shiftKey&&document.activeElement===first)||(!event.shiftKey&&document.activeElement===last)){
-    event.preventDefault();(event.shiftKey?last:first)?.focus();
-   }
-  }
+ bindReportDetailPanel(sheet,close,()=>{
+  const tooltip=sheet.querySelector('#project-owner-teams-tooltip');
+  if(getComputedStyle(tooltip).visibility!=='visible')return false;
+  tooltip.parentElement.setAttribute('data-tooltip-dismissed','');
+  return true;
  });
 })();
 </script><script id="sticky-table-header-interaction">
@@ -1689,7 +1634,7 @@ function prepareStickyTableHeaders(){
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../aura-responde/compacto.html?ui=3"></iframe>
+    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro"></iframe>
   </section>
 </div>
 <script src="assets/report-chat.js" defer></script>

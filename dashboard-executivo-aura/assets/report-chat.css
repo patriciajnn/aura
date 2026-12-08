@@ -1,3 +1,5 @@
+:root { --report-detail-width: min(560px, 100vw); }
+
 #executivo {
   padding-block-end: max(80px, env(safe-area-inset-bottom, 0px) + 64px);
 }
@@ -7,7 +9,7 @@
   position: fixed;
   inset-inline-end: max(var(--report-chat-inset), env(safe-area-inset-right, 0px));
   inset-block-end: max(var(--report-chat-inset), env(safe-area-inset-bottom, 0px));
-  z-index: 75;
+  z-index: 1010;
 }
 
 .report-chat-launcher {
@@ -77,4 +79,16 @@
 
 @media (max-width: 640px) {
   .report-chat { --report-chat-inset: 12px; }
+}
+
+@media (min-width: 1024px) {
+  body:has(.directory-sheet:not([hidden])) .report-chat {
+    inset-inline-end: calc(var(--report-detail-width) + var(--report-chat-inset));
+  }
+}
+
+@media (max-width: 1023px) {
+  body:has(.directory-sheet:not([hidden])) .report-chat-panel {
+    max-height: calc(100dvh - 80px - var(--report-chat-inset));
+  }
 }
