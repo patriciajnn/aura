@@ -769,3 +769,25 @@ button:focus-visible, a:focus-visible, .bubble:focus-visible, .tool-options labe
     margin: 0;
   }
 }
+
+@media (max-width: 640px) {
+  .chat .input-row input { font-size: 16px; }
+
+  .mobile-nav-ready body[data-mobile-keyboard]:not(.report-chat-compact):has(> #app-sidebar) {
+    position: fixed;
+    inset: var(--aura-visual-top) 0 auto;
+    height: var(--aura-visual-height);
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .mobile-nav-ready body[data-mobile-keyboard]:not(.report-chat-compact) > .mobile-menu-bar,
+  body[data-mobile-keyboard] .page-title { display: none; }
+  .mobile-nav-ready body[data-mobile-keyboard]:not(.report-chat-compact) > .shell {
+    grid-area: 1 / 1;
+    padding-block: 0;
+  }
+  body[data-mobile-keyboard] .composer {
+    flex-shrink: 0;
+    padding-block: 8px;
+  }
+}

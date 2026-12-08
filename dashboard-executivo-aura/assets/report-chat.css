@@ -122,3 +122,15 @@ html:has(#report-detail-layer:modal) {
     max-height: calc(100dvh - 80px - var(--report-chat-inset));
   }
 }
+
+@media (max-width: 640px) {
+  .report-chat[data-mobile-keyboard] {
+    --report-keyboard-panel-height: min(560px, calc(var(--aura-visual-height) - 2 * var(--report-chat-inset)));
+    inset-block-start: calc(var(--aura-visual-top) + var(--aura-visual-height) - var(--report-keyboard-panel-height) - var(--report-chat-inset));
+    inset-block-end: auto;
+  }
+  body .report-chat[data-mobile-keyboard] .report-chat-panel {
+    height: var(--report-keyboard-panel-height);
+    max-height: none;
+  }
+}
