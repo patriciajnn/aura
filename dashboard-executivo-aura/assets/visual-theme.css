@@ -404,8 +404,8 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 
 
-.vp-workbench.directory-layout-study .vp-consumption { padding-inline-start: 8px; }
-.vp-workbench.directory-layout-study .vp-consumption > table,
+.vp-workbench.directory-layout-study .vp-consumption { padding-inline: var(--table-side-padding); }
+.vp-workbench.directory-layout-study .vp-consumption > table { min-width: var(--vp-cost-table-min); }
 #directory-sidesheet .directory-consumption-table { min-width: 304px; }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead th:first-child { width: 43%; }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead th:nth-child(2) { width: 28%; }
