@@ -17,7 +17,7 @@
   --report-field-border: #85929F;
   --report-select-border: #A7B2BE;
   --report-track: #EDF1F5;
-  --report-chart: #10B981;
+  --report-chart: #08875F;
   --report-vp-accent: #08776A;
   --report-vp-surface: #E8F5F2;
   --report-production-ink: #065F46;
@@ -173,14 +173,6 @@ body {
 .chart .barlabel > .txt + .txt {
   color: var(--report-support) !important;
   font-weight: 400 !important;
-}
-.chart .barlabel.inside {
-  left: auto;
-  right: calc(100% - var(--p));
-  width: max-content;
-  padding-left: 14px;
-  border-radius: 0 4px 4px 0;
-  background: linear-gradient(to right, transparent, #065F46 12px);
 }
 .chart .barlabel.inside > .txt { color: #fff !important; }
 
