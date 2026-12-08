@@ -487,50 +487,6 @@ function syncMessageComposer() {
   messageFeedback.textContent = '';
 }
 
-function appendUserRequest(request, destination = document.querySelector('#welcome'), before = null) {
-  const message = document.createElement('article');
-  message.className = 'outgoing';
-  message.setAttribute('aria-label', 'Você');
-  const text = document.createElement('p');
-  text.textContent = request;
-  message.append(text);
-  destination.insertBefore(message, before);
-  return message;
-}
-
-messageForm.addEventListener('submit', event => {
-  event.preventDefault();
-
-  const request = messageInput.value.trim();
-  if (!request) {
-    messageInput.value = '';
-    messageForm.reportValidity();
-    return;
-  }
-
-  messageInput.value = '';
-  messageFeedback.textContent = '';
-  appendUserRequest(request);
-
-  const reply = document.createElement('article');
-  reply.className = 'reply';
-  reply.setAttribute('aria-label', 'Aura');
-
-  const avatar = document.createElement('span');
-  avatar.className = 'avatar';
-  avatar.setAttribute('aria-hidden', 'true');
-  avatar.textContent = '✧';
-
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
-  bubble.tabIndex = -1;
-  bubble.textContent = '[Seguir as orientacoes do documento para o caso em que o cliente digita algo]';
-
-  reply.append(avatar, bubble);
-  document.querySelector('#welcome').append(reply);
-  revealChatMessage(reply, bubble);
-});
-
 document.querySelector('#app-sidebar').addEventListener('click', event => {
   const item = event.target.closest('[data-sidebar-topic]');
   if (!item) return;

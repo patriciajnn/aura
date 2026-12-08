@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversa com a Aura</title>
+  <link rel="stylesheet" href="style.css?tema=8">
+  <script src="texto-livre.js" defer></script>
+</head>
+<body class="report-chat-compact">
+  <main class="chat" aria-label="Conversa com a Aura">
+    <div class="history" id="welcome">
+      <article class="reply" aria-label="Aura">
+        <span class="avatar" aria-hidden="true">✧</span>
+        <p class="bubble">Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?</p>
+      </article>
+    </div>
+    <footer class="composer">
+      <form id="chat-message-form" aria-label="Enviar mensagem à Aura">
+        <div class="input-row">
+          <input id="chat-message" name="message" type="text" required maxlength="300" aria-label="Escreva sua mensagem" placeholder="Escreva sua mensagem">
+          <button type="submit" class="primary">Enviar</button>
+        </div>
+      </form>
+    </footer>
+  </main>
+</body>
+</html>

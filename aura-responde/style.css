@@ -359,7 +359,7 @@ p, ul { margin: 0; }
   outline-color: var(--color-action-border-focused);
 }
 .outgoing { align-self: flex-end; flex: none; max-width: min(100%, 390px); }
-.outgoing p { padding: 11px 13px; background: var(--aura-selected); color: var(--aura-text); border-radius: 14px 4px 14px 14px; }
+.outgoing p { padding: 11px 13px; background: var(--aura-selected); color: var(--aura-text); border-radius: 14px 4px 14px 14px; overflow-wrap: anywhere; }
 .stage { width: min(100%, 314px); }
 .choices button { flex: 1 1 145px; }
 .choices small { display: block; margin-top: 3px; color: var(--aura-text-muted); }
@@ -367,6 +367,22 @@ p, ul { margin: 0; }
 .input-row { display: flex; gap: 6px; }
 .input-row input { flex: 1; min-width: 0; }
 #chat-feedback:not(:empty) { margin-top: 6px; }
+
+.report-chat-compact {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.report-chat-compact .chat {
+  --chat-inset: 12px;
+  --chat-avatar-space: 20px;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.report-chat-compact .history { padding-block: 16px; }
+.report-chat-compact .input-row input { font-size: 16px; }
 
 @media (min-width: 1151px) {
   .chat { --chat-inset: 24px; }

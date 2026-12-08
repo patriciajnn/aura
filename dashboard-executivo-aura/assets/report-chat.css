@@ -1,0 +1,78 @@
+#executivo {
+  padding-block-end: max(80px, env(safe-area-inset-bottom, 0px) + 64px);
+}
+
+.report-chat {
+  --report-chat-inset: 24px;
+  position: fixed;
+  inset-inline-end: max(var(--report-chat-inset), env(safe-area-inset-right, 0px));
+  inset-block-end: max(var(--report-chat-inset), env(safe-area-inset-bottom, 0px));
+  z-index: 75;
+}
+
+.report-chat-launcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--report-chart, #08776A);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgb(30 48 70 / 16%);
+}
+.report-chat-launcher:hover { background: #086457; }
+.report-chat-launcher:active { background: #0E473B; }
+.report-chat :is(button, a):focus-visible {
+  outline: 2px solid var(--item-focus, #46596C);
+  outline-offset: 2px;
+}
+
+.report-chat-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(408px, calc(100vw - 2 * var(--report-chat-inset)));
+  height: min(560px, calc(100dvh - 2 * var(--report-chat-inset)));
+  overflow: hidden;
+  border: 1px solid var(--report-border, #DDE4EB);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 32px rgb(30 48 70 / 18%), 0 2px 8px rgb(30 48 70 / 8%);
+}
+.report-chat-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 6px 8px 6px 16px;
+  border-block-end: 1px solid var(--report-divider, #E6EBF0);
+}
+.report-chat-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.report-chat-header :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--report-ink, #303030);
+}
+.report-chat-header :is(a, button):hover { background: var(--item-hover, #F6F9FC); }
+.report-chat-header :is(a, button):active { background: var(--item-pressed, #DBE4ED); }
+.report-chat-frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; }
+
+@media (max-width: 640px) {
+  .report-chat { --report-chat-inset: 12px; }
+}
