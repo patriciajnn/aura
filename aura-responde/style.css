@@ -240,7 +240,7 @@ small, .project-code {
   outline-offset: 5px;
 }
 @media (prefers-reduced-motion: reduce) {
-  body, .app-sidebar * { transition: none !important; }
+  body, .app-sidebar, .app-sidebar * { transition: none !important; }
 }
 
 .shell {
@@ -407,7 +407,7 @@ p, ul { margin: 0; }
 @media (max-width: 640px) {
   body {
     --sidebar-rail: 56px;
-    --sidebar-expanded-width: 42vw;
+    --sidebar-expanded-width: max(228px, 42vw);
     --workspace-gutter: 12px;
   }
   .app-sidebar { --sidebar-padding: 6px; padding-block: 20px; }
@@ -422,6 +422,14 @@ p, ul { margin: 0; }
   .chat { --chat-inset: 12px; --chat-avatar-space: 20px; }
 }
 
+@media (max-width: 480px) {
+  body:has(> .app-sidebar.is-expanded) { --sidebar-width: var(--sidebar-rail); }
+  .app-sidebar {
+    width: var(--sidebar-rail);
+    transition: width var(--sidebar-motion);
+  }
+  .app-sidebar.is-expanded { width: var(--sidebar-expanded-width); }
+}
 @media (max-width: 360px) {
   #app-sidebar .sidebar-logo { --sidebar-logo-height: 28px; }
 }
