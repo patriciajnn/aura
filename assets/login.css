@@ -64,7 +64,8 @@ h1, h2, p { margin: 0; }
 .aura-wordmark {
   width: min(100%, 332px);
   margin: 0 0 28px;
-  margin-inline-start: -12px;
+  /* Align the visible orb with the copy, allowing its halo to extend left. */
+  margin-inline-start: -28px;
   overflow: hidden;
 }
 .aura-wordmark img {
@@ -147,7 +148,7 @@ h1, h2, p { margin: 0; }
   body { padding: 12px; }
   .login { grid-template-columns: 1fr; min-height: auto; border-radius: 16px; }
   .aura-intro, .sign-in { padding: 28px 24px; }
-  .aura-wordmark { width: 204px; margin-bottom: 16px; margin-inline-start: -8px; }
+  .aura-wordmark { width: 204px; margin-bottom: 16px; margin-inline-start: -18px; }
   .capabilities { gap: 8px; margin-top: 16px; padding-top: 12px; }
   .sign-in-content { margin-inline: 0; }
   .microsoft-sign-in { margin-top: 16px; }
