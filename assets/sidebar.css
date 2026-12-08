@@ -1,5 +1,8 @@
 #app-sidebar, #dashboard-sidebar {
-  background: #0A2F2A;
+  background-color: #0A2F2A;
+  background-image:
+    radial-gradient(ellipse 220px 290px at 10% 0%, rgb(52 211 153 / 5%), transparent 100%),
+    linear-gradient(160deg, transparent 42%, #092924 100%);
   border-inline-end-color: #0A2F2A;
   color: #f1faf6;
 }
