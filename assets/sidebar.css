@@ -17,6 +17,7 @@
 #dashboard-sidebar .nav-caption { color: inherit; }
 #app-sidebar .app-nav-item:hover, #dashboard-sidebar .navitem:hover,
 #app-sidebar #sidebar-toggle:hover, #dashboard-sidebar #collapse:hover { background: #19453e; }
+:is(#app-sidebar, #dashboard-sidebar) :is(#sidebar-toggle, #collapse) { border-radius: 999px; }
 #app-sidebar [aria-current="page"], #dashboard-sidebar .navitem.active { background: #24574e; }
 #app-sidebar :focus-visible, #dashboard-sidebar :focus-visible { outline-color: #a7f3d0; }
 

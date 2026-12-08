@@ -50,7 +50,6 @@ function appendUserRequest(request, destination = document.querySelector('#welco
     const avatar = document.createElement('span');
     avatar.className = 'avatar';
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.textContent = '✧';
 
     const bubble = document.createElement('div');
     bubble.className = 'bubble';

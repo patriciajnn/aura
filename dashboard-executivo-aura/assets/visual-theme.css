@@ -17,7 +17,8 @@
   --report-field-border: #85929F;
   --report-select-border: #A7B2BE;
   --report-track: #EDF1F5;
-  --report-chart: #08776A;
+  --report-chart: #176B74;
+  --report-vp-accent: #08776A;
   --report-vp-surface: #E8F5F2;
   --report-production-ink: #065F46;
   --report-production-fill: #E2F5EB;
@@ -239,7 +240,7 @@ body {
   border-bottom-color: transparent;
 }
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button {
-  color: var(--report-chart);
+  color: var(--report-vp-accent);
 }
 .vp-comparison-table .vp-action button:focus-visible {
   outline: 2px solid var(--item-focus);
@@ -254,7 +255,7 @@ body {
 }
 .vp-comparison-table .vp-compare-row[aria-selected="true"] > th::before,
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before {
-  background: var(--report-chart);
+  background: var(--report-vp-accent);
 }
 .vp-workbench.directory-layout-study .director .directory-trigger::after {
   background: #CFE5DF;

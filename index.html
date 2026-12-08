@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
-  <link rel="stylesheet" href="aura-responde/style.css?tema=8">
+  <link rel="stylesheet" href="aura-responde/style.css?tema=9">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=2">
   <script src="assets/sidebar.js" defer></script>
   <script src="aura-responde/preview.js?texto=4" defer></script>
-  <script src="aura-responde/texto-livre.js" defer></script>
+  <script src="aura-responde/texto-livre.js?avatar=2" defer></script>
   <script src="aura-responde/avaliacao.js" defer></script>
   <script src="assets/user-account.js" defer></script>
-  <link rel="stylesheet" href="assets/sidebar.css?nav=5">
+  <link rel="stylesheet" href="assets/sidebar.css?nav=6">
 </head>
 <body>
   <aside class="app-sidebar" id="app-sidebar" aria-label="Barra lateral da Aura">
@@ -74,7 +74,7 @@
 <section class="chat" aria-label="Prévia da conversa">
 <div class="history" id="welcome">
   <article class="reply" id="returning-welcome" aria-label="Aura" hidden>
-    <span class="avatar" aria-hidden="true">✧</span>
+    <span class="avatar" aria-hidden="true"></span>
     <p class="bubble" id="returning-projects-message"></p>
     <div class="shortcuts choice-cards" data-menu-options>
       <button type="button" data-menu-action="resume"><strong>Solicitar liberação para uso de um projeto</strong><small>Veja seus projetos cadastrados e escolha para qual deles quer solicitar a liberação.</small></button>
@@ -82,11 +82,11 @@
     </div>
   </article>
   <article class="reply" id="license-update" aria-label="Aura" hidden>
-    <span class="avatar" aria-hidden="true">✧</span>
+    <span class="avatar" aria-hidden="true"></span>
     <div class="bubble"></div>
   </article>
   <article class="reply" aria-label="Aura">
-    <span class="avatar" aria-hidden="true">✧</span>
+    <span class="avatar" aria-hidden="true"></span>
     <div class="bubble" id="welcome-message"></div>
     <div class="shortcuts choice-cards" data-menu-options>
       <button type="button" id="open-registration" data-menu-action="registration"><strong>Cadastrar um projeto em fase inicial</strong><small>Posso cadastrar seu projeto e ajudar você a pedir licenças de ferramentas de IA, se precisar.</small></button>
@@ -95,7 +95,7 @@
     </div>
 </article>
 <article class="reply" id="info-topics" aria-label="Aura" hidden>
-  <span class="avatar" aria-hidden="true">✧</span>
+  <span class="avatar" aria-hidden="true"></span>
   <div class="bubble">
     <p tabindex="-1">Posso ajudar com os temas abaixo. Escolha um deles ou me diga o que você quer saber.</p>
     <div class="shortcuts choice-cards" role="group" aria-label="Temas de consulta" data-choice-group>
@@ -108,7 +108,7 @@
   </div>
 </article>
 <div class="reply" id="info-answer" aria-label="Aura" hidden>
-  <span class="avatar" aria-hidden="true">✧</span>
+  <span class="avatar" aria-hidden="true"></span>
   <div class="bubble" tabindex="-1">
     <strong id="info-question-echo"></strong>
     <p id="info-answer-text"></p>
@@ -123,21 +123,21 @@
 </div>
 <div class="chat-flow" id="registration" hidden>
         <article class="reply" data-panel="describe" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <p class="bubble" id="project-start-prompt" tabindex="-1">Me conte sobre o projeto que você tem em mente. Pode começar com uma ideia inicial.</p>
         </article>
 
         <article class="outgoing" id="project-description-message" aria-label="Você"><p>Quero organizar melhor as decisões das reuniões.</p></article>
 
         <article class="reply" data-panel="clarify" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <p class="bubble" tabindex="-1">[pergunta complementar da aura para entender melhor o projeto]</p>
         </article>
 
         <article class="outgoing" id="project-detail-message" aria-label="Você"><p>[resposta à pergunta complementar]</p></article>
 
         <article class="reply" data-panel="results" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <div class="bubble" tabindex="-1">
             <div id="similar-projects-intro">Encontrei 3 projetos parecidos com o seu.</div>
             <p id="similar-projects-choices">Você pode conversar com quem criou um deles no Teams para ver se atende ao que você precisa. Se preferir criar o seu, posso seguir com o cadastro.</p>
@@ -182,12 +182,12 @@
         </article>
 
         <article class="reply" data-panel="reuse" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <p class="bubble" tabindex="-1">Se precisar de ajuda com outro projeto, posso orientar você por aqui.</p>
         </article>
 
         <article class="reply" data-panel="review" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <div class="bubble form-bubble" tabindex="-1">
             <p><strong>Preparei um resumo do projeto. Confira os dados antes de cadastrar.</strong></p>
             <dl class="project-summary">
@@ -205,7 +205,7 @@
         </article>
 
         <article class="reply" data-panel="edit" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <form class="bubble form-bubble preview-form" id="edit-project" aria-label="Editar título e descrição do projeto" tabindex="-1">
             <div class="form-field">
               <label for="project-title">Título</label>
@@ -223,14 +223,14 @@
         </article>
 
         <article class="reply" data-panel="registered" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <div class="bubble" tabindex="-1">
             <p>Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong>.</p>
           </div>
         </article>
 
         <article class="reply" data-panel="license-offer" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <div class="bubble">
             <p>Como suas reuniões acontecem no Teams, recomendo o <strong>Microsoft 365 Copilot</strong>. Com a transcrição, você pode pedir um resumo das decisões e uma lista das próximas ações para conferir com a equipe.</p>
             <p>Você precisa pedir alguma licença?</p>
@@ -247,7 +247,7 @@
         </article>
 
         <article class="reply" data-panel="tool" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <form class="bubble form-bubble" id="license-form" tabindex="-1">
             <fieldset class="tool-options" aria-describedby="tool-hint">
               <legend>Para quais ferramentas você quer que eu abra um pedido de licença?</legend>
@@ -269,12 +269,12 @@
         </article>
 
         <article class="reply" data-panel="no-request" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <p class="bubble" tabindex="-1">Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong> sem abrir um pedido de licença.</p>
         </article>
 
         <article class="reply" data-panel="requested" aria-label="Aura" hidden>
-          <span class="avatar" aria-hidden="true">✧</span>
+          <span class="avatar" aria-hidden="true"></span>
           <div class="bubble" tabindex="-1">
             <p><strong>Abri seu pedido de licença</strong>
               <span class="request-code" id="requested-tools"></span>
@@ -286,7 +286,7 @@
       </div>
 
 <div class="chat-flow evaluation" id="evaluation" hidden>
-  <article class="reply" aria-label="Aura"><span class="avatar" aria-hidden="true">✧</span>
+  <article class="reply" aria-label="Aura"><span class="avatar" aria-hidden="true"></span>
     <form class="bubble form-bubble" id="eval-form">
       <fieldset class="tool-options" data-eval="choose" disabled hidden><legend tabindex="-1">Para qual projeto você quer solicitar liberação para uso?</legend>
 <p id="choose-project-context">A RD Saúde avalia o projeto antes que as pessoas comecem a usá-lo. Em alguns casos, o Comitê de IA também precisa analisá-lo.</p><p id="choose-project-hint">Posso ajudar você a revisar um projeto cadastrado ou a cadastrar um projeto que já está pronto.</p><div class="shortcuts choice-cards" id="pending-projects" data-choice-group></div>

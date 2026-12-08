@@ -300,7 +300,14 @@ button:disabled { opacity: 1; }
 }
 
 .reply { position: relative; width: min(100%, 422px); flex: none; }
-.avatar { position: absolute; inset-inline-start: calc(-1 * var(--chat-avatar-space)); top: 9px; font-size: 17px; }
+.avatar {
+  position: absolute;
+  inset-inline-start: calc(-1 * var(--chat-avatar-space));
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  background: url("../assets/images/aura-simbolo-chat.svg") center / contain no-repeat;
+}
 .bubble { background: var(--aura-surface-subtle); border-radius: 4px 13px 13px; padding: 10px 13px; line-height: var(--aura-leading-body); }
 p, ul { margin: 0; }
 .bubble p + p { margin-top: 8px; }
