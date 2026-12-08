@@ -518,3 +518,52 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   #dashboard-filters :is(.area-combo-control, .period-trigger) { min-height: 44px; }
   #dashboard-filters .report-filter-results:not([hidden]) { display: block; }
 }
+
+@media (max-width: 640px) {
+  .vp-comparison-table-wrap { container-type: inline-size; }
+  .vp-comparison-table-wrap > .vp-comparison-table[data-scroll-headings] {
+    --report-vp-name-width: clamp(120px, 43cqi, 180px);
+    --directory-name-min: 0px;
+    min-width: 100%;
+    width: calc(
+      var(--report-vp-name-width) + var(--vp-registered-width) + var(--vp-production-width)
+      + var(--vp-agents-width) + var(--vp-cost-width) + var(--vp-action-width)
+    );
+  }
+  .vp-comparison-table-wrap .vp-name-col { width: var(--report-vp-name-width); }
+
+  .vp-comparison-table-wrap .vp-comparison-table > thead > tr > :first-child,
+  .vp-comparison-table-wrap > .vp-comparison-table > tbody > .vp-compare-row > th,
+  #project-table-viewport > table > thead > tr > :first-child,
+  #project-table-viewport > table > tbody > tr > .project-name-cell {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 2;
+    box-shadow: inset -1px 0 var(--report-divider);
+  }
+  :is(.vp-comparison-table-wrap, #project-table-viewport) > table > thead > tr > :first-child {
+    z-index: 3;
+    background: #fff;
+  }
+  .sticky-table-header .sticky-table-context > table > thead > tr > :first-child {
+    position: relative;
+    z-index: 3;
+    transform: translateX(var(--frozen-heading-offset, 0px));
+    background: #fff;
+    box-shadow: inset -1px 0 var(--report-divider);
+  }
+
+  #project-table-viewport > table > tbody > tr > td:first-child {
+    min-width: 0;
+    background: #fff;
+  }
+  #project-table-viewport > table > tbody > tr:hover > td:first-child { background: var(--item-hover); }
+  #project-table-viewport > table > tbody > tr.is-selected > td:first-child { background: var(--item-selected); }
+  #project-table-viewport > table > tbody > tr.is-selected:hover > td:first-child { background: var(--item-selected-hover); }
+  #project-table-viewport > table > tbody > tr:active > td:first-child { background: var(--item-pressed); }
+  :is(.vp-comparison-table-wrap .vp-compare-row > th, #project-table-viewport .project-name-cell) .txt {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

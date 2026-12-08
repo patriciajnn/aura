@@ -523,7 +523,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=10"><link rel="stylesheet" href="assets/visual-theme.css?paleta=39"><link rel="stylesheet" href="assets/report-chat.css?ui=4"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=10"><link rel="stylesheet" href="assets/visual-theme.css?paleta=40"><link rel="stylesheet" href="assets/report-chat.css?ui=4"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -1081,6 +1081,7 @@ const allocateDashboardTotal=(total,shares)=>{
 </script><script id="sticky-table-header-interaction">
 function prepareStickyTableHeaders(){
  const mobileMenuBar=document.querySelector('.mobile-menu-bar');
+ const freezeNameColumn=matchMedia('(max-width: 640px)');
  const geometry=(table,head,clip,viewportWidth,top)=>{
   const left=Math.max(0,clip.left),right=Math.min(viewportWidth,clip.right);
   if(head.top>=top||table.bottom<=top||head.height<=0||table.width<=0||right<=left)return null;
@@ -1199,6 +1200,7 @@ function prepareStickyTableHeaders(){
    entry.floating.style.left=bounds.left+'px';entry.floating.style.width=bounds.width+'px';entry.floating.style.height=bounds.height+'px';
    entry.floating.style.transform='translateY('+bounds.y+'px)';
    entry.shell.style.width=table.width+'px';entry.shell.style.transform='translateX('+bounds.x+'px)';entry.copy.style.width=table.width+'px';
+   if(freezeNameColumn.matches)entry.floating.style.setProperty('--frozen-heading-offset',Math.max(0,-bounds.x)+'px');
    entry.cells.forEach((cell,index)=>{
     const rect=cell.getBoundingClientRect();
     entry.tracks[index].style.width=rect.width+'px';entry.copiedCells[index].style.height=rect.height+'px';
@@ -1418,6 +1420,7 @@ function prepareStickyTableHeaders(){
     else projectTableViewport.removeAttribute('tabindex');
   }
   projectTableViewport.addEventListener('scroll',updateProjectScroll,{passive:true});
+  const freezeProjectName=matchMedia('(max-width: 640px)');
   let reservedWidth;
   function reserveProjectSpace(force=false) {
     const width=projectPanel.getBoundingClientRect().width;
@@ -1436,8 +1439,13 @@ function prepareStickyTableHeaders(){
     projectTable.removeAttribute('data-scroll-headings');
     const compactWidth=projectTable.getBoundingClientRect().width;
     projectTable.toggleAttribute('data-scroll-headings',compactWidth>projectTableViewport.clientWidth+1);
-    const tableWidth=projectTable.getBoundingClientRect().width;
+    let tableWidth=projectTable.getBoundingClientRect().width;
     const columnWidths=projectHeaders.map(cell=>cell.getBoundingClientRect().width);
+    if(freezeProjectName.matches){
+      const nameWidth=Math.min(190,Math.max(124,projectTableViewport.clientWidth*.46));
+      tableWidth+=nameWidth-columnWidths[0];
+      columnWidths[0]=nameWidth;
+    }
     projectTracks.forEach((track,index)=>{track.style.width=columnWidths[index]+'px'});
     projectTable.prepend(projectColumns);
     projectTable.style.tableLayout='fixed';
@@ -1471,6 +1479,7 @@ function prepareStickyTableHeaders(){
     observer.observe(projectPanel);
   }
   document.fonts?.ready.then(()=>resizeProjectTable(true));
+  freezeProjectName.addEventListener('change',()=>resizeProjectTable(true));
   let scope=availableProjects;
   function renderProjects(page=0) {
     reserveProjectSpace();
