@@ -14,6 +14,7 @@
   --report-border: #E2E8F0;
   --report-track: #F1F5F9;
   --report-chart: #047857;
+  --report-vp-rail: #6B8D8B;
   --report-production-ink: #065F46;
   --report-production-fill: #E2F5EB;
   --report-development-ink: #334B65;
@@ -193,8 +194,9 @@ body {
   --item-pressed: #CDDEDE;
   background: #F1F5F5;
 }
+.vp-comparison-table .vp-compare-row[aria-selected="true"] > th::before,
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before {
-  background: #86A6A4;
+  background: var(--report-vp-rail);
 }
 .vp-workbench.directory-layout-study .director .directory-trigger::after {
   background: #CDDADA;
