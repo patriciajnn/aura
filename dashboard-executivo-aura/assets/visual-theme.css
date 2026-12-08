@@ -216,3 +216,71 @@ th[aria-sort] .table-sort-indicator,
   background: var(--report-alert-fill);
   color: var(--report-alert-emphasis);
 }
+
+:is(#project-table-viewport, .vp-comparison-table-wrap, .sticky-table-context) table[data-scroll-headings] > thead .table-sort-button > .txt {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+table[data-scroll-headings] > thead .txt br { display: none; }
+.vp-comparison-table-wrap > .vp-comparison-table[data-scroll-headings] {
+  min-width: 1040px;
+  --vp-registered-width: 172px;
+  --vp-production-width: 180px;
+  --vp-agents-width: 138px;
+  --vp-cost-width: 188px;
+}
+
+.directory-sheet {
+  color: var(--report-ink);
+}
+.directory-sheet-content { container: sheet-content / inline-size; }
+.directory-sheet .directory-sheet-metrics {
+  min-width: 0;
+  background: var(--report-border);
+  gap: 1px;
+}
+#directory-sidesheet .directory-sheet-metrics::after,
+#directory-sidesheet .directory-sheet-metric:not(:nth-child(3n+1))::after,
+#project-sidesheet .project-financial-metrics > .directory-sheet-metric:not(:first-child)::after { display: none; }
+.directory-sheet .directory-sheet-metric {
+  padding-inline: clamp(8px, 3cqi, 16px);
+  background: #fff;
+}
+.directory-sheet .directory-sheet-metric :is(dt, dd) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.directory-sheet .directory-sheet-metric dd {
+  font-weight: 700;
+}
+.project-sheet .project-financial-metrics dd { flex-wrap: wrap; }
+.directory-sheet .directory-consumption-table :is(th, td),
+.directory-sheet .directory-consumption-table {
+  border-color: var(--report-border);
+}
+#directory-sidesheet .directory-consumption-table > thead > tr > th {
+  box-shadow: inset 0 -1px 0 var(--report-border);
+}
+.directory-sheet .directory-consumption-table > thead .txt {
+  color: var(--report-secondary) !important;
+  font-weight: 500 !important;
+}
+.directory-sheet .directory-consumption-table > tbody .txt {
+  font-weight: 400 !important;
+}
+.directory-sheet .directory-consumption-table > tfoot .txt {
+  color: var(--report-ink) !important;
+  font-weight: 600 !important;
+}
+.directory-sheet .directory-sheet-close:hover,
+.directory-sheet .project-owner-teams:hover { background: var(--item-hover); }
+.directory-sheet .directory-sheet-close:active,
+.directory-sheet .project-owner-teams:active { background: var(--item-pressed); }
+.directory-sheet button:focus-visible { outline-color: var(--item-focus); }
+.directory-sheet .project-owner-teams { color: var(--item-focus); }
+
+@container sheet-content (width < 416px) {
+  #directory-sidesheet .directory-sheet-metrics,
+  .project-sheet .project-financial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .directory-sheet .directory-sheet-metric:last-child { grid-column: 1 / -1; }
+}
