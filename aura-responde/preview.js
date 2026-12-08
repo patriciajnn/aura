@@ -353,25 +353,26 @@ document.querySelector('#ask-again').addEventListener('click', () => {
 
 const infoTopicButtons = [...infoTopics.querySelectorAll('[data-info-topic]')];
 
-function showInfoAnswer(question, topic) {
+function showInfoAnswer(question, topic, fromCard = false) {
   const bubble = infoAnswer.querySelector('.bubble');
   if (!infoAnswer.hidden) {
-    const previousAnswer = document.createElement('article');
-    previousAnswer.className = 'reply';
-    previousAnswer.setAttribute('aria-label', 'Aura');
-    archiveChatMessage(bubble, previousAnswer, null);
-    infoAnswer.before(previousAnswer);
+    archiveChatMessage(infoAnswer, infoAnswer.parentElement, infoAnswer);
   }
-  document.querySelector('#info-question-echo').textContent = question;
-  document.querySelector('#info-answer-text').textContent = topic?.answer
-    || 'Ainda não tenho uma resposta para essa pergunta. Posso ajudar com um dos temas acima. Você também pode escrever a pergunta de outro jeito.';
+  const echo = document.querySelector('#info-question-echo');
+  echo.hidden = fromCard;
+  echo.textContent = fromCard ? '' : question;
+  document.querySelector('#info-answer-text').textContent = fromCard
+    ? '[Conteúdo sobre o assunto]'
+    : topic?.answer || 'Ainda não tenho uma resposta para essa pergunta. Posso ajudar com um dos temas acima. Você também pode escrever a pergunta de outro jeito.';
   const learnMore = document.querySelector('#info-learn-more');
-  learnMore.hidden = !topic;
+  learnMore.hidden = fromCard || !topic;
+  document.querySelector('#topic-action').hidden = !fromCard;
+  document.querySelector('#ask-again').hidden = fromCard;
   if (topic) {
     learnMore.href = topic.link;
     learnMore.textContent = 'Saiba mais — ' + topic.linkLabel;
   }
-  document.querySelector('#ask-about-topic').hidden = !topic;
+  document.querySelector('#ask-about-topic').hidden = fromCard || !topic;
   infoAnswer.hidden = false;
   revealChatMessage(infoAnswer, bubble);
 }
@@ -380,7 +381,7 @@ for (const button of infoTopicButtons) {
   button.addEventListener('click', () => {
     if (button.disabled) return;
     commitChoice(button);
-    showInfoAnswer(button.querySelector('strong').textContent, button.dataset);
+    showInfoAnswer(button.querySelector('strong').textContent, button.dataset, true);
   });
 }
 
