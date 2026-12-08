@@ -108,9 +108,21 @@
     });
     mobileToggle.addEventListener('click', () => setMobileMenu(true));
     backdrop.addEventListener('click', () => setMobileMenu(false));
+    const previewNotice = document.getElementById('sidebar-preview-notice');
     sidebar.addEventListener('click', event => {
-      if (event.target.closest('nav :is(a, button), a[href^="#"]')) setMobileMenu(false);
+      const item = event.target.closest('nav :is(a, button), a[href^="#"]');
+      if (!item) return;
+
+      setMobileMenu(false);
+      if (item.hasAttribute('data-preview-only')) previewNotice.showModal();
     }, {capture: true});
+    previewNotice.addEventListener('click', event => {
+      if (event.target !== previewNotice) return;
+      const {left, right, top, bottom} = previewNotice.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+        previewNotice.close();
+      }
+    });
 
     document.addEventListener('keydown', event => {
       if (event.defaultPrevented) return;

@@ -486,11 +486,3 @@ function syncMessageComposer() {
   messageInput.setAttribute('aria-label', prompt);
   messageFeedback.textContent = '';
 }
-
-document.querySelector('#app-sidebar').addEventListener('click', event => {
-  const item = event.target.closest('[data-sidebar-topic]');
-  if (!item) return;
-
-  runMenuAction('info');
-  infoTopicButtons.find(button => button.dataset.infoTopic === item.dataset.sidebarTopic).click();
-});

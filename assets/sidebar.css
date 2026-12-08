@@ -36,8 +36,8 @@
 #app-sidebar [aria-current="page"], #dashboard-sidebar .navitem.active { background: #24574e; }
 #app-sidebar :focus-visible, #dashboard-sidebar :focus-visible { outline-color: #a7f3d0; }
 
-#app-sidebar.is-expanded .app-nav-item[href$="#ferramentas"],
-body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] {
+#app-sidebar.is-expanded .app-nav-item[data-tools-nav],
+body:not(.collapsed) #dashboard-sidebar .navitem[data-tools-nav] {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -45,8 +45,8 @@ body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] {
   height: auto;
   padding: 8px 4px 8px 12px;
 }
-#app-sidebar.is-expanded .app-nav-item[href$="#ferramentas"] > .sidebar-label,
-body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] > .txt {
+#app-sidebar.is-expanded .app-nav-item[data-tools-nav] > .sidebar-label,
+body:not(.collapsed) #dashboard-sidebar .navitem[data-tools-nav] > .txt {
   position: static;
   transform: none;
   flex: 1;
@@ -55,12 +55,12 @@ body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] > .txt {
   overflow-wrap: anywhere;
   line-height: 1.2;
 }
-body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] > .rdicon {
+body:not(.collapsed) #dashboard-sidebar .navitem[data-tools-nav] > .rdicon {
   position: static;
   flex: none;
 }
 @media (max-width: 360px) {
-  #app-sidebar.is-expanded .app-nav-item[href$="#ferramentas"] {
+  #app-sidebar.is-expanded .app-nav-item[data-tools-nav] {
     gap: 6px;
     padding-inline: 6px 2px;
   }
@@ -146,3 +146,34 @@ body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] > .rdicon 
     .mobile-nav-ready body:not(.report-chat-compact) > :is(#app-sidebar, #dashboard-sidebar) { transition: none; }
   }
 }
+
+.sidebar-preview-notice {
+  width: min(360px, calc(100% - 32px));
+  max-width: none;
+  padding: 20px;
+  border: 1px solid #DDE4EB;
+  border-radius: 16px;
+  background: #fff;
+  color: #0F171E;
+  box-shadow: 0 8px 32px rgb(30 48 70 / 18%);
+}
+.sidebar-preview-notice::backdrop { background: rgb(31 41 51 / 20%); }
+.sidebar-preview-notice h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.sidebar-preview-notice form { display: flex; justify-content: flex-end; }
+.sidebar-preview-notice button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #047857;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sidebar-preview-notice button:hover { background: #065F46; }
