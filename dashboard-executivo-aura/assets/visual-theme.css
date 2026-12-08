@@ -60,6 +60,7 @@ body {
   column-gap: 4px;
   row-gap: 4px;
 }
+.report-content .kpis > .kpi:first-child .value { row-gap: 8px; }
 .report-content .kpis .value > .txt {
   min-width: 0;
   max-width: 100%;
