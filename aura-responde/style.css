@@ -374,7 +374,7 @@ p, ul { margin: 0; }
 }
 
 @media (max-width: 360px) {
-  #app-sidebar .sidebar-logo { --sidebar-logo-height: 32px; }
+  #app-sidebar .sidebar-logo { --sidebar-logo-height: 28px; }
 }
 
 .bubble .project-list {

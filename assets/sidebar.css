@@ -9,9 +9,9 @@
 .sidebar-logo {
   display: block;
   width: auto;
-  height: var(--sidebar-logo-height, 45px);
+  height: var(--sidebar-logo-height, 39px);
   /* Align the orb's visible edge at x=22 in the 140-unit-high SVG. */
-  margin-inline-start: calc(var(--sidebar-logo-height, 45px) * -22 / 140);
+  margin-inline-start: calc(var(--sidebar-logo-height, 39px) * -22 / 140);
 }
 #dashboard-sidebar .brand > .txt { top: 50%; transform: translateY(-50%); overflow: visible; }
 #dashboard-sidebar .nav-caption { color: inherit; }
