@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 296 140" width="296" height="140" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Aura — versão 6 em negativo</title>
+  <defs>
+    <radialGradient id="orb-body" cx="42%" cy="42%" r="69%">
+      <stop stop-color="#167B73"/>
+      <stop offset=".55" stop-color="#11646A"/>
+      <stop offset=".78" stop-color="#168179"/>
+      <stop offset=".92" stop-color="#36C9A7"/>
+      <stop offset="1" stop-color="#76E4C4"/>
+    </radialGradient>
+    <radialGradient id="orb-light" gradientUnits="userSpaceOnUse" cx="49" cy="49" r="44">
+      <stop stop-color="#92F4D2" stop-opacity=".9"/>
+      <stop offset=".38" stop-color="#61EBC1" stop-opacity=".68"/>
+      <stop offset=".72" stop-color="#39B394" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#39B394" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-reflection" gradientUnits="userSpaceOnUse" cx="93" cy="96" r="38">
+      <stop stop-color="#79E5DE" stop-opacity=".62"/>
+      <stop offset=".5" stop-color="#42C5C5" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#2FA7B1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-shadow" gradientUnits="userSpaceOnUse" cx="98" cy="52" r="34">
+      <stop stop-color="#074752" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#074752" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="atmosphere">
+      <stop offset=".59" stop-color="#23D4A8" stop-opacity=".35"/>
+      <stop offset=".76" stop-color="#1BD7AD" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orb-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#A5F6DD" stop-opacity=".72"/>
+      <stop offset=".52" stop-color="#6DE1C6" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#B5F8E2" stop-opacity=".54"/>
+    </linearGradient>
+    <linearGradient id="halo" gradientUnits="userSpaceOnUse" x1="60" y1="70" x2="128" y2="70">
+      <stop stop-color="#83DACD" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#83DACD" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#B0F1E7" stop-opacity=".72"/>
+    </linearGradient>
+    <radialGradient id="node" cx="38%" cy="32%" r="70%">
+      <stop stop-color="#D2FFF0"/>
+      <stop offset=".65" stop-color="#A0EACF"/>
+      <stop offset="1" stop-color="#6DCCB7"/>
+    </radialGradient>
+    <filter id="halo-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+    <filter id="node-bloom" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="1.65"/>
+    </filter>
+    <clipPath id="orb-clip">
+      <circle cx="70" cy="70" r="48"/>
+    </clipPath>
+    <g id="stars">
+      <circle cx="48" cy="89" r="4.7"/>
+      <circle cx="59" cy="68" r="3.3"/>
+      <circle cx="92" cy="48" r="5"/>
+      <circle cx="86" cy="83" r="4.6"/>
+    </g>
+  </defs>
+  <circle cx="70" cy="70" r="66" fill="url(#atmosphere)"/>
+  <path d="M70 13 A57 57 0 0 1 70 127" stroke="url(#halo)" stroke-width="6" opacity=".55" filter="url(#halo-blur)"/>
+  <path d="M70 13 A57 57 0 0 1 70 127" stroke="url(#halo)" stroke-width="1.55"/>
+  <path d="M72 16 A54 54 0 0 1 72 124" stroke="url(#halo)" stroke-width="3.1" opacity=".43"/>
+  <g clip-path="url(#orb-clip)">
+    <circle cx="70" cy="70" r="48" fill="url(#orb-body)"/>
+    <circle cx="70" cy="70" r="48" fill="url(#orb-shadow)"/>
+    <circle cx="70" cy="70" r="48" fill="url(#orb-light)"/>
+    <circle cx="70" cy="70" r="48" fill="url(#orb-reflection)"/>
+  </g>
+  <circle cx="70" cy="70" r="47.7" stroke="url(#orb-edge)" stroke-width=".7"/>
+  <path d="M48 89L92 48L86 83L59 68L48 89" stroke="#A7EFDA" stroke-opacity=".64" stroke-width=".62" stroke-linejoin="round"/>
+  <use href="#stars" fill="#7FFFCE" filter="url(#node-bloom)" opacity=".85"/>
+  <use href="#stars" fill="url(#node)" stroke="#D2FFF0" stroke-opacity=".56" stroke-width=".45"/>
+  <text x="142" y="97" fill="#F4F7FA" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="69" font-weight="650" letter-spacing="-1.8">Aura</text>
+</svg>

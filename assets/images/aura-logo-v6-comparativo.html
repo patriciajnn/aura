@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura — comparativo da versão 6 em negativo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0B1116; color: #F4F7F6; font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 1000px; margin-inline: auto; padding: 40px 24px; }
+    h1 { margin: 0 0 20px; font-size: clamp(22px, 4vw, 32px); font-weight: 600; }
+    .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    figure { margin: 0; min-width: 0; }
+    .sample { display: grid; place-items: center; min-height: 216px; padding: 12px; border: 1px solid #23343D; border-radius: 12px; background: #080D17; }
+    .sample img { width: 100%; max-width: 350px; height: auto; display: block; }
+    .logo-frame { width: min(100%, 350px); overflow: hidden; }
+    .logo-frame img { width: 141.89%; max-width: none; margin-left: -3.38%; }
+    figcaption { margin-top: 8px; color: #C6D5D2; }
+    @media (max-width: 650px) {
+      .comparison { grid-template-columns: 1fr; }
+      main { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Logo Aura em negativo · versão 6</h1>
+    <div class="comparison">
+      <figure>
+        <div class="sample"><div class="logo-frame"><img src="aura-logo-v6.svg" alt="Logo Aura original em negativo"></div></div>
+        <figcaption>SVG original</figcaption>
+      </figure>
+      <figure>
+        <div class="sample"><img src="aura-logo-v6-refinado.svg" alt="Logo Aura com orbe iluminado e halo suave"></div>
+        <figcaption>SVG inspirado na referência</figcaption>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>
