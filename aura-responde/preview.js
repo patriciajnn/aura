@@ -282,6 +282,16 @@ const infoAnswer = document.querySelector('#info-answer');
 function archiveChatMessage(message, destination, before) {
   const copy = message.cloneNode(true);
   copy.removeAttribute('data-panel');
+  for (const form of copy.querySelectorAll('form')) {
+    if (form.hidden) {
+      form.remove();
+      continue;
+    }
+    const prompt = document.createElement('p');
+    prompt.className = 'bubble';
+    prompt.textContent = form.querySelector('fieldset:not([hidden]) > legend')?.textContent || form.getAttribute('aria-label');
+    form.replaceWith(prompt);
+  }
   for (const button of copy.querySelectorAll('button:not(#eval-alternate)')) button.remove();
   copy.removeAttribute('id');
   copy.removeAttribute('tabindex');

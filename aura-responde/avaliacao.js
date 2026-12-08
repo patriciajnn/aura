@@ -224,7 +224,7 @@
     const avatar = form.parentElement.querySelector('.avatar').cloneNode(true);
     const bubble = document.createElement('div');
     bubble.className = 'bubble form-bubble';
-    archiveChatMessage(steps[position], bubble, null);
+    bubble.textContent = steps[position].querySelector('legend').textContent;
     entry.append(avatar, bubble);
     el('evaluation').before(entry);
     if (answer) appendUserRequest(answer, el('welcome'), el('evaluation'));
@@ -296,7 +296,10 @@
     if (archive && position >= 0 && index > position) {
       const key = steps[position].dataset.eval;
       const answer = key === 'tools' ? toolsUsed() : checked(key);
-      archiveEvaluationStep(answer.join(', ') || el('eval-next').textContent);
+      const confirmed = key === 'identity'
+        ? el('eval-title').value + ' (' + loaded + '). ' + el('eval-description').value
+        : new Intl.ListFormat('pt-BR').format(answer);
+      archiveEvaluationStep(confirmed || el('eval-next').textContent);
     }
     if (index === 0) el('pending-projects').hidden = false;
     position = index;
