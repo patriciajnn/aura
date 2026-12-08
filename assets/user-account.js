@@ -1,4 +1,21 @@
 (() => {
+  const notifications = document.querySelector('.sidebar-notification-panel');
+  const notificationTrigger = document.querySelector('.sidebar-notifications');
+  notifications.addEventListener('beforetoggle', event => {
+    if (event.newState !== 'open') return;
+    const anchor = notificationTrigger.getBoundingClientRect();
+    notifications.style.setProperty('--notification-bottom', Math.max(8, innerHeight - anchor.top + 8) + 'px');
+    notifications.style.setProperty('--notification-left', Math.max(8, Math.min(anchor.left, innerWidth - 248)) + 'px');
+    const update = document.querySelector('#license-update:not([hidden])');
+    if (update) {
+      const link = document.createElement('a');
+      link.href = '#license-update';
+      link.textContent = 'Ver atualização na conversa';
+      link.addEventListener('click', () => notifications.hidePopover());
+      notifications.querySelector('p').replaceChildren(link);
+    }
+  });
+
   const account = document.querySelector('.user-account');
   const trigger = account.querySelector('.user-account-trigger');
   const menu = account.querySelector('.user-account-menu');
