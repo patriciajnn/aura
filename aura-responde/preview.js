@@ -57,20 +57,55 @@ function allocateProjectCode() {
   return 'INI-' + nextProjectNumber++;
 }
 
-function startRegistration(forRelease = false) {
+const defaultDescription = document.querySelector('#project-description-message p').textContent;
+const recommendation = document.querySelector('[data-panel="license-offer"] .bubble p');
+const defaultRecommendation = recommendation.cloneNode(true);
+const copilotHint = licenseForm.querySelector('small');
+const defaultCopilotHint = copilotHint.textContent;
+let typedIdea = '';
+let hasMatches = true;
+
+function startRegistration(forRelease = false, idea = '') {
+  typedIdea = idea;
   registrationForRelease = forRelease;
   for (const entry of document.querySelectorAll('#registration > [data-registration-history]')) entry.remove();
   document.querySelector('#project-start-prompt').textContent = forRelease
     ? 'Me conte o que seu projeto faz.'
     : 'Me conte sobre o projeto que você tem em mente. Pode começar com uma ideia inicial.';
-  document.querySelector('#back-to-similar-projects').hidden = forRelease;
+  const words = normalizeRequest(typedIdea);
+  const rules = /\b(regras? (?:de |do )?negocio|regras? (?:da|de uma) area|processos? de negocio)\b/.test(words);
+  const meetings = !typedIdea || /\b(reuniao|reunioes|atas?)\b/.test(words);
+  const group = rules ? 'rules' : meetings ? 'meetings' : '';
+  const matches = [...document.querySelectorAll('#registration [data-panel="results"] [data-example]')];
+  const visible = matches.filter(item => item.dataset.example === group);
+  for (const item of matches) item.hidden = !visible.includes(item);
+  hasMatches = !forRelease && visible.length > 0;
+  document.querySelector('#back-to-similar-projects').hidden = !hasMatches;
   registrationCode = undefined;
-  document.querySelector('#similar-projects-intro').textContent = 'Encontrei 3 projetos parecidos com o seu.';
-  title = 'Organização das decisões das reuniões';
-  description = document.querySelector('#project-description-message p').textContent;
+  document.querySelector('#similar-projects-intro').textContent = visible.length === 1
+    ? 'Encontrei um projeto parecido com sua ideia.'
+    : 'Encontrei ' + visible.length + ' projetos parecidos com o seu.';
+  title = rules ? 'Mapeamento de regras de negócio' : meetings ? 'Organização das decisões das reuniões' : typedIdea.slice(0, 120);
+  description = typedIdea || defaultDescription;
+  const echo = document.querySelector('#project-description-message');
+  echo.querySelector('p').textContent = description;
+  document.querySelector('#project-detail-message').hidden = Boolean(typedIdea);
+  recommendation.replaceChildren(...defaultRecommendation.cloneNode(true).childNodes);
+  if (typedIdea) {
+    recommendation.textContent = rules
+      ? 'Para organizar as regras de negócio, recomendo o Microsoft 365 Copilot. Ele pode ajudar você a transformar anotações da área em uma primeira lista de regras para conferir com a equipe.'
+      : 'Você pode escolher as ferramentas que vai usar neste projeto.';
+  }
+  const recommendCopilot = !typedIdea || rules;
+  copilotHint.textContent = rules ? 'Recomendo para organizar as regras descritas pela equipe.' : defaultCopilotHint;
+  copilotHint.hidden = !recommendCopilot;
+  licenseActions.querySelector('[data-tools]').hidden = !recommendCopilot;
+  licenseActions.querySelector('[data-step="tool"]').textContent = recommendCopilot ? 'Escolher outras ferramentas' : 'Escolher ferramentas';
   licenseForm.reset();
   toolFeedback.textContent = '';
-  showStep(forRelease ? 'review' : 'results', '', document.querySelector('[data-panel="describe"]'));
+  const step = hasMatches ? 'results' : 'review';
+  const first = typedIdea ? step : 'describe';
+  showStep(step, '', document.querySelector('[data-panel="' + first + '"]'));
 }
 
 function showStep(step, tools = '', firstMessage) {
@@ -92,8 +127,8 @@ function showStep(step, tools = '', firstMessage) {
     const name = panel.dataset.panel;
     const showReceipt = name === 'registered' && !beforeRegistration;
     const showOffer = name === 'license-offer' && offerLicenses;
-    const showPrompt = name === 'describe' || name === 'clarify';
-    const showMatches = name === 'results' && !registrationForRelease;
+    const showPrompt = !typedIdea && (name === 'describe' || name === 'clarify');
+    const showMatches = name === 'results' && hasMatches;
     const hide = name !== step && !showReceipt && !showOffer && !showPrompt && !showMatches;
     if (!firstMessage && !panel.hidden && (hide || (returningToProjects && name === 'results'))) {
       const entry = archiveChatMessage(panel, panel.parentElement, panel);
@@ -398,6 +433,13 @@ messageForm.addEventListener('submit', event => {
   const topic = findInfoTopic(normalized);
   messageInput.value = '';
   messageFeedback.textContent = '';
+  const projectGoal = /\b(?:quero|queria|preciso|gostaria|pensei|pretendo|busco|procur[oa])\b.{0,65}\b(?:uma? (?:ferramenta|solucao|sistema|assistente|agente|aplicativo|bot|projeto) (?:que|para|pra)|automatizar|mapear|desenvolver|construir|organizar|criar (?:uma?|algo para)|usar ia para)\b/.test(normalized)
+    || /\b(?:minha ideia (?:e|seria)|meu projeto (?:e|consiste)|uma? (?:ferramenta|solucao|sistema) que)\b/.test(normalized);
+  if (projectGoal) {
+    lockMenuOptions();
+    document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: {flow: 'registration', idea: request}}));
+    return;
+  }
   const unrelated = /\b(ferias|holerite|previsao do tempo|receita de bolo)\b/.test(normalized);
   const aiContext = topic || /\b(ia|inteligencia artificial|automatizar|automacao)\b/.test(normalized);
   if (unrelated && !aiContext) {
@@ -405,6 +447,10 @@ messageForm.addEventListener('submit', event => {
       ? 'Não consigo consultar informações de férias por aqui.'
       : 'Essa pergunta fica fora dos assuntos que consigo consultar por aqui.';
     guideFreeText(request, limit + ' Posso ajudar com um projeto ou uma dúvida sobre IA na RD Saúde. O que você gostaria de fazer?');
+    return;
+  }
+  if (!topic && !aiContext && /^(?:qual|quem|quando|quanto|quantos|onde|como)\b/.test(normalized) && !/\b(cadastr|liber|aprov|avali|ideia)/.test(normalized)) {
+    guideFreeText(request, 'Não identifiquei uma relação com projetos ou uso de IA na RD Saúde. Se sua pergunta for sobre um desses assuntos, me conte um pouco mais.');
     return;
   }
   if (!infoTopics.hidden) {

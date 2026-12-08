@@ -382,7 +382,7 @@
     move(1);
   });
   el('eval-back').onclick = () => edit ? returnToReview(true) : move(-1);
-  function openFlow(flow, {forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
+  function openFlow(flow, {idea, forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
     const welcome = el('welcome');
     const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
     if (active && keepCurrentHistory) {
@@ -398,7 +398,7 @@
     if (flow !== 'welcome') welcome.append(el(flow));
     syncMessageComposer();
     if (flow === 'evaluation') start(resumeCode, confirmation, returning);
-    if (flow === 'registration') startRegistration(forRelease);
+    if (flow === 'registration') startRegistration(forRelease, idea);
     if (flow === 'welcome') {
       updateMainMenuOrder();
       showWelcomeOptions({instant: Boolean(active), confirmation});
@@ -412,9 +412,9 @@
     }
   });
   document.addEventListener('aura:open-flow', event => {
-    const flow = event.detail;
+    const flow = event.detail.flow ?? event.detail;
     if (flow !== 'resume') {
-      openFlow(flow);
+      openFlow(flow, {idea: event.detail.idea});
       return;
     }
     if (!pendingProjects().length) {
