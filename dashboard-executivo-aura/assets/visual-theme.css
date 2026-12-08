@@ -302,3 +302,20 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   .project-sheet .project-financial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory-sheet .directory-sheet-metric:last-child { grid-column: 1 / -1; }
 }
+
+.vp-comparison-table > thead > tr > th:nth-child(n+2):nth-child(-n+5) .table-sort-button {
+  justify-content: flex-end;
+  text-align: right;
+}
+.vp-comparison-table > tbody > .vp-compare-row > td:nth-child(n+2):nth-child(-n+5) {
+  padding-inline-end: calc(var(--vp-metric-inset, 12px) + var(--sort-arrow-space)) !important;
+}
+.vp-comparison-table > tbody > .vp-compare-row .value { justify-content: flex-end; }
+.vp-comparison-table .vp-compare-row .value,
+.vp-workbench.directory-layout-study .director .directory-study-stat {
+  font-variant-numeric: tabular-nums;
+}
+.vp-workbench.directory-layout-study .director .directory-study-stat {
+  padding-inline-end: calc(var(--vp-metric-inset, 12px) + var(--sort-arrow-space));
+  text-align: right;
+}
