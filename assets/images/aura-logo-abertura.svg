@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140" fill="none">
   <style>
     .login-halo, .login-orb { transform-origin: 70px 70px; }
+    .constellation { opacity: 0; }
+    .constellation-6 { opacity: 1; }
     @media (prefers-reduced-motion: no-preference) {
+      .constellation { animation: constellation-pass 945ms ease-in-out var(--start, 0ms) both; }
+      .constellation-6 { animation: constellation-home 4.5s ease-in-out both; }
       .login-halo { animation: halo-drift 4.4s ease-in-out; }
       .login-orb { animation: orb-float 4s ease-in-out; }
       .login-name { animation: name-reveal 1.2s cubic-bezier(.22, 1, .36, 1) both; }
+    }
+    @keyframes constellation-pass {
+      0%, 100% { opacity: 0; }
+      28.57%, 71.43% { opacity: 1; }
+    }
+    @keyframes constellation-home {
+      0%, 14%, 95%, 100% { opacity: 1; }
+      20%, 89% { opacity: 0; }
     }
     @keyframes halo-drift {
       0%, 100% { transform: none; opacity: 1; }
@@ -55,17 +67,86 @@
   </g>
   <g class="login-orb">
     <circle cx="70" cy="70" r="48" fill="url(#auraOrb6)" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.2"/>
-    <!-- Constelação Interna (Variante 6) -->
-    <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow6)">
-      <line x1="48" y1="84" x2="88" y2="50"/>
-      <line x1="88" y1="50" x2="84" y2="84"/>
-      <line x1="68" y1="67" x2="84" y2="84"/>
+    <g class="constellation constellation-6" id="login-constellation-6">
+      <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow6)">
+        <line x1="48" y1="84" x2="88" y2="50"/>
+        <line x1="88" y1="50" x2="84" y2="84"/>
+        <line x1="68" y1="67" x2="84" y2="84"/>
+      </g>
+      <g fill="#ECFDF5" filter="url(#softGlow6)">
+        <circle cx="48" cy="84" r="3.4"/>
+        <circle cx="68" cy="67" r="2.8"/>
+        <circle cx="88" cy="50" r="4.1"/>
+        <circle cx="84" cy="84" r="3.4"/>
+      </g>
     </g>
-    <g fill="#ECFDF5" filter="url(#softGlow6)">
-      <circle cx="48" cy="84" r="3.4"/>
-      <circle cx="68" cy="67" r="2.8"/>
-      <circle cx="88" cy="50" r="4.1"/>
-      <circle cx="84" cy="84" r="3.4"/>
+    <g class="constellation" id="login-constellation-1" style="--start: 630ms">
+      <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow6)">
+        <line x1="50" y1="62" x2="86" y2="50"/>
+        <line x1="86" y1="50" x2="82" y2="86"/>
+        <line x1="82" y1="86" x2="54" y2="82"/>
+        <line x1="54" y1="82" x2="50" y2="62"/>
+        <line x1="50" y1="62" x2="82" y2="86"/>
+        <line x1="54" y1="82" x2="86" y2="50"/>
+      </g>
+      <g fill="#ECFDF5" filter="url(#softGlow6)">
+        <circle cx="50" cy="62" r="3.2"/>
+        <circle cx="86" cy="50" r="3.8"/>
+        <circle cx="82" cy="86" r="3.4"/>
+        <circle cx="54" cy="82" r="3.6"/>
+      </g>
+    </g>
+    <g class="constellation" id="login-constellation-2" style="--start: 1305ms">
+      <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow6)">
+        <line x1="44" y1="84" x2="58" y2="76"/>
+        <line x1="58" y1="76" x2="72" y2="82"/>
+        <line x1="72" y1="82" x2="82" y2="66"/>
+        <line x1="82" y1="66" x2="90" y2="50"/>
+        <line x1="58" y1="76" x2="82" y2="66"/>
+      </g>
+      <g fill="#ECFDF5" filter="url(#softGlow6)">
+        <circle cx="44" cy="84" r="2.4"/>
+        <circle cx="58" cy="76" r="3.1"/>
+        <circle cx="72" cy="82" r="2.7"/>
+        <circle cx="82" cy="66" r="3.5"/>
+        <circle cx="90" cy="50" r="4.3"/>
+      </g>
+    </g>
+    <g class="constellation" id="login-constellation-3" style="--start: 1980ms">
+      <g stroke="#ECFDF5" stroke-opacity="0.5" stroke-width="1.15" filter="url(#softGlow6)">
+        <path d="M 46 86 Q 64 86 73 74 T 90 50"/>
+      </g>
+      <g fill="#ECFDF5" filter="url(#softGlow6)">
+        <circle cx="46" cy="86" r="3.1"/><circle cx="73" cy="74" r="3.5"/><circle cx="90" cy="50" r="4.1"/>
+      </g>
+    </g>
+    <g class="constellation" id="login-constellation-4" style="--start: 2655ms">
+      <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow6)">
+        <line x1="48" y1="84" x2="45" y2="62"/>
+        <line x1="45" y1="62" x2="62" y2="44"/>
+        <line x1="62" y1="44" x2="84" y2="46"/>
+        <line x1="45" y1="62" x2="84" y2="46"/>
+      </g>
+      <g fill="#ECFDF5" filter="url(#softGlow6)">
+        <circle cx="48" cy="84" r="2.8"/>
+        <circle cx="45" cy="62" r="3.4"/>
+        <circle cx="62" cy="44" r="3.8"/>
+        <circle cx="84" cy="46" r="3.1"/>
+      </g>
+    </g>
+    <g class="constellation" id="login-constellation-5" style="--start: 3330ms">
+      <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow6)">
+        <line x1="72" y1="68" x2="48" y2="66"/>
+        <line x1="72" y1="68" x2="84" y2="48"/>
+        <line x1="72" y1="68" x2="86" y2="86"/>
+        <circle cx="70" cy="70" r="24" stroke-opacity="0.22" stroke-dasharray="2 3"/>
+      </g>
+      <g fill="#ECFDF5" filter="url(#softGlow6)">
+        <circle cx="72" cy="68" r="5.2"/>
+        <circle cx="48" cy="66" r="2.8"/>
+        <circle cx="84" cy="48" r="3.1"/>
+        <circle cx="86" cy="86" r="2.9"/>
+      </g>
     </g>
   </g>
   <text class="login-name" x="150" y="90" fill="#F8FAFC" font-family="'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="500" letter-spacing="-0.025em">Aura</text>
