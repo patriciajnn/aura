@@ -259,10 +259,6 @@ body{--item-hover:#edf2f7;--item-pressed:#dbe7f5;--item-selected:#e5edf7;--item-
 .vp-workbench.directory-layout-study .vp-consumption tfoot th,.vp-workbench.directory-layout-study .vp-consumption tfoot td{border-top-color:#edf0ee;border-top-width:3px}
 .vp-workbench.directory-layout-study .vp-consumption th:nth-child(2),.vp-workbench.directory-layout-study .vp-consumption td:nth-child(2),.directory-consumption-table th:nth-child(2),.directory-consumption-table td:nth-child(2){text-align:left}
 .vp-workbench.directory-layout-study .vp-consumption thead th,.vp-workbench.directory-layout-study .vp-consumption tbody tr:not(:last-child)>td,.directory-consumption-table thead th,.directory-consumption-table tbody tr:not(:last-child)>td{border-bottom-width:.5px}
-@container director-study (min-width:1400px){
- .vp-workbench.directory-layout-study .vpbody{grid-template-columns:minmax(280px,.9fr) minmax(var(--directory-row-min),1.3fr);gap:48px}
- .vp-workbench.directory-layout-study .director::before{left:-24px;right:auto;top:0;bottom:0;width:1px;height:auto}
-}
 @media(max-width:750px){.vp-workbench.directory-layout-study{--vp-action-width:44px;--vp-value-padding:12px}}
 </style><style id="vp-open-visual-styles">
 /* Continuous rail and subtle elevation for the entire expanded VP. */
@@ -317,8 +313,7 @@ body>aside{transition:width var(--sidebar-motion),padding-left var(--sidebar-mot
 .vp-workbench.directory-layout-study .director .dirlink{justify-content:flex-end;padding-right:calc(var(--table-side-padding) - var(--directory-hit-inset) + 4px)}
 .vp-workbench.directory-layout-study .vp-consumption{position:relative;padding:0 16px 0 19px}
 .vp-workbench.directory-layout-study .vp-consumption::before{display:none}
-.vp-workbench.directory-layout-study .vp-consumption>table{width:50%}
-@media(min-width:1151px){.vp-workbench.directory-layout-study .vp-consumption>table{width:calc(100% / 3)}}
+.vp-workbench.directory-layout-study .vp-consumption>table{width:max(var(--vp-cost-table-min),calc(100% / 3))}
 #directory-sidesheet .directory-consumption-table{width:100%}
 .vp-workbench.directory-layout-study .vp-consumption>table,#directory-sidesheet .directory-consumption-table{border:1px solid #e4e8eb;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden;background:#fff}
 #directory-sidesheet .directory-consumption-table th,#directory-sidesheet .directory-consumption-table td{padding-left:0;padding-right:0}
@@ -353,9 +348,9 @@ body .recent table>tbody>tr>td.project-row-action>.rdicon{position:absolute;righ
 .vp-workbench.directory-layout-study .director .directory-trigger{height:52px;min-height:52px;padding-top:7px;padding-bottom:7px}
 .vp-workbench.directory-layout-study .director .directory-trigger:last-child::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#cbd7e4;pointer-events:none}
 .vp-workbench.directory-layout-study .vp-consumption>table>thead>tr>th,#directory-sidesheet .directory-consumption-table>thead>tr>th{height:52px!important}
-@media (min-width:1280px){
+/* 1090 px fits the cost table, directory name, indicators and gutters. */
+@container director-study (min-width:1090px){
  .directory-layout-study .vp-comparison-table{--directory-name-min:160px}
- .directory-layout-study .vp-comparison-table:has(.vp-compare-row[aria-selected="true"]){min-width:1090px}
  .vp-workbench.directory-layout-study .vpbody{grid-template-columns:minmax(calc(var(--vp-cost-table-min) + var(--table-side-padding)),min(calc(26% + 32px),calc(100% - 824px))) minmax(0,1fr);column-gap:calc(24px - var(--directory-hit-inset));align-items:start;padding-top:16px;padding-bottom:16px}
  .vp-workbench.directory-layout-study .vpbody>.director{grid-column:2;grid-row:1}
  .vp-workbench.directory-layout-study .vpbody>.vp-consumption{grid-column:1;grid-row:1;padding-right:0}
