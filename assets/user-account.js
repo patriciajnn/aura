@@ -11,9 +11,12 @@
   }
 
   function open(option) {
+    const spaceAbove = trigger.getBoundingClientRect().top - 14;
+    menu.style.setProperty('--profile-menu-space', Math.max(44, spaceAbove) + 'px');
     trigger.setAttribute('aria-expanded', 'true');
     menu.hidden = false;
     option.focus({preventScroll: true});
+    option.scrollIntoView({block: 'nearest'});
   }
 
   trigger.addEventListener('click', () => {
@@ -65,6 +68,7 @@
     if (!Number.isInteger(next)) return;
     event.preventDefault();
     options[next].focus({preventScroll: true});
+    options[next].scrollIntoView({block: 'nearest'});
   });
 
   document.addEventListener('pointerdown', event => {

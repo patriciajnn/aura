@@ -165,3 +165,21 @@
   overscroll-behavior: contain;
   box-shadow: 0 4px 16px #0a2f2a26;
 }
+
+/* In the expanded sidebar, navigation and account share one scroll area. */
+:is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) {
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+:is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) > nav {
+  flex: none;
+  overflow: visible;
+}
+body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0; }
+:is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .sidebar-account-footer {
+  margin-top: 16px;
+}
+:is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .user-account-menu {
+  width: 100%;
+  max-height: var(--profile-menu-space, calc(100dvh - 90px));
+}
