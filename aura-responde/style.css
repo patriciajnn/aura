@@ -304,18 +304,10 @@ button:disabled { opacity: 1; }
   position: absolute;
   inset-inline-start: calc(-1 * var(--chat-avatar-space));
   inset-block-start: 4px;
-  display: grid;
-  place-items: center;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
-  background: #E2F5EB;
-  color: var(--aura-accent-hover);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
+  background: url("../assets/images/aura-simbolo-chat.svg?marca=2") center / contain no-repeat;
 }
-.avatar::before { content: 'A'; }
 .bubble { background: #EDF7F3; border-radius: 4px 13px 13px; padding: 10px 13px; line-height: var(--aura-leading-body); }
 p, ul { margin: 0; }
 .bubble p + p { margin-top: 8px; }
