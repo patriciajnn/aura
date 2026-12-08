@@ -252,18 +252,18 @@ body {
   outline-offset: 2px;
 }
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage {
-  --item-hover: var(--report-track);
-  --item-selected: #E2EAF2;
-  --item-selected-hover: #DCE6F0;
-  --item-pressed: #D5E0EC;
-  background: var(--report-canvas);
+  --item-hover: #E1F0E8;
+  --item-selected: #D5EAE0;
+  --item-selected-hover: #CDE5D9;
+  --item-pressed: #C4DFD1;
+  background: #EBF6F0;
 }
 .vp-comparison-table .vp-compare-row[aria-selected="true"] > th::before,
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before {
   background: var(--report-chart);
 }
 .vp-workbench.directory-layout-study .director .directory-trigger::after {
-  background: var(--report-border);
+  background: #D4E6DC;
 }
 .table-sort-button:hover { background: var(--item-hover); }
 th > .table-sort-button:active { background: var(--item-pressed); }
