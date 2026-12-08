@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura — carregamento de tela inteira</title>
+<style>
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #fff;
+  }
+  .aura-loader-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .aura-loader {
+    width: 96px;
+    height: 96px;
+  }
+
+  /* Órbita dos halos externos */
+  .spin-slow {
+    transform-origin: 70px 70px;
+    animation: spinRight 4.5s linear infinite;
+  }
+  .spin-reverse {
+    transform-origin: 70px 70px;
+    animation: spinLeft 3.2s linear infinite;
+  }
+
+  /* Transição suave das 6 constelações */
+  .constellation-state {
+    opacity: 0;
+    transform-origin: 70px 70px;
+    transform: scale(0.92);
+    transition: opacity 0.65s ease-in-out, transform 0.65s ease-in-out;
+  }
+  .constellation-state.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .loader-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    letter-spacing: 0.02em;
+  }
+
+  @keyframes spinRight {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinLeft {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aura-loader * { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <!-- Use durante uma espera real que bloqueie toda a tela, como a validação de sessão.
+       Preserve o conteúdo disponível e use carregamento local para atualizações parciais. -->
+
+  <div class="aura-loader-wrapper" role="status">
+    <svg class="aura-loader" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+      <defs>
+        <radialGradient id="loaderOrbGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#34D399" stop-opacity="0.95"/>
+          <stop offset="50%" stop-color="#059669" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#065F46" stop-opacity="0.96"/>
+        </radialGradient>
+        <filter id="loaderGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Arcos orbitando -->
+      <path class="spin-slow" d="M 70 14 A 56 56 0 0 1 126 70" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+      <path class="spin-reverse" d="M 70 120 A 50 50 0 0 1 20 70" stroke="#059669" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/>
+
+      <!-- Orbe Central -->
+      <circle cx="70" cy="70" r="46" fill="url(#loaderOrbGrad)"/>
+
+      <!-- ESTADO 1: Constelação Equilibrada -->
+      <g class="constellation-state active" filter="url(#loaderGlow)">
+        <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.15">
+          <line x1="50" y1="62" x2="86" y2="50"/><line x1="86" y1="50" x2="82" y2="86"/>
+          <line x1="82" y1="86" x2="54" y2="82"/><line x1="54" y1="82" x2="50" y2="62"/>
+          <line x1="50" y1="62" x2="82" y2="86"/>
+        </g>
+        <g fill="#FFFFFF">
+          <circle cx="50" cy="62" r="3.2"/><circle cx="86" cy="50" r="3.8"/>
+          <circle cx="82" cy="86" r="3.4"/><circle cx="54" cy="82" r="3.6"/>
+        </g>
+      </g>
+
+      <!-- ESTADO 2: Fluxo Ascendente -->
+      <g class="constellation-state" filter="url(#loaderGlow)">
+        <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.15">
+          <line x1="44" y1="84" x2="58" y2="76"/><line x1="58" y1="76" x2="72" y2="82"/>
+          <line x1="72" y1="82" x2="82" y2="66"/><line x1="82" y1="66" x2="90" y2="50"/>
+        </g>
+        <g fill="#FFFFFF">
+          <circle cx="44" cy="84" r="2.4"/><circle cx="58" cy="76" r="3.1"/>
+          <circle cx="72" cy="82" r="2.7"/><circle cx="82" cy="66" r="3.5"/><circle cx="90" cy="50" r="4.3"/>
+        </g>
+      </g>
+
+      <!-- ESTADO 3: Tríade Minimalista -->
+      <g class="constellation-state" filter="url(#loaderGlow)">
+        <path d="M 46 86 Q 64 86 73 74 T 90 50" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="1.2"/>
+        <g fill="#FFFFFF">
+          <circle cx="46" cy="86" r="3.1"/><circle cx="73" cy="74" r="3.5"/><circle cx="90" cy="50" r="4.1"/>
+        </g>
+      </g>
+
+      <!-- ESTADO 4: Arco Periférico -->
+      <g class="constellation-state" filter="url(#loaderGlow)">
+        <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.15">
+          <line x1="48" y1="84" x2="45" y2="62"/><line x1="45" y1="62" x2="62" y2="44"/>
+          <line x1="62" y1="44" x2="84" y2="46"/><line x1="45" y1="62" x2="84" y2="46"/>
+        </g>
+        <g fill="#FFFFFF">
+          <circle cx="48" cy="84" r="2.8"/><circle cx="45" cy="62" r="3.4"/>
+          <circle cx="62" cy="44" r="3.8"/><circle cx="84" cy="46" r="3.1"/>
+        </g>
+      </g>
+
+      <!-- ESTADO 5: Núcleo e Satélites -->
+      <g class="constellation-state" filter="url(#loaderGlow)">
+        <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.15">
+          <line x1="72" y1="68" x2="48" y2="66"/><line x1="72" y1="68" x2="84" y2="48"/>
+          <line x1="72" y1="68" x2="86" y2="86"/>
+        </g>
+        <g fill="#FFFFFF">
+          <circle cx="72" cy="68" r="5.2"/><circle cx="48" cy="66" r="2.8"/>
+          <circle cx="84" cy="48" r="3.1"/><circle cx="86" cy="86" r="2.9"/>
+        </g>
+      </g>
+
+      <!-- ESTADO 6: Estrutura em "A" -->
+      <g class="constellation-state" filter="url(#loaderGlow)">
+        <g stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.15">
+          <line x1="48" y1="84" x2="88" y2="50"/><line x1="88" y1="50" x2="84" y2="84"/>
+          <line x1="68" y1="67" x2="84" y2="84"/>
+        </g>
+        <g fill="#FFFFFF">
+          <circle cx="48" cy="84" r="3.4"/><circle cx="68" cy="67" r="2.8"/>
+          <circle cx="88" cy="50" r="4.1"/><circle cx="84" cy="84" r="3.4"/>
+        </g>
+      </g>
+    </svg>
+
+    <span class="loader-label">Carregando a Aura…</span>
+  </div>
+
+  <script>
+    const states = document.querySelectorAll('.constellation-state');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer;
+
+    function updateMotion() {
+      clearInterval(timer);
+      if (reducedMotion.matches) return;
+
+      timer = setInterval(() => {
+        states[current].classList.remove('active');
+        current = (current + 1) % states.length;
+        states[current].classList.add('active');
+      }, 1400);
+    }
+
+    reducedMotion.addEventListener('change', updateMotion);
+    updateMotion();
+  </script>
+
+</body>
+</html>
