@@ -10,9 +10,9 @@
   --report-ink: var(--color-text-neutral-default, #303030);
   --report-secondary: var(--color-text-neutral-alternative, #575757);
   --report-support: var(--color-text-neutral-placeholder, #6B6B6B);
-  --report-canvas: var(--color-fill-neutral-alternative, #F2F2F2);
+  --report-canvas: #F6F9FC;
   --report-border: #E2E8F0;
-  --report-track: #F1F5F9;
+  --report-track: #EDF1F5;
   --report-chart: #047857;
   --report-vp-rail: #6B8D8B;
   --report-production-ink: #065F46;
