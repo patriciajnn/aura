@@ -6,18 +6,33 @@
       <stop offset="85%" stop-color="#065F46" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#047857" stop-opacity="0.85"/>
     </radialGradient>
-    <linearGradient id="haloGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.65"/>
-      <stop offset="50%" stop-color="#34D399" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.6"/>
-    </linearGradient>
     <filter id="softGlow5" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <radialGradient id="atmosphere">
+      <stop offset=".59" stop-color="#34D399" stop-opacity=".35"/>
+      <stop offset=".76" stop-color="#10B981" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="halo" gradientUnits="userSpaceOnUse" x1="60" y1="70" x2="128" y2="70">
+      <stop stop-color="#6EE7B7" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#6EE7B7" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#A7F3D0" stop-opacity=".72"/>
+    </linearGradient>
+    <filter id="halo-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8"/>
+    </filter>
+    <clipPath id="halo-outside-orb">
+      <path d="M0 0H420V140H0Z M118 70A48 48 0 1 1 22 70A48 48 0 1 1 118 70Z" clip-rule="evenodd"/>
+    </clipPath>
   </defs>
-  <path d="M 76 16 A 54 54 0 0 1 76 124" stroke="url(#haloGrad5)" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M 83 22 A 50 50 0 0 1 83 118" stroke="url(#haloGrad5)" stroke-width="1" stroke-opacity="0.55" stroke-linecap="round"/>
+  <g clip-path="url(#halo-outside-orb)">
+    <circle cx="70" cy="70" r="66" fill="url(#atmosphere)"/>
+    <path d="M70 13 A57 57 0 0 1 70 127" stroke="url(#halo)" stroke-width="6" opacity=".55" filter="url(#halo-blur)"/>
+    <path d="M70 13 A57 57 0 0 1 70 127" stroke="url(#halo)" stroke-width="1.55"/>
+    <path d="M72 16 A54 54 0 0 1 72 124" stroke="url(#halo)" stroke-width="3.1" opacity=".43"/>
+  </g>
   <circle cx="70" cy="70" r="48" fill="url(#auraOrb5)" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.2"/>
   <!-- Constelação Interna (Variante 5) -->
   <g stroke="#ECFDF5" stroke-opacity="0.48" stroke-width="1.1" filter="url(#softGlow5)">
