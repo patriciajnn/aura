@@ -301,6 +301,7 @@ th[aria-sort] .table-sort-indicator,
 }
 #project-alert-details .project-alert-details {
   gap: 12px;
+  margin-block-end: var(--sheet-block-gap);
   padding: 12px 16px;
   border-radius: 8px;
   background: var(--report-alert-fill);
@@ -325,6 +326,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 
 .directory-sheet {
+  --sheet-block-gap: 16px;
   color: var(--report-ink);
   box-shadow: -12px 0 32px rgb(30 48 70 / 20%), -2px 0 6px rgb(30 48 70 / 10%);
 }
