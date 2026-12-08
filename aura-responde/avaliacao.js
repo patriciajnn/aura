@@ -133,7 +133,10 @@
     button.append(label);
     button.addEventListener('click', () => {
       if (button.disabled) return;
-      commitChoice(button);
+      const title = button.querySelector('strong') || button;
+      el('pending-projects').hidden = true;
+      archiveEvaluationStep();
+      appendUserRequest(title.textContent.trim(), el('welcome'), el('evaluation'));
       onClick();
     });
     el('pending-projects').append(button);
@@ -149,7 +152,7 @@
     return reference;
   }
 
-  function selectProject(id, nextStep = 1, firstMessage) {
+  function selectProject(id, nextStep = 1, firstMessage, archive = true) {
     if (loaded !== id) {
       loaded = id;
       const project = projects.get(id);
@@ -164,7 +167,7 @@
         ? 'Deixei marcadas as ferramentas para as quais você pediu licença. Ajuste a lista para incluir só as que você usou no projeto.'
         : 'Quero registrar as ferramentas que você usou. Se alguma estiver fora do catálogo, inclua o nome dela também.';
     }
-    show(nextStep, {firstMessage});
+    show(nextStep, {firstMessage, archive});
   }
 
   function start(resumeCode, firstMessage, returning) {
@@ -192,7 +195,7 @@
       description.className = 'pending-project-description';
       description.textContent = project.description;
       details.append(name, description);
-      addProjectButton(details, () => selectProject(id));
+      addProjectButton(details, () => selectProject(id, 1, undefined, false));
     }
     if (returning && pending.length === 1) {
       selectProject(pending[0][0]);
@@ -208,7 +211,7 @@
       return;
     }
     if (!returning) {
-      const newProjectButton = addProjectButton('Cadastrar outro projeto', () => openFlow('registration', {forRelease: true}));
+      const newProjectButton = addProjectButton('Cadastrar outro projeto', () => openFlow('registration', {forRelease: true, keepCurrentHistory: false}));
       newProjectButton.classList.add('compact-action');
     }
     show(0);
@@ -290,7 +293,7 @@
 
   function show(index, {firstMessage, archive = true} = {}) {
     if (archive && position >= 0 && index > position) archiveEvaluationStep();
-    if (index === 0) resetChoices(el('pending-projects'));
+    if (index === 0) el('pending-projects').hidden = false;
     position = index;
     steps.forEach((step, i) => { step.hidden = step.disabled = i !== index; });
     const step = steps[index];
