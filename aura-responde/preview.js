@@ -84,7 +84,11 @@ function startRegistration(forRelease = false, idea = '') {
   registrationCode = undefined;
   const intro = document.querySelector('#similar-projects-intro');
   if (typedIdea) {
-    intro.textContent = 'Orientação para escrita livre: quando a pessoa descrever uma ideia de projeto, a Aura deve aproveitar o que ela já contou. Se precisar de mais detalhes para entender a ideia, deve fazer uma pergunta complementar. Em seguida, deve apresentar os projetos parecidos que encontrar e oferecer a opção de cadastrar a própria ideia.';
+    const idea = document.createElement('p');
+    idea.textContent = 'Orientação para escrita livre: Ao detectar que o usuário tem uma ideia, Aura apresenta as ideias de projeto parecidas com a opcao de cadastro, faz mais perguntas sobre a ideia se necessário, e dá a opção de cadastrar nova ideia.';
+    const other = document.createElement('p');
+    other.textContent = 'Se não, entender o que ela quer fazer/saber e guia-la entre os temas que temos acesso.';
+    intro.replaceChildren(idea, other);
   } else {
     intro.textContent = 'Encontrei ' + visible.length + ' projetos parecidos com o seu.';
   }
