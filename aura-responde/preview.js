@@ -605,33 +605,10 @@ messageForm.addEventListener('submit', event => {
   }
 });
 
-const sidebar = document.querySelector('#app-sidebar');
-const sidebarToggle = document.querySelector('#sidebar-toggle');
-
-function setSidebarExpanded(expanded) {
-  sidebar.classList.toggle('is-expanded', expanded);
-  sidebarToggle.setAttribute('aria-expanded', String(expanded));
-  sidebarToggle.setAttribute('aria-label', expanded ? 'Recolher menu' : 'Expandir menu');
-}
-
-sidebarToggle.addEventListener('click', () => {
-  setSidebarExpanded(!sidebar.classList.contains('is-expanded'));
-});
-
-sidebar.addEventListener('click', event => {
-  const item = event.target.closest('.app-nav-item');
+document.querySelector('#app-sidebar').addEventListener('click', event => {
+  const item = event.target.closest('[data-sidebar-topic]');
   if (!item) return;
-  setSidebarExpanded(false);
-  if (!item.dataset.sidebarTopic) return;
 
   runMenuAction('info');
   infoTopicButtons.find(button => button.dataset.infoTopic === item.dataset.sidebarTopic).click();
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (sidebar.classList.contains('is-expanded')) {
-    setSidebarExpanded(false);
-    sidebarToggle.focus({preventScroll: true});
-  }
 });

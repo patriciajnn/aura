@@ -2,6 +2,11 @@
   <style>
     .login-halo, .login-orb { transform-origin: 70px 70px; }
     .motion-logo { display: none; }
+    #sidebar:target ~ .login-symbol { transform: none; }
+    #sidebar:target ~ .login-name {
+      animation: none;
+      transform: translateX(4px);
+    }
     @media (prefers-reduced-motion: no-preference) {
       .motion-logo { display: inline; }
       .static-constellation { display: none; }
@@ -50,6 +55,7 @@
       <path d="M0 0H420V140H0Z M118 70A48 48 0 1 1 22 70A48 48 0 1 1 118 70Z" clip-rule="evenodd"/>
     </clipPath>
   </defs>
+  <view id="sidebar" viewBox="0 0 420 140"/>
   <g class="login-symbol" transform="translate(70 70) scale(.92) translate(-70 -70)">
     <g class="login-halo" clip-path="url(#halo-outside-orb)">
       <circle cx="70" cy="70" r="66" fill="url(#atmosphere)"/>
