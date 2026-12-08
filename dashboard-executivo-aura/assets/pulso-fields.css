@@ -5613,6 +5613,7 @@ input:-webkit-autofill,
 }
 .pulso-field{width:min(100%,240px);min-width:0}.pulso-field:focus-within{position:relative;z-index:5}.pulso-field [data-testid="select-option-menu"]{max-height:300px;overflow:auto;background:white;z-index:9}
 .report-content {
+  --status-filter-width: 220px;
   max-inline-size:1600px;
   margin-inline:auto
 }
@@ -5665,10 +5666,9 @@ body[data-report-view="diretor"] #project-table-viewport:not([data-paginated]) {
   body[data-report-view="diretor"] #project-table-viewport>table th:nth-last-child(4) { min-width:160px }
 }
 #dashboard-filters{
-  --area-filter-width:clamp(145px,14vw,225px);
   --period-filter-width:clamp(190px,14vw,225px);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);
-  width:min(100%,calc(2 * var(--area-filter-width) + var(--period-filter-width) + 16px));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,min(var(--period-filter-width),34%));
+  width:min(100%,calc(2 * var(--status-filter-width) + var(--period-filter-width) + 16px));
   margin:0 0 0 auto;align-items:end;gap:8px
 }
 #dashboard-filters>.pulso-field{width:100%;min-width:0}
@@ -5765,7 +5765,7 @@ input::placeholder,textarea::placeholder{font-family:inherit}
 
 .project-toolbar .filter-fields{order:3;display:flex;flex-wrap:nowrap;margin:0 0 0 auto;justify-content:flex-end;align-items:flex-end;gap:8px;min-width:0;width:min(100%,528px)}
 .project-toolbar .filter-fields>.pulso-field{flex:0 1 300px}
-.project-toolbar .filter-fields>.pulso-field:has([aria-label="Status"]){flex-basis:220px}
+.project-toolbar .filter-fields>.pulso-field:has([aria-label="Status"]){flex-basis:var(--status-filter-width)}
 .project-toolbar .pulso-field:has(input)>div{min-width:0}
 .project-toolbar .pulso-field input{min-width:0}
 

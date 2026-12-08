@@ -78,6 +78,9 @@ body {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+@container report (min-width: 480px) {
+  .report-content .kpi-supporting { transform: translateY(-3px); }
+}
 
 @container report (max-width: 979px) {
   .report-content .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
