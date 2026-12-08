@@ -36,8 +36,19 @@ function revealChatMessage(message, focusTarget, {
   chatMessageAnimations.get(message)?.cancel();
   const history = message.closest('.history');
   const inset = parseFloat(getComputedStyle(history).paddingTop);
-  const top = history.scrollTop + message.getBoundingClientRect().top
-    - history.getBoundingClientRect().top - history.clientTop - inset;
+  const reply = message.closest('.reply, .outgoing') || message;
+  const messages = [...history.querySelectorAll('.reply, .outgoing')];
+  const previous = messages.slice(0, messages.indexOf(reply)).reverse()
+    .find(entry => entry.getClientRects().length);
+  const replyTop = message.getBoundingClientRect().top;
+  let anchorTop = replyTop;
+  if (previous?.classList.contains('outgoing')) {
+    // Reserve space for the start of the reply when the user's message is very long.
+    const replySpace = Math.min(96, history.clientHeight / 3);
+    anchorTop = Math.max(previous.getBoundingClientRect().top,
+      replyTop - history.clientHeight + inset + replySpace);
+  }
+  const top = history.scrollTop + anchorTop - history.getBoundingClientRect().top - history.clientTop - inset;
   const previousSpace = parseFloat(history.style.getPropertyValue('--simulation-scroll-space')) || 0;
   const extraSpace = Math.ceil(top + history.clientHeight - history.scrollHeight + previousSpace);
   if (alignTop && extraSpace > 0) {
