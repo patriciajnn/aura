@@ -135,6 +135,20 @@ body {
 :is(#custom-period, .period-draft) input { border-color: var(--report-field-border); }
 .filter-fields > :is(input, select):focus-visible,
 :is(#custom-period, .period-draft) input:focus-visible { outline: 2px solid var(--item-focus); }
+.project-toolbar .pulso-field input[data-testid="search-bar"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+.filter-fields :is(
+  .area-combo-trigger,
+  [data-testid="button-clear"],
+  .pulso-field .rounded-pill:has(> input[data-testid="search-bar"]) > button
+):focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--item-focus);
+  outline-offset: 0;
+  box-shadow: none;
+}
 .period-menu,
 .area-combo-menu { border-color: var(--report-border); }
 .area-combo-menu .area-combo-group-label { border-color: var(--report-divider); }
