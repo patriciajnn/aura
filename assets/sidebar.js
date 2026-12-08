@@ -5,7 +5,14 @@
   const storageKey = 'aura.sidebar-expanded';
   const entry = new URL(location.href);
   const opensAfterSignIn = isReport && entry.searchParams.get('menu') === 'aberto';
+  const compact = document.body.classList.contains('report-chat-compact');
+  const mobile = matchMedia('(max-width: 640px)');
+  const mobileToggle = document.querySelector('.mobile-menu-toggle');
+  const backdrop = document.querySelector('.mobile-menu-backdrop');
   let toggle;
+  let background = [];
+
+  if (!compact) root.classList.add('mobile-nav-ready');
 
   function savedExpansion() {
     try {
@@ -20,7 +27,7 @@
     else sidebar.classList.toggle('is-expanded', expanded);
 
     if (!toggle) return;
-    const label = expanded ? 'Recolher menu' : 'Expandir menu';
+    const label = mobile.matches && !compact ? 'Fechar menu' : expanded ? 'Recolher menu' : 'Expandir menu';
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.setAttribute('aria-label', label);
     if (isReport) toggle.title = label + '.';
@@ -43,7 +50,31 @@
     }
   }
 
-  const initialExpansion = opensAfterSignIn || savedExpansion();
+  function setMobileMenu(open, restoreFocus = true) {
+    if (root.classList.contains('mobile-navigation-open') === open) return;
+
+    root.classList.toggle('mobile-navigation-open', open);
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    renderExpansion(open);
+    if (open) {
+      sidebar.setAttribute('role', 'dialog');
+      sidebar.setAttribute('aria-modal', 'true');
+      background = [...document.body.children]
+        .filter(node => node !== sidebar && node !== backdrop && !node.matches('script, style, link'))
+        .map(node => ({node, inert: node.inert}));
+      for (const {node} of background) node.inert = true;
+      toggle.focus({preventScroll: true});
+    } else {
+      sidebar.querySelector('.sidebar-notification-panel:popover-open')?.hidePopover();
+      sidebar.removeAttribute('role');
+      sidebar.removeAttribute('aria-modal');
+      for (const {node, inert} of background) node.inert = inert;
+      background = [];
+      if (restoreFocus) mobileToggle.focus({preventScroll: true});
+    }
+  }
+
+  const initialExpansion = !compact && !mobile.matches && (opensAfterSignIn || savedExpansion());
   root.classList.add('sidebar-initializing');
   renderExpansion(initialExpansion);
 
@@ -51,25 +82,56 @@
     toggle = sidebar.querySelector('#sidebar-toggle, #collapse');
     renderWithoutMotion(initialExpansion);
     if (opensAfterSignIn) {
-      setExpansion(true);
+      if (!mobile.matches) setExpansion(true);
       entry.searchParams.delete('menu');
       history.replaceState(history.state, '', entry);
     }
 
-    toggle.addEventListener('click', () => setExpansion(toggle.getAttribute('aria-expanded') !== 'true'));
+    toggle.addEventListener('click', () => {
+      if (mobile.matches) setMobileMenu(false);
+      else setExpansion(toggle.getAttribute('aria-expanded') !== 'true');
+    });
     window.addEventListener('pageshow', event => {
-      if (event.persisted) renderWithoutMotion(savedExpansion());
+      if (!event.persisted || compact) return;
+      if (mobile.matches) setMobileMenu(false, false);
+      else renderWithoutMotion(savedExpansion());
     });
     window.addEventListener('storage', event => {
-      if (event.key === storageKey) renderWithoutMotion(event.newValue === 'true');
+      if (!mobile.matches && !compact && event.key === storageKey) renderWithoutMotion(event.newValue === 'true');
     });
 
-    if (!isReport && !document.body.classList.contains('report-chat-compact')) {
-      document.addEventListener('keydown', event => {
-        if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (compact) return;
+
+    mobile.addEventListener('change', () => {
+      setMobileMenu(false, false);
+      renderWithoutMotion(!mobile.matches && savedExpansion());
+    });
+    mobileToggle.addEventListener('click', () => setMobileMenu(true));
+    backdrop.addEventListener('click', () => setMobileMenu(false));
+    sidebar.addEventListener('click', event => {
+      if (event.target.closest('nav :is(a, button), a[href^="#"]')) setMobileMenu(false);
+    }, {capture: true});
+
+    document.addEventListener('keydown', event => {
+      if (event.defaultPrevented) return;
+      if (root.classList.contains('mobile-navigation-open')) {
+        if (event.key === 'Escape' && !sidebar.querySelector(':popover-open')) {
+          event.preventDefault();
+          setMobileMenu(false);
+        }
+        if (event.key === 'Tab') {
+          const controls = [...sidebar.querySelectorAll('a[href], button')]
+            .filter(control => control.tabIndex >= 0 && !control.disabled && control.getClientRects().length);
+          const end = event.shiftKey ? controls[0] : controls.at(-1);
+          if (document.activeElement === end || !sidebar.contains(document.activeElement)) {
+            event.preventDefault();
+            (event.shiftKey ? controls.at(-1) : controls[0])?.focus();
+          }
+        }
+      } else if (!mobile.matches && !isReport && event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         setExpansion(false);
         toggle.focus({preventScroll: true});
-      });
-    }
+      }
+    });
   }, {once: true});
 })();

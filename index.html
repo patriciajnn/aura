@@ -10,7 +10,7 @@
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
   <script src="aura-responde/avaliacao.js" defer></script>
   <script src="assets/user-account.js" defer></script>
-  <link rel="stylesheet" href="assets/sidebar.css?nav=8">
+  <link rel="stylesheet" href="assets/sidebar.css?nav=9">
 </head>
 <body>
   <script>
@@ -18,12 +18,21 @@
       document.body.classList.add('report-chat-compact');
     }
   </script>
+<div class="mobile-menu-bar">
+  <button class="mobile-menu-toggle" type="button" aria-controls="app-sidebar" aria-expanded="false" aria-haspopup="dialog">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    Menu
+  </button>
+  <img class="mobile-menu-logo" src="assets/images/aura-logo.svg?marca=4" alt="Aura" width="96" height="32">
+</div>
+<div class="mobile-menu-backdrop" aria-hidden="true"></div>
   <aside class="app-sidebar" id="app-sidebar" aria-label="Barra lateral da Aura">
     <div class="app-brand">
-      <script src="assets/sidebar.js?menu=2"></script>
+      <script src="assets/sidebar.js?menu=3"></script>
       <span class="sidebar-label"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/images/aura-logo.svg?marca=4"><img class="sidebar-logo" src="assets/images/aura-logo-abertura.svg?ciclo=3&amp;marca=4#sidebar" alt="Aura"></picture></span>
       <button type="button" id="sidebar-toggle" aria-controls="app-navigation" aria-expanded="false" aria-label="Expandir menu">
         <svg class="app-symbol" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        <svg class="mobile-menu-close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
     <nav id="app-navigation" aria-label="Navegação principal">
