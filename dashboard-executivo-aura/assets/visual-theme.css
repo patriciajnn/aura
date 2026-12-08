@@ -11,10 +11,11 @@
   --report-secondary: var(--color-text-neutral-alternative, #575757);
   --report-support: var(--color-text-neutral-placeholder, #6B6B6B);
   --report-canvas: #F6F9FC;
-  --report-border: #E2E8F0;
+  --report-border: #DDE4EB;
+  --report-divider: #E6EBF0;
+  --report-field-border: #828F9D;
   --report-track: #EDF1F5;
   --report-chart: #047857;
-  --report-vp-rail: #6B8D8B;
   --report-production-ink: #065F46;
   --report-production-fill: #E2F5EB;
   --report-development-ink: #334B65;
@@ -25,13 +26,13 @@
 }
 
 body {
-  --item-hover: #F1F5F5;
-  --item-selected: #E5EEEE;
-  --item-selected-hover: #DFEAEA;
-  --item-pressed: #D7E5E5;
-  --item-hover-border: #CAD9D9;
-  --item-pressed-border: #A4BDBD;
-  --item-focus: #376866;
+  --item-hover: var(--report-canvas);
+  --item-selected: #E8EEF4;
+  --item-selected-hover: #E1E9F1;
+  --item-pressed: #DBE4ED;
+  --item-hover-border: var(--report-border);
+  --item-pressed-border: #B8C5D3;
+  --item-focus: #46596C;
   background: var(--report-canvas);
   color: var(--report-ink);
 }
@@ -91,13 +92,41 @@ body {
   .report-content .kpis > .kpi:nth-child(4)::after { display: block; }
 }
 .report-content :is(.panel, .kpis, .kpi),
+.directory-sheet,
 .directory-sheet-metrics,
+.vp-workbench.directory-layout-study .vp-consumption > table { border-color: var(--report-border); }
 .report-content .panelhead,
 .report-content .kpis .kpi,
+.recent :is(th, td),
 .vp-comparison-table :is(th, td),
-.directory-sheet-header { border-color: var(--report-border); }
-.overview :is(#ferramentas, #director-consumption) .tools tr::after,
-#directory-sidesheet .directory-sheet-metrics::after { background: var(--report-border); }
+.vp-comparison-table > tbody.vp-open-group:not(:last-child) > :is(.vp-compare-row, .vp-inline-detail-row) > :is(th, td),
+.vp-workbench.directory-layout-study .vp-consumption > table > tbody > tr:not(:last-child) > td,
+#directory-sidesheet .directory-consumption-table > tbody > tr:not(:last-child) > td,
+.directory-sheet-header { border-color: var(--report-divider); }
+.overview :is(#ferramentas, #director-consumption) .tools :is(thead, tbody) tr::after,
+.kpis .kpi:not(:first-child)::after,
+#directory-sidesheet .directory-sheet-metrics::after { background: var(--report-divider); }
+:is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead > tr > th {
+  box-shadow: inset 0 -3px 0 var(--report-divider);
+}
+:is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > tfoot > tr > :is(th, td) {
+  box-shadow: inset 0 3px 0 var(--report-border);
+}
+
+.filter-fields,
+.period-menu {
+  --color-forms-border-default: var(--report-field-border);
+  --color-forms-border-filled: var(--report-field-border);
+  --color-forms-border-hovered: var(--item-focus);
+  --color-forms-border-focused: var(--item-focus);
+}
+.filter-fields > :is(input, select),
+:is(#custom-period, .period-draft) input { border-color: var(--report-field-border); }
+.filter-fields > :is(input, select):focus-visible,
+:is(#custom-period, .period-draft) input:focus-visible { outline: 2px solid var(--item-focus); }
+.period-menu,
+.area-combo-menu { border-color: var(--report-border); }
+.area-combo-menu .area-combo-group-label { border-color: var(--report-divider); }
 
 .chart-panel .barrow,
 .chart-panel .barrow.origin {
@@ -183,30 +212,42 @@ body {
 }
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row:is(
   [aria-selected="true"], [aria-selected="true"]:hover, [aria-selected="true"]:active
-) > :is(th, td) { background: #fff; }
+) > :is(th, td) {
+  background: #fff;
+  border-bottom-color: transparent;
+}
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button {
-  color: var(--item-focus);
+  color: var(--report-chart);
+}
+.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button:hover {
+  background: var(--report-production-fill);
+}
+.vp-comparison-table .vp-action button:focus-visible {
+  outline: 2px solid var(--item-focus);
+  outline-offset: 2px;
 }
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage {
-  --item-hover: #E5EEEE;
-  --item-selected: #DCE8E8;
-  --item-selected-hover: #D5E3E3;
-  --item-pressed: #CDDEDE;
-  background: #F1F5F5;
+  --item-hover: var(--report-track);
+  --item-selected: #E2EAF2;
+  --item-selected-hover: #DCE6F0;
+  --item-pressed: #D5E0EC;
+  background: var(--report-canvas);
 }
 .vp-comparison-table .vp-compare-row[aria-selected="true"] > th::before,
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before {
-  background: var(--report-vp-rail);
+  background: var(--report-chart);
 }
 .vp-workbench.directory-layout-study .director .directory-trigger::after {
-  background: #CDDADA;
+  background: var(--report-border);
 }
 .table-sort-button:hover { background: var(--item-hover); }
 th > .table-sort-button:active { background: var(--item-pressed); }
 th[aria-sort] .table-sort-indicator,
 .table-sort-button:is(:hover, :active) > .txt { color: var(--item-focus) !important; }
 .table-sort-button:focus-visible,
+#project-restore-sort:focus-visible,
 .project-alert-trigger:focus-visible { outline-color: var(--item-focus); }
+#project-restore-sort { color: var(--item-focus); }
 .chart-tooltip,
 #project-owner-teams-tooltip,
 [data-scope="tooltip"][data-project-alert-tooltip] { background: var(--report-ink); }
@@ -292,9 +333,6 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .directory-sheet .directory-consumption-table :is(th, td),
 .directory-sheet .directory-consumption-table {
   border-color: var(--report-border);
-}
-#directory-sidesheet .directory-consumption-table > thead > tr > th {
-  box-shadow: inset 0 -1px 0 var(--report-border);
 }
 .directory-sheet .directory-consumption-table > thead .txt {
   color: var(--report-secondary) !important;
