@@ -94,6 +94,8 @@ function startRegistration(forRelease = false, idea = '') {
     intro.textContent = 'Encontrei ' + visible.length + ' projetos parecidos com o seu.';
   }
   document.querySelector('#similar-projects-choices').hidden = Boolean(typedIdea);
+  intro.parentElement.querySelector('.project-list').hidden = Boolean(typedIdea);
+  resultActions.hidden = Boolean(typedIdea);
   title = rules ? 'Mapeamento de regras de negócio' : scheduling ? 'Agendamento de reuniões' : meetings ? 'Organização das decisões das reuniões' : typedIdea.slice(0, 120);
   description = typedIdea || defaultDescription;
   const echo = document.querySelector('#project-description-message');
@@ -112,7 +114,7 @@ function startRegistration(forRelease = false, idea = '') {
   licenseActions.querySelector('[data-step="tool"]').textContent = recommendCopilot ? 'Escolher outras ferramentas' : 'Escolher ferramentas';
   licenseForm.reset();
   toolFeedback.textContent = '';
-  const step = hasMatches ? 'results' : 'review';
+  const step = typedIdea || hasMatches ? 'results' : 'review';
   const first = typedIdea ? step : 'describe';
   showStep(step, '', document.querySelector('[data-panel="' + first + '"]'));
 }
