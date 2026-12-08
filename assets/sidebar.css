@@ -1,0 +1,12 @@
+#app-sidebar, #dashboard-sidebar {
+  background: #0A2F2A;
+  border-inline-end-color: #0A2F2A;
+  color: #f1faf6;
+}
+.sidebar-logo { display: block; width: 135px; height: 45px; }
+#dashboard-sidebar .brand > .txt { top: 50%; transform: translateY(-50%); }
+#dashboard-sidebar .nav-caption { color: inherit; }
+#app-sidebar .app-nav-item:hover, #dashboard-sidebar .navitem:hover,
+#app-sidebar #sidebar-toggle:hover, #dashboard-sidebar #collapse:hover { background: #19453e; }
+#app-sidebar [aria-current="page"], #dashboard-sidebar .navitem.active { background: #24574e; }
+#app-sidebar :focus-visible, #dashboard-sidebar :focus-visible { outline-color: #a7f3d0; }
