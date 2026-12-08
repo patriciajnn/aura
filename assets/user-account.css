@@ -178,6 +178,9 @@
 body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0; }
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .sidebar-account-footer {
   margin-top: 16px;
+  padding-top: 16px;
+  display: grid;
+  gap: 8px;
 }
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .user-account-menu {
   width: 100%;
