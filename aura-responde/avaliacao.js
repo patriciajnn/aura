@@ -31,13 +31,26 @@
     projects.set('INI-1040', {title: 'Resumo de reuniões operacionais', description: 'Resumir os próximos passos das reuniões.', tools: []});
   }
   const denied = scenario === 'licenca-reprovada';
-  const licenseScenario = denied || scenario === 'licencas-pendentes' || scenario === 'licencas-parciais';
+  const multipleUpdates = scenario === 'varias-novidades';
+  const licenseScenario = multipleUpdates || denied || scenario === 'licencas-pendentes' || scenario === 'licencas-parciais';
   if (licenseScenario) {
     projects.set('INI-1037', {
       title: 'Atas e ações de reuniões no Teams',
       description: 'Preparar atas com decisões e responsáveis.',
       tools: denied ? ['Microsoft 365 Copilot'] : ['Microsoft 365 Copilot', 'Ferramenta de exemplo A']
     });
+  }
+  if (scenario === 'licencas-existentes') {
+    licenseStates.set('Microsoft 365 Copilot', {active: true});
+    licenseStates.set('Ferramenta de exemplo A', {code: 'LIC-10481'});
+  } else if (licenseScenario && !denied) {
+    for (const tool of projects.get('INI-1037').tools) {
+      const approved = tool === 'Microsoft 365 Copilot' && scenario !== 'licencas-pendentes';
+      licenseStates.set(tool, {approved, code: 'LIC-10481'});
+    }
+  }
+  if (multipleUpdates) {
+    projects.set('INI-1038', {title: 'Consulta de materiais da equipe', description: 'Localizar materiais internos.', tools: [], approved: true});
   }
   const pendingProjects = () => [...projects].filter(([, project]) => !project.approved && !project.inReview);
   const projectCount = count => count + (count === 1 ? ' projeto cadastrado' : ' projetos cadastrados');
@@ -58,6 +71,7 @@
   const greetings = {
     primeiro: 'Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?',
     'retorno-sem-projetos': 'Que bom ter você de volta! Posso ajudar você com um projeto ou uma dúvida sobre IA.',
+    'licencas-existentes': 'Que bom ter você de volta! Você já tem uma licença ativa do Microsoft 365 Copilot. Seu pedido LIC-10481 para a Ferramenta de exemplo A ainda aguarda aprovação. Como posso ajudar você hoje?',
     liberados: 'Que bom ter você de volta! Seus projetos cadastrados já estão liberados para uso. Como posso ajudar você agora?'
   };
   const returningProjects = projectReturn ? pendingProjects() : [];
@@ -68,8 +82,8 @@
       message.append('Que bom ter você de volta! Você cadastrou o projeto ', projectReference(project.title, id),
         '. Se ele já estiver pronto, posso ajudar você a solicitar a liberação para uso.');
       const action = el('returning-welcome').querySelector('[data-menu-action="resume"]');
-      action.querySelector('strong').textContent = 'Iniciar pedido de liberação para uso';
-      action.querySelector('small').textContent = 'Confira os dados do projeto e responda às perguntas para liberá-lo para uso.';
+      action.querySelector('strong').textContent = 'Solicitar liberação para uso';
+      action.querySelector('small').textContent = 'Confira os dados do projeto e responda às perguntas para que ele seja avaliado.';
     } else {
       message.textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningProjects.length) + '. Se algum deles já estiver pronto, posso ajudar você a solicitar a liberação para uso.';
     }
@@ -78,7 +92,7 @@
   } else if (licenseScenario) {
     const projectCode = 'INI-1037';
     const project = projects.get(projectCode);
-    const partial = scenario === 'licencas-parciais';
+    const partial = multipleUpdates || scenario === 'licencas-parciais';
     const intro = document.createElement('p');
     if (denied) {
       intro.append('Que bom ter você de volta! Recebi a resposta sobre seu pedido de licença para o projeto ', projectReference(project.title, projectCode), '.');
@@ -106,6 +120,18 @@
       : 'Vou avisar você por aqui quando houver novidade. Você também verá um aviso no sininho.';
     const update = el('license-update');
     update.querySelector('.bubble').append(intro, request, statuses, next);
+    if (multipleUpdates) {
+      intro.replaceChildren('Que bom ter você de volta! Tenho duas novidades desde a nossa última conversa.');
+      const news = document.createElement('ul');
+      news.className = 'return-updates';
+      const license = document.createElement('li');
+      license.append('A licença do Microsoft 365 Copilot foi aprovada para o projeto ', projectReference(project.title, projectCode), ' (pedido LIC-10481).');
+      const release = document.createElement('li');
+      release.append('O Comitê de IA liberou o projeto ', projectReference(projects.get('INI-1038').title, 'INI-1038'), ' para uso. Você já pode disponibilizá-lo para o público indicado.');
+      next.textContent = 'A Ferramenta de exemplo A continua aguardando aprovação no mesmo pedido. Vou avisar você quando houver uma resposta.';
+      news.append(license, release);
+      update.querySelector('.bubble').replaceChildren(intro, news, next);
+    }
     update.hidden = false;
     el('welcome-message').textContent = 'O que você gostaria de fazer agora?';
   } else {

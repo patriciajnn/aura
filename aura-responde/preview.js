@@ -7,6 +7,21 @@ const titleField = document.querySelector('#project-title');
 const descriptionField = document.querySelector('#project-description');
 
 const licenseForm = document.querySelector('#license-form');
+const licenseStates = new Map();
+const copilot = 'Microsoft 365 Copilot';
+let simulatedCopilotState;
+const compareCopilot = document.querySelector('#preview-copilot-state');
+function currentLicense(tool) {
+  return tool === copilot && simulatedCopilotState !== undefined ? simulatedCopilotState : licenseStates.get(tool);
+}
+function licenseStatus(tool) {
+  const state = currentLicense(tool);
+  if (!state) return '';
+  if (state.active) return 'Você já tem uma licença ativa.';
+  if (state.approved) return 'Sua licença foi aprovada no pedido ' + state.code + '.';
+  return 'Seu pedido ' + state.code + ' está aguardando aprovação.';
+}
+
 const toolFeedback = document.querySelector('#tool-feedback');
 
 let nextProjectNumber = 1042;
@@ -121,18 +136,59 @@ function startRegistration(forRelease = false, idea = '') {
   const recommendCopilot = !typedIdea || rules;
   copilotHint.textContent = rules ? 'Recomendo para organizar as regras descritas pela equipe.' : defaultCopilotHint;
   copilotHint.hidden = !recommendCopilot;
-  licenseActions.querySelector('[data-tools]').hidden = !recommendCopilot;
-  licenseActions.querySelector('[data-step="tool"]').textContent = recommendCopilot ? 'Escolher outras ferramentas' : 'Escolher ferramentas';
+  simulatedCopilotState = undefined;
   licenseForm.reset();
+  renderLicenseOptions(recommendCopilot);
   toolFeedback.textContent = '';
   const step = typedIdea || hasMatches ? 'results' : 'review';
   const first = typedIdea ? step : 'describe';
   showStep(step, '', document.querySelector('[data-panel="' + first + '"]'));
 }
 
+compareCopilot.addEventListener('click', () => {
+  simulatedCopilotState = currentLicense(copilot) ? null : licenseStates.get(copilot) || {active: true};
+  renderLicenseOptions(true);
+  compareCopilot.focus({preventScroll: true});
+});
+
+function renderLicenseOptions(recommendCopilot) {
+  const copilotStatus = licenseStatus('Microsoft 365 Copilot');
+  licenseActions.querySelector('[data-tools]').hidden = !recommendCopilot || Boolean(copilotStatus);
+  recommendation.nextElementSibling.textContent = recommendCopilot && copilotStatus
+    ? 'Microsoft 365 Copilot: ' + copilotStatus + ' Você precisa de outra ferramenta?'
+    : 'Você precisa pedir alguma licença?';
+  licenseActions.querySelector('[data-step="tool"]').textContent = recommendCopilot ? 'Escolher outras ferramentas' : 'Escolher ferramentas';
+  compareCopilot.closest('.scenario-preview').hidden = !recommendCopilot;
+  const original = licenseStates.get(copilot);
+  compareCopilot.textContent = copilotStatus ? 'Ver cenário sem licença' : original && !original.active
+    ? 'Ver cenário com pedido ' + (original.approved ? 'aprovado' : 'pendente')
+    : 'Ver cenário com licença ativa';
+  for (const input of licenseForm.querySelectorAll('[name=tool]')) {
+    const state = currentLicense(input.value);
+    input.disabled = Boolean(state);
+    const copy = input.closest('label').querySelector('.tool-option-copy');
+    copy.querySelector('[data-license-state]')?.remove();
+    if (state) {
+      input.checked = false;
+      const note = document.createElement('span');
+      note.dataset.licenseState = '';
+      const badge = document.createElement('span');
+      badge.className = 'license-state-label';
+      badge.textContent = state.active ? 'Licença ativa' : state.approved ? 'Licença aprovada' : 'Aguardando aprovação';
+      note.append(badge);
+      if (state.code) note.append('Pedido ' + state.code);
+      copy.append(note);
+    }
+  }
+}
+
 function showStep(step, tools = '', firstMessage) {
   syncMessageComposer();
-  if (step === 'requested') document.querySelector('#license-code').textContent = 'LIC-' + nextLicenseNumber++;
+  if (step === 'requested') {
+    const code = 'LIC-' + nextLicenseNumber++;
+    document.querySelector('#license-code').textContent = code;
+    for (const tool of savedPreviewProjects.get(registrationCode).tools) licenseStates.set(tool, {code});
+  }
   if (step === 'registered' && !registrationCode) {
     registrationCode = allocateProjectCode();
     for (const label of document.querySelectorAll('#registration [data-registration-code]')) label.textContent = registrationCode;
@@ -160,6 +216,13 @@ function showStep(step, tools = '', firstMessage) {
   }
 
   if (panel && ['review', 'edit', 'tool'].includes(step)) resetChoices(panel.querySelector('.shortcuts'));
+  if (step === 'tool') {
+    const available = licenseForm.querySelector('[name=tool]:enabled');
+    licenseForm.querySelector('[type=submit]').hidden = !available;
+    document.querySelector('#tool-hint').textContent = available
+      ? 'Selecione apenas as ferramentas que você vai usar neste projeto.'
+      : 'Você já tem uma licença ou um pedido para cada ferramenta desta lista.';
+  }
   if (step === 'results') {
     resetChoices(resultActions);
     resultActions.hidden = Boolean(typedIdea);
@@ -193,7 +256,7 @@ function showStep(step, tools = '', firstMessage) {
       const nextMessage = alreadyVisible && offerLicenses
         ? document.querySelector('[data-panel="license-offer"]')
         : panel;
-      revealChatMessage(nextMessage, nextMessage === panel ? nextFocus : nextMessage.querySelector('button'), {alignTop: step === 'registered'});
+      revealChatMessage(nextMessage, nextMessage === panel ? nextFocus : nextMessage.querySelector('button:not([hidden])'), {alignTop: step === 'registered'});
     }
     if (offerLicenses && !alreadyVisible) {
       animateChatMessage(document.querySelector('[data-panel="license-offer"]'), 90);
@@ -274,7 +337,7 @@ licenseForm.addEventListener('submit', (event) => {
   const selected = new FormData(licenseForm).getAll('tool');
   if (!selected.length) {
     toolFeedback.textContent = 'Para eu abrir o pedido, selecione pelo menos uma ferramenta.';
-    licenseForm.elements.tool[0].focus();
+    licenseForm.querySelector('[name=tool]:enabled')?.focus();
     return;
   }
 
@@ -293,6 +356,7 @@ const infoAnswer = document.querySelector('#info-answer');
 function archiveChatMessage(message, destination, before) {
   const copy = message.cloneNode(true);
   copy.removeAttribute('data-panel');
+  copy.querySelector('.scenario-preview')?.remove();
   for (const form of copy.querySelectorAll('form')) {
     if (form.hidden) {
       form.remove();
@@ -509,7 +573,7 @@ messageForm.addEventListener('submit', event => {
     return;
   }
 
-  const wantsToResume = /^(quero )?(iniciar pedido de liberacao|solicitar liberacao para uso de um projeto|escolher um projeto para avaliacao|solicitar liberacao deste projeto|escolher projeto para liberacao|continuar de onde paramos|retomar o projeto)\b/.test(normalized);
+  const wantsToResume = /^(quero )?(iniciar pedido de liberacao|solicitar liberacao para uso|escolher um projeto para avaliacao|solicitar liberacao deste projeto|escolher projeto para liberacao|continuar de onde paramos|retomar o projeto)\b/.test(normalized);
   const wantsOtherOptions = /^(quero )?(fazer outra coisa|ver opcoes do menu principal)\b/.test(normalized);
   if (wantsToResume || wantsOtherOptions) {
     const action = wantsToResume ? 'resume' : 'welcome';

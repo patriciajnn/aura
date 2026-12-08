@@ -295,6 +295,9 @@ p, ul { margin: 0; }
 .bubble p + p { margin-top: 8px; }
 .bubble ul { list-style: none; padding: 0; margin-bottom: 16px; }
 .bubble li::before { content: '• '; }
+.bubble .return-updates { list-style: disc; padding-inline-start: 1.25em; margin-block: 8px 12px; }
+.return-updates > li::before { content: none; }
+.return-updates > li + li { margin-top: 8px; }
 .shortcuts, .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .shortcuts { max-width: 422px; }
 
@@ -661,3 +664,49 @@ button:focus-visible, a:focus-visible, .bubble:focus-visible, .tool-options labe
 }
 
 .choice-cards > .compact-action { align-self: flex-start; }
+
+#license-form label:has(input[name="tool"]) { align-items: flex-start; }
+#license-form input[name="tool"] { flex: 0 0 18px; margin-top: 1px; }
+#license-form .tool-option-copy > span:first-child { font-size: 14px; line-height: 20px; font-weight: 600; }
+#license-form .tool-option-copy small,
+#license-form [data-license-state] { font-size: 12px; line-height: 16px; }
+#license-form label:has(input:disabled) { cursor: default; background: var(--aura-surface-subtle); }
+#license-form [data-license-state] { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 5px; color: var(--aura-text-muted); }
+.license-state-label { background: var(--aura-surface); border: 1px solid var(--aura-border-control); border-radius: 4px; padding: 1px 5px; font-weight: 600; }
+
+.history { container-type: inline-size; }
+.scenario-preview {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0 0 auto;
+  padding: 6px 10px;
+  border: 1px dashed #a5a1bb;
+  border-radius: 8px;
+  background: #f8f7fb;
+  color: #514764;
+}
+.scenario-preview span { display: block; font-size: 12px; line-height: 16px; }
+.scenario-preview button {
+  display: block;
+  min-height: 32px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.scenario-preview button:hover { color: #302741; text-decoration-thickness: 2px; }
+.scenario-preview button:active { color: #20182e; }
+@container (min-width: 630px) {
+  .scenario-preview {
+    position: absolute;
+    inset: 0 auto auto calc(100% + 16px);
+    width: 182px;
+    box-sizing: border-box;
+    margin: 0;
+  }
+}

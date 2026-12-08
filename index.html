@@ -55,6 +55,8 @@
         <a href="?cenario=pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Dois projetos para avaliar</a>
         <a href="?cenario=licencas-pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licenças pendentes</a>
         <a href="?cenario=licencas-parciais" role="menuitemradio" aria-checked="false" tabindex="-1">Uma licença aprovada e outra pendente</a>
+        <a href="?cenario=licencas-existentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licença ativa e pedido em andamento</a>
+        <a href="?cenario=varias-novidades" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno com várias novidades</a>
         <a href="?cenario=licenca-reprovada" role="menuitemradio" aria-checked="false" tabindex="-1">Licença reprovada</a>
         <a href="?cenario=fora-do-escopo" role="menuitemradio" aria-checked="false" tabindex="-1">Pergunta fora do escopo</a>
         <a href="?cenario=liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</a>
@@ -82,7 +84,7 @@
     <div class="bubble" id="welcome-message"></div>
     <div class="shortcuts choice-cards" data-menu-options>
       <button type="button" id="open-registration" data-menu-action="registration"><strong>Cadastrar um projeto em fase inicial</strong><small>Posso cadastrar seu projeto e ajudar você a pedir licenças de ferramentas de IA, se precisar.</small></button>
-      <button type="button" id="open-evaluation" data-menu-action="evaluation"><strong>Solicitar liberação de um projeto para uso</strong><small>Se o projeto está pronto, posso ajudar você a solicitar a avaliação da RD Saúde para liberá-lo para uso.</small></button>
+      <button type="button" id="open-evaluation" data-menu-action="evaluation"><strong>Solicitar liberação para uso de um projeto</strong><small>Se o projeto está pronto, responda às perguntas para que a RD Saúde avalie se ele pode ser usado.</small></button>
       <button type="button" id="open-info" data-menu-action="info" aria-expanded="false" aria-controls="info-topics"><strong>Consultar informações sobre IA</strong><small>Posso orientar você sobre projetos, ferramentas aprovadas, normas, cursos e formas de desenvolver projetos de IA na RD Saúde.</small></button>
     </div>
 </article>
@@ -232,6 +234,10 @@
             <button type="button" data-step="tool">Escolher outras ferramentas</button>
             <button type="button" data-step="no-request">Concluir sem pedir licença</button>
           </div>
+          <aside class="scenario-preview" aria-label="Controle da prévia">
+            <span id="copilot-preview-label">Simulação da prévia</span>
+            <button id="preview-copilot-state" type="button" aria-describedby="copilot-preview-label"></button>
+          </aside>
         </article>
 
         <article class="reply" data-panel="tool" aria-label="Aura" hidden>
