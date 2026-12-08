@@ -6,7 +6,7 @@
   border-inline-end-color: #0A2F2A;
   color: #f1faf6;
 }
-.sidebar-logo { display: block; width: 135px; height: 45px; }
+.sidebar-logo { display: block; width: auto; height: 45px; }
 #dashboard-sidebar .brand > .txt { top: 50%; transform: translateY(-50%); }
 #dashboard-sidebar .nav-caption { color: inherit; }
 #app-sidebar .app-nav-item:hover, #dashboard-sidebar .navitem:hover,
