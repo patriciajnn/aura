@@ -40,6 +40,11 @@ body { background: var(--report-canvas); color: var(--report-ink); }
 .overview :is(#ferramentas, #director-consumption) .tools tr::after,
 #directory-sidesheet .directory-sheet-metrics::after { background: var(--report-border); }
 
+.chart-panel .barrow,
+.chart-panel .barrow.origin {
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 12px;
+}
 .chart .track { background: var(--report-track); }
 .chart .fill { background: var(--report-chart); }
 .chart .barrow > .txt {
