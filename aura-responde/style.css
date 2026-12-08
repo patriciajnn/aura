@@ -198,7 +198,7 @@ small, .project-code {
   transition: opacity 160ms ease 60ms, visibility 0s linear;
 }
 .app-nav-group + .app-nav-group { transition: margin-block-start var(--sidebar-motion); }
-.is-expanded .app-nav-group + .app-nav-group { margin-block-start: 26px; }
+.is-expanded .app-nav-group + .app-nav-group { margin-block-start: 24px; }
 .app-nav-group > p {
   font-size: 12px;
   max-block-size: 0;
@@ -231,6 +231,7 @@ small, .project-code {
   transition: padding var(--sidebar-motion), background-color 150ms ease;
 }
 .is-expanded .app-nav-item { padding-inline: 12px; }
+.is-expanded .app-nav-item:last-child { margin-block-end: 0; }
 .app-nav-item .sidebar-label { position: absolute; inset-inline-start: 46px; }
 .app-nav-item:is(:hover, [aria-current="page"]) { background: var(--aura-surface); }
 .app-nav-item:focus-visible {

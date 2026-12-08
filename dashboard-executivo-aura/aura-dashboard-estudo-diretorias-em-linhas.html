@@ -178,12 +178,13 @@ body>aside #collapse{position:absolute;right:4px;top:0;width:32px;height:32px;pa
 body.collapsed>aside #collapse{right:calc(50% - 16px)}
 body>aside #collapse .icon{font-size:24px;width:24px;height:24px;transform:rotate(180deg);transition:transform var(--sidebar-motion)}
 body.collapsed>aside #collapse .icon{transform:rotate(0deg)}
-body>aside .navgroup{display:flex;flex-direction:column;margin-bottom:26px;transition:margin-bottom var(--sidebar-motion)}
+body>aside .navgroup{display:flex;flex-direction:column;margin-bottom:24px;transition:margin-bottom var(--sidebar-motion)}
 body.collapsed>aside .navgroup{margin-bottom:0}
 body>aside .navgroup>.txt,body.collapsed>aside .navgroup>.txt{display:block;flex-shrink:0;height:20px;line-height:20px;font-size:12px!important;margin:0 4px 12px;white-space:nowrap;overflow:hidden;opacity:1;transition:height var(--sidebar-motion),margin-bottom var(--sidebar-motion),opacity var(--sidebar-motion)}
 body.collapsed>aside .navgroup>.txt{height:0;margin-bottom:0;opacity:0}
 body>aside .navitem{position:relative;display:block;flex-shrink:0;width:calc(100% + 8px);height:50px;padding:0;margin:4px -4px;transition:height var(--sidebar-motion),background-color 150ms ease}
 body.collapsed>aside .navitem{height:50px}
+body:not(.collapsed)>aside .navitem:last-child{margin-bottom:0}
 body>aside .navitem>.rdicon{position:absolute;left:12px;top:13px;width:24px;height:24px;transition:left var(--sidebar-motion),top var(--sidebar-motion)}
 body.collapsed>aside .navitem>.rdicon{left:calc(50% - 12px);top:13px}
 body>aside .navitem>.txt,body.collapsed>aside .navitem>.txt{display:block;position:absolute;left:46px;right:4px;top:50%;transform:translateY(-50%);line-height:16px;white-space:nowrap;overflow:hidden;opacity:1;transition:opacity var(--sidebar-motion)}
