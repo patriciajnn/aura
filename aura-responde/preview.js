@@ -148,7 +148,10 @@ function showStep(step, tools = '', firstMessage) {
     panel.hidden = hide;
   }
 
-  if (step === 'results') resetChoices(resultActions);
+  if (step === 'results') {
+    resetChoices(resultActions);
+    resultActions.hidden = Boolean(typedIdea);
+  }
   if (returningToProjects && !typedIdea) {
     document.querySelector('#similar-projects-intro').textContent = 'Trouxe de volta os projetos parecidos para você consultar.';
   }
@@ -189,6 +192,7 @@ function showStep(step, tools = '', firstMessage) {
 }
 
 function resetChoices(group) {
+  if (group.hasAttribute('data-menu-options') || group.closest('#info-topics')) group.hidden = false;
   for (const option of group.querySelectorAll('button')) {
     option.disabled = false;
     option.classList.remove('choice-selected');
@@ -199,6 +203,16 @@ function resetChoices(group) {
 function commitChoice(button) {
   const group = button.closest('[data-choice-group], [data-menu-options]');
   if (!group) return;
+
+  if (group.hasAttribute('data-menu-options') || group === resultActions || group.closest('#info-topics')) {
+    const title = button.querySelector('strong') || button;
+    const reply = button.closest('.reply');
+    const message = appendUserRequest(title.textContent.trim(), reply.parentElement, reply.nextSibling);
+    if (group === resultActions) message.setAttribute('data-registration-history', '');
+    group.hidden = true;
+    for (const option of group.querySelectorAll('button')) option.disabled = true;
+    return;
+  }
 
   button.classList.add('choice-selected');
   const status = document.createElement('span');
@@ -409,14 +423,15 @@ function syncMessageComposer() {
   messageFeedback.textContent = '';
 }
 
-function appendUserRequest(request) {
+function appendUserRequest(request, destination = document.querySelector('#welcome'), before = null) {
   const message = document.createElement('article');
   message.className = 'outgoing';
   message.setAttribute('aria-label', 'Você');
   const text = document.createElement('p');
   text.textContent = request;
   message.append(text);
-  document.querySelector('#welcome').append(message);
+  destination.insertBefore(message, before);
+  return message;
 }
 
 function guideFreeText(request, promptText) {
