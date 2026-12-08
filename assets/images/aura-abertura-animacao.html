@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura - Logo Abertura</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #FFFFFF;
+    transition: background-color 0.4s ease;
+  }
+
+  .aura-hero-logo {
+    --text-color: #0F171E;
+    --orb-start: #34D399;
+    --orb-mid: #059669;
+    --orb-end: #065F46;
+    --halo-color: #10B981;
+    width: min(320px, 100%);
+    height: auto;
+    overflow: visible;
+  }
+
+  body.dark { background-color: #0B1116; }
+
+  .dark .aura-hero-logo {
+    --text-color: #F4F7F6;
+    --orb-start: #6EE7B7;
+    --orb-mid: #10B981;
+    --orb-end: #047857;
+    --halo-color: #34D399;
+  }
+
+  /* Respiração lenta e orgânica do orbe */
+  .orb-group {
+    transform-origin: 70px 70px;
+    animation: gentleFloat 8s ease-in-out infinite;
+  }
+
+  /* Movimento fluido dos halos externos */
+  .halo-outer {
+    transform-origin: 70px 70px;
+    animation: haloDriftOuter 9s ease-in-out infinite;
+  }
+  .halo-inner {
+    transform-origin: 70px 70px;
+    animation: haloDriftInner 7s ease-in-out infinite;
+  }
+
+  /* Luz líquida interna se movendo lentamente */
+  .liquid-light {
+    animation: liquidShift 10s ease-in-out infinite alternate;
+  }
+
+  /* Entrada suave da tipografia na abertura */
+  .aura-wordmark {
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: wordmarkReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-2.5px) scale(1.022); }
+  }
+
+  @keyframes haloDriftOuter {
+    0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.78; }
+    50% { transform: rotate(8deg) scale(1.045); opacity: 0.42; }
+  }
+
+  @keyframes haloDriftInner {
+    0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.55; }
+    50% { transform: rotate(-10deg) scale(0.97); opacity: 0.85; }
+  }
+
+  @keyframes liquidShift {
+    0% { transform: translate(-6px, -6px) scale(1); }
+    50% { transform: translate(8px, 4px) scale(1.15); }
+    100% { transform: translate(-2px, 8px) scale(0.95); }
+  }
+
+  @keyframes wordmarkReveal {
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
+    .aura-hero-logo * { animation: none; }
+    .aura-wordmark { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+  <svg class="aura-hero-logo" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aura" viewBox="0 0 420 140" fill="none">
+    <defs>
+      <!-- Gradiente Base do Orbe -->
+      <radialGradient id="heroOrbBase" cx="35%" cy="30%" r="72%">
+        <stop offset="0%" stop-color="var(--orb-start)" stop-opacity="0.96"/>
+        <stop offset="52%" stop-color="var(--orb-mid)" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="var(--orb-end)" stop-opacity="0.98"/>
+      </radialGradient>
+
+      <!-- Luz Líquida Interna -->
+      <radialGradient id="heroLiquidGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Máscara circular para conter a luz líquida dentro do orbe -->
+      <clipPath id="orbClip">
+        <circle cx="70" cy="70" r="48"/>
+      </clipPath>
+
+      <!-- Brilho suave das estrelas e linhas -->
+      <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="2.2" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Duplo Halo Externo Vivo -->
+    <path class="halo-outer" d="M 76 15 A 55 55 0 0 1 76 125" stroke="var(--halo-color)" stroke-width="1.6" stroke-linecap="round"/>
+    <path class="halo-inner" d="M 83 22 A 50 50 0 0 1 83 118" stroke="var(--halo-color)" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Grupo do Orbe -->
+    <g class="orb-group">
+      <!-- Esfera Base -->
+      <circle cx="70" cy="70" r="48" fill="url(#heroOrbBase)" stroke="var(--orb-mid)" stroke-opacity="0.35" stroke-width="1.2"/>
+
+      <!-- Luz Interna Fluida -->
+      <g clip-path="url(#orbClip)">
+        <circle class="liquid-light" cx="62" cy="58" r="34" fill="url(#heroLiquidGlow)"/>
+      </g>
+
+      <!-- Linhas da Constelação (atualizadas dinamicamente via JS) -->
+      <g id="constellation-lines" stroke="#FFFFFF" stroke-linecap="round" filter="url(#starGlow)">
+        <line id="line-1" stroke-width="1.2"/>
+        <line id="line-2" stroke-width="1.2"/>
+        <line id="line-3" stroke-width="1.2"/>
+        <line id="line-4" stroke-width="1.1"/>
+      </g>
+
+      <!-- 4 Esferas/Nós da Constelação (começam na Variante 6 - "A") -->
+      <g id="constellation-nodes" fill="#FFFFFF" filter="url(#starGlow)">
+        <circle id="node-1" cx="48" cy="84" r="3.4"/>
+        <circle id="node-2" cx="68" cy="67" r="2.8"/>
+        <circle id="node-3" cx="88" cy="50" r="4.1"/>
+        <circle id="node-4" cx="84" cy="84" r="3.4"/>
+      </g>
+    </g>
+
+    <!-- Tipografia Aura -->
+    <text class="aura-wordmark" x="150" y="90" fill="var(--text-color)" font-family="'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="60" font-weight="500" letter-spacing="-0.025em">Aura</text>
+  </svg>
+
+  <script>
+    // Estados das constelações (começando e terminando na Variante 6 - Estrutura em "A")
+    const constellations = [
+      // 0: Variante 6 (Estrutura em "A" Sutil - Estado Principal)
+      {
+        nodes: [
+          { x: 48, y: 84, r: 3.4 }, // Base esquerda do A
+          { x: 68, y: 67, r: 2.8 }, // Travessa central do A
+          { x: 88, y: 50, r: 4.1 }, // Ápice do A
+          { x: 84, y: 84, r: 3.4 }  // Base direita do A
+        ],
+        lines: [
+          { from: 0, to: 2, opacity: 0.72 }, // Haste esquerda
+          { from: 2, to: 3, opacity: 0.72 }, // Haste direita
+          { from: 1, to: 3, opacity: 0.65 }, // Travessa do A
+          { from: 0, to: 1, opacity: 0.0 }   // Linha invisível pronta para surgir
+        ]
+      },
+      // 1: Variante 1 (Constelação Equilibrada)
+      {
+        nodes: [
+          { x: 50, y: 62, r: 3.2 },
+          { x: 54, y: 82, r: 3.6 },
+          { x: 86, y: 50, r: 3.8 },
+          { x: 82, y: 86, r: 3.4 }
+        ],
+        lines: [
+          { from: 0, to: 2, opacity: 0.65 },
+          { from: 2, to: 3, opacity: 0.65 },
+          { from: 1, to: 3, opacity: 0.65 },
+          { from: 0, to: 1, opacity: 0.65 }
+        ]
+      },
+      // 2: Variante 5 (Núcleo e Satélites)
+      {
+        nodes: [
+          { x: 48, y: 66, r: 2.8 },
+          { x: 72, y: 68, r: 5.0 }, // Núcleo central maior
+          { x: 84, y: 48, r: 3.2 },
+          { x: 86, y: 86, r: 3.0 }
+        ],
+        lines: [
+          { from: 0, to: 1, opacity: 0.68 },
+          { from: 1, to: 2, opacity: 0.68 },
+          { from: 1, to: 3, opacity: 0.68 },
+          { from: 2, to: 3, opacity: 0.22 }
+        ]
+      },
+      // 3: Variante 4 (Arco Periférico)
+      {
+        nodes: [
+          { x: 48, y: 84, r: 2.9 },
+          { x: 46, y: 60, r: 3.5 },
+          { x: 64, y: 44, r: 3.9 },
+          { x: 85, y: 48, r: 3.2 }
+        ],
+        lines: [
+          { from: 0, to: 1, opacity: 0.68 },
+          { from: 1, to: 2, opacity: 0.68 },
+          { from: 2, to: 3, opacity: 0.68 },
+          { from: 1, to: 3, opacity: 0.45 }
+        ]
+      }
+    ];
+
+    const nodeEls = [
+      document.getElementById('node-1'),
+      document.getElementById('node-2'),
+      document.getElementById('node-3'),
+      document.getElementById('node-4')
+    ];
+
+    const lineEls = [
+      document.getElementById('line-1'),
+      document.getElementById('line-2'),
+      document.getElementById('line-3'),
+      document.getElementById('line-4')
+    ];
+
+    document.body.classList.toggle('dark', new URLSearchParams(location.search).get('tema') === 'escuro');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const holdDuration = 2600;
+    const morphDuration = 1800;
+    const cycle = holdDuration + morphDuration;
+    let animationFrame;
+
+    // Curva de aceleração suave (easeInOutCubic)
+    function easeInOut(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function lerp(start, end, t) {
+      return start + (end - start) * t;
+    }
+
+    function draw(elapsed, motion) {
+      const time = elapsed * 0.0015;
+      const currentIndex = Math.floor(elapsed / cycle) % constellations.length;
+      const nextIndex = (currentIndex + 1) % constellations.length;
+      const progress = Math.max(0, (elapsed % cycle - holdDuration) / morphDuration);
+      const t = easeInOut(progress);
+      const fromState = constellations[currentIndex];
+      const toState = constellations[nextIndex];
+
+      // Calcula posição atual de cada nó + micro-flutuação contínua
+      const currentPositions = fromState.nodes.map((n, i) => {
+        const target = toState.nodes[i];
+        const microX = Math.sin(time + i * 1.7) * 0.9 * motion;
+        const microY = Math.cos(time * 0.9 + i * 2.1) * 0.9 * motion;
+
+        const x = lerp(n.x, target.x, t) + microX;
+        const y = lerp(n.y, target.y, t) + microY;
+        const r = lerp(n.r, target.r, t);
+
+        nodeEls[i].setAttribute('cx', x.toFixed(2));
+        nodeEls[i].setAttribute('cy', y.toFixed(2));
+        nodeEls[i].setAttribute('r', r.toFixed(2));
+
+        return { x, y };
+      });
+
+      // Atualiza as linhas conectando os nós em tempo real
+      lineEls.forEach((lineEl, i) => {
+        // Durante a transição, faz crossfade elegante das conexões
+        const activeLine = t < 0.5 ? fromState.lines[i] : toState.lines[i];
+        const p1 = currentPositions[activeLine.from];
+        const p2 = currentPositions[activeLine.to];
+
+        const fadeMultiplier = t < 0.5
+          ? lerp(1, 0.25, t * 2)
+          : lerp(0.25, 1, (t - 0.5) * 2);
+        lineEl.setAttribute('x1', p1.x.toFixed(2));
+        lineEl.setAttribute('y1', p1.y.toFixed(2));
+        lineEl.setAttribute('x2', p2.x.toFixed(2));
+        lineEl.setAttribute('y2', p2.y.toFixed(2));
+        lineEl.setAttribute('stroke-opacity', (activeLine.opacity * fadeMultiplier).toFixed(2));
+      });
+    }
+
+    function startAnimation() {
+      cancelAnimationFrame(animationFrame);
+      draw(0, 0);
+      if (reducedMotion.matches) return;
+
+      const start = performance.now();
+      function animate(now) {
+        draw(Math.max(0, now - start), 1);
+        animationFrame = requestAnimationFrame(animate);
+      }
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    reducedMotion.addEventListener('change', startAnimation);
+    startAnimation();
+  </script>
+</body>
+</html>
