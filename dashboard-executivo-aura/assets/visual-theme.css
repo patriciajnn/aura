@@ -378,6 +378,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .directory-sheet .directory-sheet-metric dd {
   font-weight: 700;
 }
+.project-sheet .directory-sheet-metrics-wrap { margin-block-end: 24px; }
 .project-sheet .project-financial-metrics dd { flex-wrap: wrap; }
 .directory-sheet .directory-consumption-table :is(th, td),
 .directory-sheet .directory-consumption-table {
