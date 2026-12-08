@@ -306,7 +306,7 @@ button:disabled { opacity: 1; }
   inset-block-start: 4px;
   width: 18px;
   height: 18px;
-  background: url("../assets/images/aura-simbolo-chat.svg?marca=3") center / contain no-repeat;
+  background: url("../assets/images/aura-simbolo-chat.svg?marca=4") center / contain no-repeat;
 }
 .bubble { background: #EDF7F3; border-radius: 4px 13px 13px; padding: 10px 13px; line-height: var(--aura-leading-body); }
 p, ul { margin: 0; }
