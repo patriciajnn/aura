@@ -10,7 +10,7 @@
   --report-ink: var(--color-text-neutral-default, #303030);
   --report-secondary: var(--color-text-neutral-alternative, #575757);
   --report-support: var(--color-text-neutral-placeholder, #6B6B6B);
-  --report-canvas: #F4F7FA;
+  --report-canvas: var(--color-fill-neutral-alternative, #F2F2F2);
   --report-border: #E2E8F0;
   --report-track: #F1F5F9;
   --report-chart: #047857;
@@ -230,8 +230,15 @@ th[aria-sort] .table-sort-indicator,
   color: var(--report-alert-emphasis);
   background: var(--report-alert-fill);
 }
-#project-alert-details .project-alert-details > * {
+#project-alert-details .project-alert-details {
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
   background: var(--report-alert-fill);
+}
+#project-alert-details .project-alert-details > * {
+  padding: 0;
+  background: transparent;
   color: var(--report-alert-emphasis);
 }
 
@@ -254,15 +261,25 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .directory-sheet-content { container: sheet-content / inline-size; }
 .directory-sheet .directory-sheet-metrics {
   min-width: 0;
-  background: var(--report-border);
-  gap: 1px;
+  background: transparent;
+  gap: 0;
 }
+.directory-sheet .directory-sheet-context { margin-bottom: 0; }
 #directory-sidesheet .directory-sheet-metrics::after,
 #directory-sidesheet .directory-sheet-metric:not(:nth-child(3n+1))::after,
 #project-sidesheet .project-financial-metrics > .directory-sheet-metric:not(:first-child)::after { display: none; }
 .directory-sheet .directory-sheet-metric {
   padding-inline: clamp(8px, 3cqi, 16px);
-  background: #fff;
+  background: transparent;
+}
+.directory-sheet .directory-sheet-metric:not(:nth-child(3n + 1)) {
+  border-inline-start: 1px solid var(--report-border);
+}
+.directory-sheet .directory-sheet-metric:nth-child(n + 4) {
+  border-block-start: 1px solid var(--report-border);
+}
+.directory-sheet .directory-sheet-metric dt {
+  min-block-size: 32px;
 }
 .directory-sheet .directory-sheet-metric :is(dt, dd) {
   white-space: normal;
@@ -301,6 +318,9 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   #directory-sidesheet .directory-sheet-metrics,
   .project-sheet .project-financial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory-sheet .directory-sheet-metric:last-child { grid-column: 1 / -1; }
+  .directory-sheet .directory-sheet-metric:nth-child(n) { border-inline-start: 0; }
+  .directory-sheet .directory-sheet-metric:nth-child(even) { border-inline-start: 1px solid var(--report-border); }
+  .directory-sheet .directory-sheet-metric:nth-child(n + 3) { border-block-start: 1px solid var(--report-border); }
 }
 
 .vp-comparison-table > thead > tr > th:nth-child(n+2):nth-child(-n+5) .table-sort-button {
@@ -318,4 +338,14 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .vp-workbench.directory-layout-study .director .directory-study-stat {
   padding-inline-end: calc(var(--vp-metric-inset, 12px) + var(--sort-arrow-space));
   text-align: right;
+}
+
+
+.vp-workbench.directory-layout-study .vp-consumption { padding-inline-start: 8px; }
+.vp-workbench.directory-layout-study .vp-consumption > table,
+#directory-sidesheet .directory-consumption-table { min-width: 304px; }
+:is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead th:first-child { width: 43%; }
+:is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead th:nth-child(2) { width: 28%; }
+:is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > :is(thead, tbody, tfoot) > tr > :nth-child(2) {
+  padding-inline: 12px;
 }
