@@ -1,0 +1,121 @@
+:root {
+  --report-ink: #0F171E;
+  --report-secondary: #475569;
+  --report-support: #54657A;
+  --report-canvas: #F4F7FA;
+  --report-border: #E2E8F0;
+  --report-track: #E8EEF4;
+  --report-hover: #EDF2F7;
+  --report-selected: #E5EDF7;
+  --report-active: #DCE7F2;
+  --item-hover: var(--report-hover);
+  --item-selected: var(--report-selected);
+  --item-selected-hover: var(--report-active);
+  --item-pressed: var(--report-active);
+  --report-chart: #047857;
+  --report-production-ink: #065F46;
+  --report-production-fill: #E2F5EB;
+  --report-development-ink: #334B65;
+  --report-development-fill: #E8F0FA;
+  --report-alert: #A65312;
+  --report-alert-emphasis: #803D0C;
+  --report-alert-fill: #FFF3E6;
+}
+
+body { background: var(--report-canvas); color: var(--report-ink); }
+.report-content :is(.panel, .kpis, .kpi),
+.directory-sheet-metrics,
+.report-content .panelhead,
+.report-content .kpis .kpi,
+.vp-comparison-table :is(th, td),
+.directory-sheet-header { border-color: var(--report-border); }
+.overview :is(#ferramentas, #director-consumption) .tools tr::after,
+#directory-sidesheet .directory-sheet-metrics::after { background: var(--report-border); }
+
+.chart .track { background: var(--report-track); }
+.chart .fill { background: var(--report-chart); }
+.chart .barrow > .txt,
+.chart .barlabel > .txt:first-child {
+  color: var(--report-ink) !important;
+  font-weight: 600 !important;
+}
+.chart .barlabel > .txt + .txt {
+  color: var(--report-support) !important;
+  font-weight: 400 !important;
+}
+.chart .barlabel.inside > .txt { color: #fff !important; }
+
+.report-heading h1 > .txt,
+.report-content :is(h2, h3),
+.report-content :is(h2, h3) > .txt,
+.directory-sheet-header h2,
+.kpis .value > .txt,
+.vp-comparison-table tbody .txt,
+.vp-comparison-table > tbody > .vp-compare-row .value > .txt,
+.recent tbody td > .txt,
+.overview .tools tbody td > .txt,
+.vp-workbench .vp-consumption tbody .txt,
+.directory-consumption-table tbody .txt,
+.directory-sheet-metric dd,
+.project-sheet-fields dd { color: var(--report-ink) !important; }
+.report-content :is(h2, h3),
+.report-content :is(h2, h3) > .txt,
+.directory-sheet-header h2 { font-weight: 600 !important; }
+.report-heading h1 > .txt,
+.kpis .value > .txt { font-weight: 700 !important; }
+
+.kpis .kpi .metric > .txt,
+:is(.report-content, .sticky-table-context) table thead .txt,
+.filter-fields > label,
+.filter-fields .area-combo-label,
+.filter-fields .pulso-field label,
+.project-sheet-fields dt,
+.directory-sheet-metric dt { color: var(--report-secondary) !important; }
+:is(.report-content, .sticky-table-context) table thead .txt { font-weight: 600 !important; }
+.recent tbody td > .txt,
+.overview .tools tbody td > .txt,
+.vp-comparison-table > tbody > .vp-compare-row .value > .txt { font-weight: 400 !important; }
+.report-content .recent .project-name-cell > .txt,
+.vp-comparison-table tbody .vp-compare-row > th > .txt { font-weight: 600 !important; }
+
+#report-directory,
+.directory-sheet-context,
+.project-sheet-description,
+.dashboard-data-message,
+.recent .description,
+.recent .description .txt,
+.period-menu small { color: var(--report-support) !important; }
+.recent .description .txt,
+.project-sheet-description,
+.directory-sheet-context { font-weight: 400 !important; }
+
+.recent tbody tr:hover { background: var(--report-hover); }
+.recent tbody tr.is-selected { background: var(--report-selected); }
+.recent tbody tr:active { background: var(--report-active); }
+.chart-tooltip,
+#project-owner-teams-tooltip,
+[data-scope="tooltip"][data-project-alert-tooltip] { background: var(--report-ink); }
+.chart-tooltip::after { border-top-color: var(--report-ink); }
+.chart-tooltip[data-placement="below"]::after { border-bottom-color: var(--report-ink); }
+
+.badge {
+  background: var(--report-production-fill);
+  color: var(--report-production-ink);
+}
+.badge.dev {
+  background: var(--report-development-fill);
+  color: var(--report-development-ink);
+}
+:is(.recent, .project-sheet-status, .kpis) .badge > .txt {
+  color: inherit !important;
+  font-weight: 600 !important;
+}
+.project-alert-trigger { color: var(--report-alert); }
+.project-alert-trigger:is(:hover, :active) {
+  color: var(--report-alert-emphasis);
+  background: var(--report-alert-fill);
+}
+#project-alert-details .project-alert-details > * {
+  background: var(--report-alert-fill);
+  color: var(--report-alert-emphasis);
+}
