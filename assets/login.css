@@ -62,7 +62,7 @@ h1, h2, p { margin: 0; }
 }
 .intro-content { max-width: 440px; }
 .aura-wordmark {
-  width: min(100%, 332px);
+  width: min(100%, 360px);
   margin: 0 0 28px;
   /* Align the visible orb with the copy, allowing its halo to extend left. */
   margin-inline-start: -28px;
@@ -70,7 +70,7 @@ h1, h2, p { margin: 0; }
 }
 .aura-wordmark img {
   display: block;
-  width: 137.25%;
+  width: 126.575%;
   height: auto;
 }
 .aura-intro h2, .sign-in h2 {
@@ -148,7 +148,8 @@ h1, h2, p { margin: 0; }
   body { padding: 12px; }
   .login { grid-template-columns: 1fr; min-height: auto; border-radius: 16px; }
   .aura-intro, .sign-in { padding: 28px 24px; }
-  .aura-wordmark { width: 204px; margin-bottom: 16px; margin-inline-start: -18px; }
+  .aura-wordmark { width: min(100%, 224px); margin-bottom: 16px; margin-inline-start: -18px; }
+  .aura-wordmark img { width: 125%; }
   .capabilities { gap: 8px; margin-top: 16px; padding-top: 12px; }
   .sign-in-content { margin-inline: 0; }
   .microsoft-sign-in { margin-top: 16px; }
