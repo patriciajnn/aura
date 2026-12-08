@@ -146,6 +146,7 @@
 }
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) > nav {
   flex: none;
+  margin-block-end: auto;
   overflow: visible;
 }
 body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0; }
