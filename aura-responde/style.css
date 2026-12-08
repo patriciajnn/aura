@@ -248,7 +248,23 @@ small, .project-code {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 32px var(--workspace-gutter) 16px;
+  padding: 48px var(--workspace-gutter) 16px;
+}
+/* Match the executive heading whether its filters fit beside it or wrap below it. */
+@media (width <= 850px) {
+  .shell { padding-block-start: 26px; }
+}
+@media (850px < width < 974px) {
+  .shell { padding-block-start: 30px; }
+}
+@media (850px < width < 1138px) {
+  body:has(> .app-sidebar.is-expanded) .shell { padding-block-start: 30px; }
+}
+@media (1450px < width < 1800px) {
+  .shell { padding-block-start: 56px; }
+}
+@media (width >= 1800px) {
+  .shell { padding-block-start: 64px; }
 }
 .page-title, .chat {
   align-self: center;
@@ -369,7 +385,7 @@ p, ul { margin: 0; }
     line-height: 1.15;
   }
   .app-brand { margin-block-end: 26px; }
-  .shell { padding-block: 20px 8px; }
+  .shell { padding-block-end: 8px; }
   .chat { --chat-inset: 12px; --chat-avatar-space: 20px; }
 }
 

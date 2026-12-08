@@ -216,13 +216,11 @@ body {
 .kpis .kpi .metric > .txt,
 #report-directory,
 .directory-sheet-context,
-.project-sheet-description,
 .dashboard-data-message,
 .recent .description,
 .recent .description .txt,
 .period-menu small { color: var(--report-support) !important; }
 .recent .description .txt,
-.project-sheet-description,
 .directory-sheet-context { font-weight: 400 !important; }
 
 .recent tbody tr:hover,
