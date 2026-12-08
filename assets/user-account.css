@@ -183,3 +183,13 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
   box-shadow: 0 4px 16px #0a2f2a26;
 }
 .sidebar-notification-panel p { margin: 4px 0 0; }
+
+.login-preview-link {
+  display: block;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #dce5e0;
+  color: #245680;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,164 @@
+@font-face {
+  font-family: "RD Modern";
+  src: url("fonts/RDModern-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "RD Modern";
+  src: url("fonts/RDModern-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --aura-primary: #059669;
+  --aura-primary-hover: #047857;
+  --aura-accent: #10B981;
+  --aura-glow: #34D399;
+  --aura-deep: #065F46;
+  --aura-bg: #FFFFFF;
+  --aura-surface: #F4F7F6;
+  --aura-border: #E2E8F0;
+  --aura-text-primary: #0F171E;
+  --aura-text-secondary: #475569;
+  --rd-green: #0A2F2A;
+}
+
+* { box-sizing: border-box; }
+body {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  margin: 0;
+  padding: 24px;
+  background: var(--aura-surface);
+  color: var(--aura-text-primary);
+  font: 16px/1.5 "RD Modern", system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+
+.login {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  width: min(100%, 1440px);
+  min-height: clamp(568px, calc(100svh - 48px), 840px);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--aura-border);
+  border-radius: 24px;
+  background: var(--aura-bg);
+}
+
+.aura-intro {
+  display: grid;
+  align-items: center;
+  padding: 56px clamp(40px, 6.4vw, 104px);
+  background-color: var(--rd-green);
+  background-image:
+    radial-gradient(ellipse at 12% 17%, rgb(52 211 153 / 17%), transparent 60%),
+    linear-gradient(148deg, transparent 25%, #091E23 95%);
+  color: var(--aura-surface);
+}
+.intro-content { max-width: 440px; }
+.aura-wordmark {
+  width: min(100%, 332px);
+  margin: 0 0 28px;
+  overflow: hidden;
+}
+.aura-wordmark img {
+  display: block;
+  width: 137.25%;
+  height: auto;
+  animation: logo-entrance 680ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes logo-entrance {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.aura-intro h2, .sign-in h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.aura-intro p {
+  max-width: 40ch;
+  margin-top: 12px;
+  color: #C9DDD8;
+}
+.capabilities {
+  display: grid;
+  gap: 14px;
+  padding: 20px 0 0;
+  margin: 28px 0 0;
+  border-top: 1px solid rgb(167 243 208 / 25%);
+  list-style: none;
+}
+.capabilities li { display: flex; align-items: center; gap: 12px; }
+.capabilities svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: #6EE7B7;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sign-in {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  padding: 56px clamp(32px, 5vw, 80px) 32px;
+}
+.sign-in-content, .rd-brand { width: min(100%, 368px); margin-inline: auto; }
+.sign-in h2 { color: var(--aura-text-primary); }
+.sign-in-content > p:first-of-type {
+  margin-top: 12px;
+  color: var(--aura-text-secondary);
+}
+.microsoft-sign-in {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  margin-top: 28px;
+  border: 1px solid #6B7280;
+  border-radius: 4px;
+  background: var(--aura-bg);
+  color: var(--aura-text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.microsoft-sign-in img { flex: none; }
+.microsoft-sign-in:hover { background: var(--aura-surface); border-color: var(--aura-deep); }
+.microsoft-sign-in:active { background: #EAF3EF; }
+.microsoft-sign-in:focus-visible { outline: 3px solid var(--aura-primary-hover); outline-offset: 4px; }
+.demo-note, .access-help { font-size: 14px; color: var(--aura-text-secondary); }
+.demo-note { margin-top: 8px; }
+.access-help { margin-top: 28px; }
+.access-help p + p { margin-top: 4px; }
+.rd-brand { padding-top: 36px; }
+.rd-brand img { display: block; width: 144px; height: auto; }
+
+@media (max-width: 760px) {
+  body { padding: 12px; }
+  .login { grid-template-columns: 1fr; min-height: auto; border-radius: 16px; }
+  .aura-intro, .sign-in { padding: 28px 24px; }
+  .aura-wordmark { width: 204px; margin-bottom: 16px; }
+  .capabilities { gap: 8px; margin-top: 16px; padding-top: 12px; }
+  .sign-in-content, .rd-brand { margin-inline: 0; }
+  .microsoft-sign-in { margin-top: 16px; }
+  .access-help, .rd-brand { margin-top: 16px; }
+  .rd-brand { padding-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-wordmark img { animation: none; }
+}
