@@ -74,8 +74,9 @@ function startRegistration(forRelease = false, idea = '') {
     : 'Me conte sobre o projeto que você tem em mente. Pode começar com uma ideia inicial.';
   const words = normalizeRequest(typedIdea);
   const rules = /\b(regras? (?:de |do )?negocio|regras? (?:da|de uma) area|processos? de negocio)\b/.test(words);
+  const scheduling = /\b(?:agend\w*|marcacao|marcar)\b.{0,45}\b(?:reuniao|reunioes)\b/.test(words);
   const meetings = !typedIdea || /\b(reuniao|reunioes|atas?)\b/.test(words);
-  const group = rules ? 'rules' : meetings ? 'meetings' : '';
+  const group = rules ? 'rules' : scheduling ? 'scheduling' : meetings ? 'meetings' : '';
   const matches = [...document.querySelectorAll('#registration [data-panel="results"] [data-example]')];
   const visible = matches.filter(item => item.dataset.example === group);
   for (const item of matches) item.hidden = !visible.includes(item);
@@ -93,7 +94,7 @@ function startRegistration(forRelease = false, idea = '') {
     intro.textContent = 'Encontrei ' + visible.length + ' projetos parecidos com o seu.';
   }
   document.querySelector('#similar-projects-choices').hidden = Boolean(typedIdea);
-  title = rules ? 'Mapeamento de regras de negócio' : meetings ? 'Organização das decisões das reuniões' : typedIdea.slice(0, 120);
+  title = rules ? 'Mapeamento de regras de negócio' : scheduling ? 'Agendamento de reuniões' : meetings ? 'Organização das decisões das reuniões' : typedIdea.slice(0, 120);
   description = typedIdea || defaultDescription;
   const echo = document.querySelector('#project-description-message');
   echo.querySelector('p').textContent = description;
@@ -443,7 +444,10 @@ messageForm.addEventListener('submit', event => {
   messageFeedback.textContent = '';
   const projectGoal = /\b(?:quero|queria|preciso|gostaria|pensei|pretendo|busco|procur[oa])\b.{0,65}\b(?:uma? (?:ferramenta|solucao|sistema|assistente|agente|aplicativo|bot|projeto) (?:que|para|pra)|automatizar|mapear|desenvolver|construir|organizar|criar (?:uma?|algo para)|usar ia para)\b/.test(normalized)
     || /\b(?:minha ideia (?:e|seria)|meu projeto (?:e|consiste)|uma? (?:ferramenta|solucao|sistema) que)\b/.test(normalized);
-  if (projectGoal) {
+  // A pessoa também pode descrever a ideia como um nome de projeto.
+  const projectName = /^(?:(?:quero|preciso de|gostaria de)\s+)?(?:(?:um|uma)\s+)?(?:agendador[a]?|agendamento|gerador[a]?|classificador[a]?|organizador[a]?|monitoramento|automacao|assistente|bot|agente|sistema|ferramenta)\s+(?:de|do|da|dos|das|para|pra|que)\s+\S/.test(normalized)
+    && !/[?]/.test(request);
+  if (projectGoal || projectName) {
     lockMenuOptions();
     document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: {flow: 'registration', idea: request}}));
     return;
