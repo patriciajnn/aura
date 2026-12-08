@@ -189,8 +189,7 @@ body {
 .directory-sheet-metric dd,
 .project-sheet-fields dd { color: var(--report-ink) !important; }
 .report-content :is(h2, h3),
-.report-content :is(h2, h3) > .txt,
-.directory-sheet-header h2 { font-weight: 500 !important; }
+.report-content :is(h2, h3) > .txt { font-weight: 500 !important; }
 .report-content .overview :is(h2, h3),
 .report-content .overview :is(h2, h3) > .txt,
 .overview .tools tbody td:first-child > .txt {
@@ -211,6 +210,7 @@ body {
 .overview .tools tbody td > .txt,
 .vp-comparison-table > tbody > .vp-compare-row .value > .txt { font-weight: 400 !important; }
 .report-content .recent .project-name-cell > .txt,
+.directory-sheet-header h2,
 .vp-comparison-table tbody .vp-compare-row > th > .txt { font-weight: 600 !important; }
 
 .kpis .kpi .metric > .txt,
@@ -236,11 +236,15 @@ body {
 .recent tbody tr:is(:hover, :active, .is-selected) .description .txt {
   color: var(--report-secondary) !important;
 }
-.vp-comparison-table > tbody.vp-open-group > .vp-compare-row:is(
-  [aria-selected="true"], [aria-selected="true"]:hover, [aria-selected="true"]:active
-) > :is(th, td) {
+.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] > :is(th, td) {
   background: #fff;
   border-bottom-color: transparent;
+}
+.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"]:hover > :is(th, td) {
+  background: #F2F9F7;
+}
+.vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"]:active > :is(th, td) {
+  background: var(--report-vp-surface);
 }
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button {
   color: var(--report-chart);
