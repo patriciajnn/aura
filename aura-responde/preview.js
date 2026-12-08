@@ -148,6 +148,7 @@ function showStep(step, tools = '', firstMessage) {
     panel.hidden = hide;
   }
 
+  if (panel && ['review', 'edit', 'tool'].includes(step)) resetChoices(panel.querySelector('.shortcuts'));
   if (step === 'results') {
     resetChoices(resultActions);
     resultActions.hidden = Boolean(typedIdea);
@@ -192,40 +193,24 @@ function showStep(step, tools = '', firstMessage) {
 }
 
 function resetChoices(group) {
-  if (group.hasAttribute('data-menu-options') || group.closest('#info-topics')) group.hidden = false;
-  for (const option of group.querySelectorAll('button')) {
-    option.disabled = false;
-    option.classList.remove('choice-selected');
-    option.querySelector('.choice-status')?.remove();
-  }
+  group.hidden = false;
+  for (const option of group.querySelectorAll('button')) option.disabled = false;
 }
 
 function commitChoice(button) {
-  const group = button.closest('[data-choice-group], [data-menu-options]');
-  if (!group) return;
-
-  if (group.hasAttribute('data-menu-options') || group === resultActions || group.closest('#info-topics')) {
-    const title = button.querySelector('strong') || button;
-    const reply = button.closest('.reply');
-    const message = appendUserRequest(title.textContent.trim(), reply.parentElement, reply.nextSibling);
-    if (group === resultActions) message.setAttribute('data-registration-history', '');
-    group.hidden = true;
-    for (const option of group.querySelectorAll('button')) option.disabled = true;
-    return;
-  }
-
-  button.classList.add('choice-selected');
-  const status = document.createElement('span');
-  status.className = 'choice-status';
-  status.setAttribute('role', 'img');
-  status.setAttribute('aria-label', 'Selecionado');
-  status.textContent = '✓';
-  button.append(status);
-  for (const option of group.querySelectorAll('button')) option.disabled = true;
+  const group = button.closest('.shortcuts');
+  const reply = button.closest('.reply');
+  const title = button.querySelector('strong') || button;
+  const message = appendUserRequest(title.textContent.trim(), reply.parentElement, reply.nextSibling);
+  if (reply.closest('#registration')) message.setAttribute('data-registration-history', '');
+  group.hidden = true;
 }
 
 function lockMenuOptions() {
-  for (const button of document.querySelectorAll('[data-menu-options] button')) button.disabled = true;
+  for (const group of document.querySelectorAll('[data-menu-options]')) {
+    group.hidden = true;
+    for (const button of group.querySelectorAll('button')) button.disabled = true;
+  }
 }
 
 function runMenuAction(action) {
@@ -263,6 +248,7 @@ projectForm.addEventListener('submit', (event) => {
   }
   if (!projectForm.reportValidity()) return;
 
+  commitChoice(projectForm.querySelector('[type=submit]'));
   title = titleField.value;
   description = descriptionField.value;
   showStep('review');
@@ -281,6 +267,7 @@ licenseForm.addEventListener('submit', (event) => {
     return;
   }
 
+  commitChoice(licenseForm.querySelector('[type=submit]'));
   savedPreviewProjects.get(registrationCode).tools = selected;
   showStep('requested', new Intl.ListFormat('pt-BR').format(selected));
 });
@@ -294,6 +281,8 @@ const infoAnswer = document.querySelector('#info-answer');
 
 function archiveChatMessage(message, destination, before) {
   const copy = message.cloneNode(true);
+  copy.removeAttribute('data-panel');
+  for (const button of copy.querySelectorAll('button:not(#eval-alternate)')) button.remove();
   copy.removeAttribute('id');
   copy.removeAttribute('tabindex');
   for (const element of copy.querySelectorAll('[id], [tabindex]')) {
@@ -361,7 +350,8 @@ function openInfoTopics() {
   revealChatMessage(infoTopics, infoTopics.querySelector('p'));
 }
 
-document.querySelector('#ask-again').addEventListener('click', () => {
+document.querySelector('#ask-again').addEventListener('click', event => {
+  commitChoice(event.currentTarget);
   messageInput.focus({preventScroll: true});
 });
 
@@ -372,6 +362,8 @@ function showInfoAnswer(question, topic, fromCard = false) {
   if (!infoAnswer.hidden) {
     archiveChatMessage(infoAnswer, infoAnswer.parentElement, infoAnswer);
   }
+  infoAnswer.parentElement.append(infoAnswer);
+  infoAnswer.querySelector('.shortcuts').hidden = false;
   const echo = document.querySelector('#info-question-echo');
   echo.hidden = fromCard;
   echo.textContent = fromCard ? '' : question;

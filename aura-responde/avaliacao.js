@@ -217,7 +217,7 @@
     show(0);
   }
 
-  function archiveEvaluationStep() {
+  function archiveEvaluationStep(answer) {
     const entry = document.createElement('article');
     entry.className = 'reply evaluation-history';
     entry.setAttribute('aria-label', 'Aura');
@@ -227,6 +227,7 @@
     archiveChatMessage(steps[position], bubble, null);
     entry.append(avatar, bubble);
     el('evaluation').before(entry);
+    if (answer) appendUserRequest(answer, el('welcome'), el('evaluation'));
   }
   
   function renderReview() {
@@ -276,7 +277,7 @@
       usedData: checked('data')[0] === 'Sim',
       fields: fields.map(field => ({field, value: field.value, checked: field.checked}))
     };
-    archiveEvaluationStep();
+    archiveEvaluationStep('Editar ' + reviewLabels[key].toLowerCase());
     show(index);
   }
 
@@ -292,7 +293,11 @@
   }
 
   function show(index, {firstMessage, archive = true} = {}) {
-    if (archive && position >= 0 && index > position) archiveEvaluationStep();
+    if (archive && position >= 0 && index > position) {
+      const key = steps[position].dataset.eval;
+      const answer = key === 'tools' ? toolsUsed() : checked(key);
+      archiveEvaluationStep(answer.join(', ') || el('eval-next').textContent);
+    }
     if (index === 0) el('pending-projects').hidden = false;
     position = index;
     steps.forEach((step, i) => { step.hidden = step.disabled = i !== index; });
@@ -321,7 +326,7 @@
   }
 
   function receipt() {
-    archiveEvaluationStep();
+    archiveEvaluationStep('Enviar para avaliação');
     form.hidden = true;
     el('eval-receipt').hidden = false;
     const projectCode = code;
@@ -371,6 +376,7 @@
       if (key === 'data' && (selection[0] !== 'Sim' || !edit.usedData)) {
         for (const input of steps[dataTypesIndex].querySelectorAll('input')) input.checked = false;
         if (selection[0] === 'Sim') {
+          archiveEvaluationStep(selection.join(', '));
           show(dataTypesIndex, {archive: false});
           return;
         }
@@ -380,7 +386,11 @@
     }
     move(1);
   });
-  el('eval-back').onclick = () => edit ? returnToReview(true) : move(-1);
+  el('eval-back').onclick = () => {
+    archiveEvaluationStep(el('eval-back').textContent);
+    if (edit) returnToReview(true);
+    else move(-1);
+  };
   function openFlow(flow, {idea, request, promptText, forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
     const welcome = el('welcome');
     const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
