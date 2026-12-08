@@ -1,3 +1,10 @@
+.sidebar-initializing body,
+.sidebar-initializing body > main,
+.sidebar-initializing :is(#app-sidebar, #dashboard-sidebar),
+.sidebar-initializing :is(#app-sidebar, #dashboard-sidebar) * {
+  transition: none !important;
+}
+
 #app-sidebar, #dashboard-sidebar {
   background-color: #0A2F2A;
   background-image:
