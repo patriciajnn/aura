@@ -15,6 +15,8 @@
   let updateFrame;
 
   function showLatestReply(chat) {
+    const focused = chat?.activeElement;
+    if (focused?.matches(editable) && focused.id !== 'chat-message') return;
     const history = chat?.querySelector('#welcome');
     if (!history?.clientHeight) return;
     const latest = Array.from(history.querySelectorAll('.reply .bubble'))
