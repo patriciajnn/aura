@@ -350,8 +350,6 @@ p, ul { margin: 0; }
 .choices button { flex: 1 1 145px; }
 .choices small { display: block; margin-top: 3px; color: var(--aura-text-muted); }
 .composer { border-top: 1px solid var(--aura-border); padding: 12px 13px; }
-.composer > .shortcuts { margin-top: 0; }
-.composer > form:not([hidden]) + .shortcuts:has(button:not([hidden])) { margin-top: 8px; }
 .input-row { display: flex; gap: 6px; }
 .input-row input { flex: 1; min-width: 0; }
 #chat-feedback:not(:empty) { margin-top: 6px; }

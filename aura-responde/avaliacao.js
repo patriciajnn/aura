@@ -111,10 +111,6 @@
   } else {
     el('welcome-message').textContent = greetings[scenario] ?? greetings.primeiro;
   }
-  if (scenario === 'fora-do-escopo') {
-    messageInput.value = 'Quantos dias de férias ainda tenho?';
-    messageForm.requestSubmit();
-  }
   let position = -1;
   let code = '';
   let loaded;
@@ -382,7 +378,7 @@
     move(1);
   });
   el('eval-back').onclick = () => edit ? returnToReview(true) : move(-1);
-  function openFlow(flow, {idea, forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
+  function openFlow(flow, {idea, request, promptText, forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
     const welcome = el('welcome');
     const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
     if (active && keepCurrentHistory) {
@@ -395,13 +391,15 @@
     }
     if (!el('info-topics').hidden) archiveInfo();
     for (const id of ['registration', 'evaluation']) el(id).hidden = id !== flow;
-    if (flow !== 'welcome') welcome.append(el(flow));
+    if (flow === 'evaluation' || flow === 'registration') welcome.append(el(flow));
+    if (request) appendUserRequest(request);
+    if (flow === 'info') openInfoTopics();
     syncMessageComposer();
     if (flow === 'evaluation') start(resumeCode, confirmation, returning);
     if (flow === 'registration') startRegistration(forRelease, idea);
     if (flow === 'welcome') {
       updateMainMenuOrder();
-      showWelcomeOptions({instant: Boolean(active), confirmation});
+      showWelcomeOptions({instant: Boolean(active), confirmation, promptText});
     }
   }
   document.addEventListener('aura:registration-finished', event => {
@@ -414,7 +412,7 @@
   document.addEventListener('aura:open-flow', event => {
     const flow = event.detail.flow ?? event.detail;
     if (flow !== 'resume') {
-      openFlow(flow, {idea: event.detail.idea});
+      openFlow(flow, {idea: event.detail.idea, request: event.detail.request, promptText: event.detail.promptText});
       return;
     }
     if (!pendingProjects().length) {
@@ -423,5 +421,8 @@
     }
     openFlow('evaluation', {returning: true});
   });
-  el('switch-flow').onclick = () => openFlow('welcome');
+  if (scenario === 'fora-do-escopo') {
+    messageInput.value = 'Quantos dias de férias ainda tenho?';
+    messageForm.requestSubmit();
+  }
 })();

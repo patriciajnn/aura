@@ -216,11 +216,7 @@ function lockMenuOptions() {
 
 function runMenuAction(action) {
   lockMenuOptions();
-  if (action === 'info') {
-    openInfoTopics();
-  } else {
-    document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: action}));
-  }
+  document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: action}));
 }
 
 document.addEventListener('click', event => {
@@ -406,19 +402,13 @@ function findInfoTopic(normalized) {
 }
 
 function syncMessageComposer() {
-  const inFlow = !document.querySelector('#registration').hidden || !document.querySelector('#evaluation').hidden;
-  messageForm.hidden = inFlow;
-  document.querySelector('#switch-flow').hidden = !inFlow && infoTopics.hidden;
   const prompt = infoTopics.hidden ? 'Digite o que você quer fazer' : 'Escreva sua pergunta sobre IA';
   messageInput.placeholder = prompt;
   messageInput.setAttribute('aria-label', prompt);
-  messageForm.reset();
   messageFeedback.textContent = '';
 }
 
-function guideFreeText(request, promptText) {
-  archiveInfo();
-  lockMenuOptions();
+function appendUserRequest(request) {
   const message = document.createElement('article');
   message.className = 'outgoing';
   message.setAttribute('aria-label', 'Você');
@@ -426,12 +416,26 @@ function guideFreeText(request, promptText) {
   text.textContent = request;
   message.append(text);
   document.querySelector('#welcome').append(message);
-  showWelcomeOptions({promptText});
+}
+
+function guideFreeText(request, promptText) {
+  lockMenuOptions();
+  document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: {flow: 'welcome', request, promptText}}));
+}
+
+function wantsMainMenu(text) {
+  const phrase = text.replace(/[!?.,]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/\bnao quero (?:mais )?(?:continuar|seguir)\b/.test(phrase)) return true;
+  if (/\b(nao quero|nao gostaria|sem voltar)\b/.test(phrase)) return false;
+  const destination = /\b(menu(?: principal| inicial)?|opcoes (?:iniciais|do inicio|do menu)|tela inicial|inicio|comeco)\b/;
+  const navigation = /\b(voltar|volta|volte|ir|retornar|retorne|ver|mostrar|mostre|abrir|abra|levar|leva|acessar|rever)\b/;
+  return /^(?:menu(?: principal| inicial)?|opcoes iniciais|inicio|tela inicial|voltar|recomecar|comecar de novo|fazer outra coisa)$/.test(phrase)
+    || (navigation.test(phrase) && destination.test(phrase))
+    || /^(?:quero |gostaria de |prefiro )?(?:recomecar|comecar (?:de novo|do zero)|sair (?:daqui|deste fluxo|do cadastro|da avaliacao)|abandonar (?:o cadastro|a avaliacao|o fluxo)|fazer outra coisa)$/.test(phrase);
 }
 
 messageForm.addEventListener('submit', event => {
   event.preventDefault();
-  if (messageForm.hidden) return;
 
   const request = messageInput.value.trim();
   if (!request) {
@@ -444,6 +448,10 @@ messageForm.addEventListener('submit', event => {
   const topic = findInfoTopic(normalized);
   messageInput.value = '';
   messageFeedback.textContent = '';
+  if (wantsMainMenu(normalized)) {
+    guideFreeText(request);
+    return;
+  }
   const projectGoal = /\b(?:quero|queria|preciso|gostaria|pensei|pretendo|busco|procur[oa])\b.{0,65}\b(?:uma? (?:ferramenta|solucao|sistema|assistente|agente|aplicativo|bot|projeto) (?:que|para|pra)|automatizar|mapear|desenvolver|construir|organizar|criar (?:uma?|algo para)|usar ia para)\b/.test(normalized)
     || /\b(?:minha ideia (?:e|seria)|meu projeto (?:e|consiste)|uma? (?:ferramenta|solucao|sistema) que)\b/.test(normalized);
   // A pessoa também pode descrever a ideia como um nome de projeto.
@@ -523,11 +531,6 @@ sidebar.addEventListener('click', event => {
   setSidebarExpanded(false);
   if (!item.dataset.sidebarTopic) return;
 
-  if (messageForm.hidden) {
-    document.dispatchEvent(new CustomEvent('aura:open-flow', {detail: 'welcome'}));
-  } else {
-    archiveInfo();
-  }
   runMenuAction('info');
   infoTopicButtons.find(button => button.dataset.infoTopic === item.dataset.sidebarTopic).click();
 });
