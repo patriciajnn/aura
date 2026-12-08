@@ -70,27 +70,24 @@ h1, h2, p { margin: 0; }
   display: block;
   width: 137.25%;
   height: auto;
-  animation: logo-entrance 680ms cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes logo-entrance {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 .aura-intro h2, .sign-in h2 {
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(24px, 2.5vw, 32px);
   line-height: 1.14;
   letter-spacing: -.025em;
   font-weight: 600;
   text-wrap: balance;
 }
 .aura-intro p {
-  max-width: 40ch;
+  max-width: 45ch;
   margin-top: 12px;
+  font-size: 14px;
   color: #C9DDD8;
 }
 .capabilities {
   display: grid;
-  gap: 14px;
+  gap: 12px;
+  font-size: 14px;
   padding: 20px 0 0;
   margin: 28px 0 0;
   border-top: 1px solid rgb(167 243 208 / 25%);
@@ -111,12 +108,11 @@ h1, h2, p { margin: 0; }
 
 .sign-in {
   display: grid;
-  grid-template-rows: 1fr auto;
   align-items: center;
-  padding: 56px clamp(32px, 5vw, 80px) 32px;
+  padding: 48px clamp(32px, 5vw, 80px);
 }
-.sign-in-content, .rd-brand { width: min(100%, 368px); margin-inline: auto; }
-.sign-in h2 { color: var(--aura-text-primary); }
+.sign-in-content { width: min(100%, 344px); margin-inline: auto; }
+.sign-in h2 { font-size: clamp(24px, 2.3vw, 30px); color: var(--aura-text-primary); }
 .sign-in-content > p:first-of-type {
   margin-top: 12px;
   color: var(--aura-text-secondary);
@@ -141,11 +137,9 @@ h1, h2, p { margin: 0; }
 .microsoft-sign-in:hover { background: var(--aura-surface); border-color: var(--aura-deep); }
 .microsoft-sign-in:active { background: #EAF3EF; }
 .microsoft-sign-in:focus-visible { outline: 3px solid var(--aura-primary-hover); outline-offset: 4px; }
-.demo-note, .access-help { font-size: 14px; color: var(--aura-text-secondary); }
-.demo-note { margin-top: 8px; }
-.access-help { margin-top: 28px; }
+.access-help { margin-top: 24px; font-size: 14px; color: var(--aura-text-secondary); }
 .access-help p + p { margin-top: 4px; }
-.rd-brand { padding-top: 36px; }
+.rd-brand { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--aura-border); }
 .rd-brand img { display: block; width: 144px; height: auto; }
 
 @media (max-width: 760px) {
@@ -154,11 +148,8 @@ h1, h2, p { margin: 0; }
   .aura-intro, .sign-in { padding: 28px 24px; }
   .aura-wordmark { width: 204px; margin-bottom: 16px; }
   .capabilities { gap: 8px; margin-top: 16px; padding-top: 12px; }
-  .sign-in-content, .rd-brand { margin-inline: 0; }
+  .sign-in-content { margin-inline: 0; }
   .microsoft-sign-in { margin-top: 16px; }
-  .access-help, .rd-brand { margin-top: 16px; }
-  .rd-brand { padding-top: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .aura-wordmark img { animation: none; }
+  .access-help { margin-top: 16px; }
+  .rd-brand { margin-top: 24px; padding-top: 16px; }
 }
