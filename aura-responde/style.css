@@ -200,6 +200,7 @@ small, .project-code {
 .app-nav-group + .app-nav-group { transition: margin-block-start var(--sidebar-motion); }
 .is-expanded .app-nav-group + .app-nav-group { margin-block-start: 26px; }
 .app-nav-group > p {
+  font-size: 12px;
   max-block-size: 0;
   margin: 0 4px;
   overflow: hidden;
