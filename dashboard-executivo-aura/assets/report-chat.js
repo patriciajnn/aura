@@ -9,11 +9,12 @@
     panel.hidden = true;
     launcher.hidden = false;
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus({preventScroll: true});
+    const sheetClose = widget.closest('dialog:modal')?.querySelector('.directory-sheet.is-open .directory-sheet-close');
+    (sheetClose || launcher).focus({preventScroll: true});
   }
 
   function handleEscape(event) {
-    if (event.key === 'Escape' && !panel.hidden) {
+    if (event.key === 'Escape' && !event.defaultPrevented && !panel.hidden) {
       event.preventDefault();
       closePanel();
     }

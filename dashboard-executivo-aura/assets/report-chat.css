@@ -1,5 +1,35 @@
 :root { --report-detail-width: min(560px, 100vw); }
 
+#report-detail-layer:not(:modal) { display: contents; }
+.report-detail-dismiss-area { display: none; }
+
+html:has(#report-detail-layer:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+#report-detail-layer:modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+#report-detail-layer::backdrop { background: rgba(31, 41, 51, .2); }
+#report-detail-layer:modal .report-detail-dismiss-area {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+#report-detail-layer:modal .report-chat-launcher { display: none; }
+
 #executivo {
   padding-block-end: max(80px, env(safe-area-inset-bottom, 0px) + 64px);
 }
