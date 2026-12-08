@@ -82,9 +82,13 @@ function startRegistration(forRelease = false, idea = '') {
   hasMatches = !forRelease && visible.length > 0;
   document.querySelector('#back-to-similar-projects').hidden = !hasMatches;
   registrationCode = undefined;
-  document.querySelector('#similar-projects-intro').textContent = visible.length === 1
-    ? 'Encontrei um projeto parecido com sua ideia.'
-    : 'Encontrei ' + visible.length + ' projetos parecidos com o seu.';
+  const intro = document.querySelector('#similar-projects-intro');
+  if (typedIdea) {
+    intro.textContent = 'Orientação para escrita livre: quando a pessoa descrever uma ideia de projeto, a Aura deve aproveitar o que ela já contou. Se precisar de mais detalhes para entender a ideia, deve fazer uma pergunta complementar. Em seguida, deve apresentar os projetos parecidos que encontrar e oferecer a opção de cadastrar a própria ideia.';
+  } else {
+    intro.textContent = 'Encontrei ' + visible.length + ' projetos parecidos com o seu.';
+  }
+  document.querySelector('#similar-projects-choices').hidden = Boolean(typedIdea);
   title = rules ? 'Mapeamento de regras de negócio' : meetings ? 'Organização das decisões das reuniões' : typedIdea.slice(0, 120);
   description = typedIdea || defaultDescription;
   const echo = document.querySelector('#project-description-message');
@@ -138,7 +142,7 @@ function showStep(step, tools = '', firstMessage) {
   }
 
   if (step === 'results') resetChoices(resultActions);
-  if (returningToProjects) {
+  if (returningToProjects && !typedIdea) {
     document.querySelector('#similar-projects-intro').textContent = 'Trouxe de volta os projetos parecidos para você consultar.';
   }
   licenseActions.hidden = !offerLicenses;
