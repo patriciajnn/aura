@@ -373,6 +373,10 @@ p, ul { margin: 0; }
   .chat { --chat-inset: 12px; --chat-avatar-space: 20px; }
 }
 
+@media (max-width: 360px) {
+  #app-sidebar .sidebar-logo { height: 34px; }
+}
+
 .bubble .project-list {
   display: grid;
   gap: 8px;
