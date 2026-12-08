@@ -5,7 +5,7 @@
     #sidebar:target ~ .login-symbol { transform: none; }
     #sidebar:target ~ .login-name {
       animation: none;
-      transform: translateX(4px);
+      transform: translateX(18px);
     }
     @media (prefers-reduced-motion: no-preference) {
       .motion-logo { display: inline; }

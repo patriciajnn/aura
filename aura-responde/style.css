@@ -118,8 +118,8 @@
 * { box-sizing: border-box; }
 
 body {
-  --sidebar-rail: 76px;
-  --sidebar-expanded-width: 270px;
+  --sidebar-rail: var(--aura-sidebar-collapsed-width, 76px);
+  --sidebar-expanded-width: var(--aura-sidebar-expanded-width, 270px);
   --sidebar-width: var(--sidebar-rail);
   --sidebar-motion: 240ms cubic-bezier(.2, 0, 0, 1);
   --workspace-gutter: 32px;
@@ -406,8 +406,6 @@ p, ul { margin: 0; }
 }
 @media (max-width: 640px) {
   body {
-    --sidebar-rail: 56px;
-    --sidebar-expanded-width: max(228px, 42vw);
     --workspace-gutter: 12px;
   }
   .app-sidebar { --sidebar-padding: 6px; padding-block: 20px; }
@@ -422,7 +420,7 @@ p, ul { margin: 0; }
   .chat { --chat-inset: 12px; --chat-avatar-space: 20px; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 850px) {
   body:has(> .app-sidebar.is-expanded) { --sidebar-width: var(--sidebar-rail); }
   .app-sidebar {
     width: var(--sidebar-rail);

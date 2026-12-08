@@ -1,3 +1,11 @@
+:root {
+  --aura-sidebar-collapsed-width: 76px;
+  --aura-sidebar-expanded-width: 270px;
+}
+@media (max-width: 1450px) {
+  :root { --aura-sidebar-expanded-width: 248px; }
+}
+
 .sidebar-initializing body,
 .sidebar-initializing body > main,
 .sidebar-initializing :is(#app-sidebar, #dashboard-sidebar),

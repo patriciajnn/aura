@@ -49,6 +49,9 @@ body {
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
 }
+.report-content .kpis:has(.kpi .metric > .txt > br) {
+  --report-kpi-divider-height: 64px;
+}
 .report-content .kpis > .kpi:nth-child(n) {
   grid-column: auto;
   padding-inline: clamp(12px, 1.9cqi, 24px);
