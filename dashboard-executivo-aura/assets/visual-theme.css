@@ -17,7 +17,9 @@
   --report-field-border: #85929F;
   --report-select-border: #A7B2BE;
   --report-track: #EDF1F5;
-  --report-chart: #047857;
+  --report-chart: #08776A;
+  --report-vp-surface: #E8F5F2;
+  --report-sheet-header: #0E473B;
   --report-production-ink: #065F46;
   --report-production-fill: #E2F5EB;
   --report-development-ink: #334B65;
@@ -110,8 +112,7 @@ body {
 .vp-comparison-table :is(th, td),
 .vp-comparison-table > tbody.vp-open-group:not(:last-child) > :is(.vp-compare-row, .vp-inline-detail-row) > :is(th, td),
 .vp-workbench.directory-layout-study .vp-consumption > table > tbody > tr:not(:last-child) > td,
-#directory-sidesheet .directory-consumption-table > tbody > tr:not(:last-child) > td,
-.directory-sheet-header { border-color: var(--report-divider); }
+#directory-sidesheet .directory-consumption-table > tbody > tr:not(:last-child) > td { border-color: var(--report-divider); }
 .overview :is(#ferramentas, #director-consumption) .tools :is(thead, tbody) tr::after,
 .kpis .kpi:not(:first-child)::after { background: var(--report-divider); }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead > tr > th {
@@ -177,7 +178,6 @@ body {
 .report-heading h1 > .txt,
 .report-content :is(h2, h3),
 .report-content :is(h2, h3) > .txt,
-.directory-sheet-header h2,
 .kpis .value > .txt,
 .vp-comparison-table tbody .txt,
 .vp-comparison-table > tbody > .vp-compare-row .value > .txt,
@@ -214,7 +214,6 @@ body {
 
 .kpis .kpi .metric > .txt,
 #report-directory,
-.directory-sheet-context,
 .project-sheet-description,
 .dashboard-data-message,
 .recent .description,
@@ -245,25 +244,25 @@ body {
   color: var(--report-chart);
 }
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] .vp-action button:hover {
-  background: var(--report-production-fill);
+  background: var(--report-vp-surface);
 }
 .vp-comparison-table .vp-action button:focus-visible {
   outline: 2px solid var(--item-focus);
   outline-offset: 2px;
 }
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage {
-  --item-hover: #E1F0E8;
-  --item-selected: #D5EAE0;
-  --item-selected-hover: #CDE5D9;
-  --item-pressed: #C4DFD1;
-  background: #EBF6F0;
+  --item-hover: #DDF0EB;
+  --item-selected: #D1EAE4;
+  --item-selected-hover: #C9E5DE;
+  --item-pressed: #BFDED6;
+  background: var(--report-vp-surface);
 }
 .vp-comparison-table .vp-compare-row[aria-selected="true"] > th::before,
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before {
   background: var(--report-chart);
 }
 .vp-workbench.directory-layout-study .director .directory-trigger::after {
-  background: #D4E6DC;
+  background: #CFE5DF;
 }
 .table-sort-button:hover { background: var(--item-hover); }
 th > .table-sort-button:active { background: var(--item-pressed); }
@@ -324,6 +323,16 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .directory-sheet {
   color: var(--report-ink);
 }
+.directory-sheet-header {
+  background: var(--report-sheet-header);
+  border-color: #205B4E;
+  color: #F5FBF9;
+}
+.directory-sheet-header .directory-sheet-context { color: #C8E5DD; }
+.directory-sheet-header .directory-sheet-close { color: inherit; }
+.directory-sheet-header .directory-sheet-close:hover { background: #205B4E; }
+.directory-sheet-header .directory-sheet-close:active { background: #1A5347; }
+.directory-sheet .directory-sheet-header .directory-sheet-close:focus-visible { outline-color: #A7F3D0; }
 .directory-sheet-content { container: sheet-content / inline-size; }
 .directory-sheet .directory-sheet-metrics {
   --sheet-metric-padding: clamp(8px, 3cqi, 16px);
@@ -388,9 +397,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   color: var(--report-ink) !important;
   font-weight: 600 !important;
 }
-.directory-sheet .directory-sheet-close:hover,
 .directory-sheet .project-owner-teams:hover { background: var(--item-hover); }
-.directory-sheet .directory-sheet-close:active,
 .directory-sheet .project-owner-teams:active { background: var(--item-pressed); }
 .directory-sheet button:focus-visible { outline-color: var(--item-focus); }
 .directory-sheet .project-owner-teams { color: var(--item-focus); }
