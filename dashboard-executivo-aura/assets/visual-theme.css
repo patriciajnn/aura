@@ -13,6 +13,7 @@
   --report-canvas: #F6F9FC;
   --report-border: #DDE4EB;
   --report-divider: #E6EBF0;
+  --report-kpi-divider-height: 48px;
   --report-field-border: #85929F;
   --report-select-border: #A7B2BE;
   --report-track: #EDF1F5;
@@ -112,8 +113,7 @@ body {
 #directory-sidesheet .directory-consumption-table > tbody > tr:not(:last-child) > td,
 .directory-sheet-header { border-color: var(--report-divider); }
 .overview :is(#ferramentas, #director-consumption) .tools :is(thead, tbody) tr::after,
-.kpis .kpi:not(:first-child)::after,
-#directory-sidesheet .directory-sheet-metrics::after { background: var(--report-divider); }
+.kpis .kpi:not(:first-child)::after { background: var(--report-divider); }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead > tr > th {
   box-shadow: inset 0 -3px 0 var(--report-divider);
 }
@@ -331,19 +331,46 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   gap: 0;
 }
 .directory-sheet .directory-sheet-context { margin-bottom: 0; }
-#directory-sidesheet .directory-sheet-metrics::after,
-#directory-sidesheet .directory-sheet-metric:not(:nth-child(3n+1))::after,
 #project-sidesheet .project-financial-metrics > .directory-sheet-metric:not(:first-child)::after { display: none; }
 .directory-sheet .directory-sheet-metric {
   padding-inline: clamp(8px, 3cqi, 16px);
   background: transparent;
 }
-.directory-sheet .directory-sheet-metric:not(:nth-child(3n + 1)) {
+#project-sidesheet .directory-sheet-metric:not(:nth-child(3n + 1)) {
   border-inline-start: 1px solid var(--report-border);
 }
-.directory-sheet .directory-sheet-metric:nth-child(n + 4) {
+#project-sidesheet .directory-sheet-metric:nth-child(n + 4) {
   border-block-start: 1px solid var(--report-border);
 }
+#directory-sidesheet .directory-sheet-metrics {
+  --directory-metric-padding: clamp(8px, 3cqi, 16px);
+}
+#directory-sidesheet .directory-sheet-metric { padding-inline: var(--directory-metric-padding); }
+#directory-sidesheet .directory-sheet-metrics::before,
+#directory-sidesheet .directory-sheet-metrics::after {
+  position: absolute;
+  inset-inline: var(--directory-metric-padding);
+  height: 1px;
+  background: var(--report-divider);
+  pointer-events: none;
+}
+#directory-sidesheet .directory-sheet-metrics::after {
+  content: "";
+  inset-block-start: 50%;
+}
+#directory-sidesheet .directory-sheet-metric::after {
+  display: none;
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: var(--report-kpi-divider-height);
+  background: var(--report-divider);
+  pointer-events: none;
+}
+#directory-sidesheet .directory-sheet-metric:not(:nth-child(3n + 1))::after { display: block; }
 .directory-sheet .directory-sheet-metric dt {
   min-block-size: 32px;
 }
@@ -381,9 +408,16 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   #directory-sidesheet .directory-sheet-metrics,
   .project-sheet .project-financial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .directory-sheet .directory-sheet-metric:last-child { grid-column: 1 / -1; }
-  .directory-sheet .directory-sheet-metric:nth-child(n) { border-inline-start: 0; }
-  .directory-sheet .directory-sheet-metric:nth-child(even) { border-inline-start: 1px solid var(--report-border); }
-  .directory-sheet .directory-sheet-metric:nth-child(n + 3) { border-block-start: 1px solid var(--report-border); }
+  #project-sidesheet .directory-sheet-metric:nth-child(n) { border-inline-start: 0; }
+  #project-sidesheet .directory-sheet-metric:nth-child(even) { border-inline-start: 1px solid var(--report-border); }
+  #project-sidesheet .directory-sheet-metric:nth-child(n + 3) { border-block-start: 1px solid var(--report-border); }
+  #directory-sidesheet .directory-sheet-metrics::before {
+    content: "";
+    inset-block-start: calc(100% / 3);
+  }
+  #directory-sidesheet .directory-sheet-metrics::after { inset-block-start: calc(200% / 3); }
+  #directory-sidesheet .directory-sheet-metric:nth-child(n)::after { display: none; }
+  #directory-sidesheet .directory-sheet-metric:nth-child(even)::after { display: block; }
 }
 
 .vp-comparison-table > thead > tr > th:nth-child(n+2):nth-child(-n+5) .table-sort-button {

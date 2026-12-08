@@ -13,3 +13,33 @@
 #app-sidebar #sidebar-toggle:hover, #dashboard-sidebar #collapse:hover { background: #19453e; }
 #app-sidebar [aria-current="page"], #dashboard-sidebar .navitem.active { background: #24574e; }
 #app-sidebar :focus-visible, #dashboard-sidebar :focus-visible { outline-color: #a7f3d0; }
+
+#app-sidebar.is-expanded .app-nav-item[href$="#ferramentas"],
+body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  height: auto;
+  padding: 8px 4px 8px 12px;
+}
+#app-sidebar.is-expanded .app-nav-item[href$="#ferramentas"] > .sidebar-label,
+body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] > .txt {
+  position: static;
+  transform: none;
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+body:not(.collapsed) #dashboard-sidebar .navitem[href="#ferramentas"] > .rdicon {
+  position: static;
+  flex: none;
+}
+@media (max-width: 360px) {
+  #app-sidebar.is-expanded .app-nav-item[href$="#ferramentas"] {
+    gap: 6px;
+    padding-inline: 6px 2px;
+  }
+}
