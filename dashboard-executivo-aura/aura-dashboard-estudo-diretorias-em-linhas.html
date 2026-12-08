@@ -68,7 +68,8 @@ header,main{transition:margin-left 240ms cubic-bezier(.2,0,0,1)}
 
 /* Estudo novo: comparação reunida e detalhe separado. */
 .vp-workbench{margin-bottom:48px;background:#fff;border:1px solid #dce5e0;border-radius:12px;overflow:hidden}
-.vp-comparison-table-wrap{overflow-x:auto}
+/* Keep positioned table content inside the horizontal scroll area. */
+.vp-comparison-table-wrap{position:relative;overflow-x:auto}
 .vp-comparison-table{table-layout:fixed;width:100%;min-width:870px;border-collapse:collapse}
 .vp-comparison-table .vp-name-col{width:auto}.vp-comparison-table .vp-metric-col{width:176px}.vp-comparison-table .vp-toggle-col{width:56px}
 .vp-comparison-table>thead{background:#fff}
@@ -1672,7 +1673,7 @@ function prepareStickyTableHeaders(){
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro&amp;ui=8"></iframe>
+    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro&amp;ui=9"></iframe>
   </section>
 </div>
 </dialog>
