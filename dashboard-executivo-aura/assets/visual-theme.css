@@ -449,3 +449,72 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > :is(thead, tbody, tfoot) > tr > :nth-child(2) {
   padding-inline: 12px;
 }
+
+.report-mobile-filters,
+.report-filter-results { display: none; }
+
+@media (max-width: 640px) {
+  .report-toolbar:has(> .report-mobile-filters:not([hidden])) {
+    align-items: stretch;
+    gap: 12px;
+  }
+  .report-mobile-filters:not([hidden]) {
+    display: grid;
+    justify-items: start;
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  .report-filter-toggle,
+  .report-filter-results {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--report-select-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--report-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .report-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .report-filter-toggle[aria-expanded="true"] {
+    border-color: var(--report-vp-accent);
+    background: var(--report-vp-surface);
+  }
+  .report-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .report-active-filters:empty { display: none; }
+  .report-active-filters li {
+    max-width: 100%;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--item-selected);
+    color: var(--report-ink);
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  body #dashboard-filters[data-mobile-filters] {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--report-border);
+    border-radius: 12px;
+    background: #fff;
+  }
+  body #dashboard-filters[data-mobile-filters="closed"] { display: none; }
+  #dashboard-filters :is(.area-combo-control, .period-trigger) { min-height: 44px; }
+  #dashboard-filters .report-filter-results:not([hidden]) { display: block; }
+}
