@@ -13,7 +13,8 @@
   --report-canvas: #F6F9FC;
   --report-border: #DDE4EB;
   --report-divider: #E6EBF0;
-  --report-field-border: #828F9D;
+  --report-field-border: #85929F;
+  --report-select-border: #A7B2BE;
   --report-track: #EDF1F5;
   --report-chart: #047857;
   --report-production-ink: #065F46;
@@ -117,8 +118,11 @@ body {
 .period-menu {
   --color-forms-border-default: var(--report-field-border);
   --color-forms-border-filled: var(--report-field-border);
-  --color-forms-border-hovered: var(--item-focus);
+  --color-forms-border-hovered: var(--report-field-border);
   --color-forms-border-focused: var(--item-focus);
+}
+.filter-fields :is(button[role="combobox"], .period-trigger, .area-combo-control) {
+  --color-forms-border-filled: var(--report-select-border);
 }
 .filter-fields > :is(input, select),
 :is(#custom-period, .period-draft) input { border-color: var(--report-field-border); }
