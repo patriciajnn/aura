@@ -81,6 +81,7 @@
       if (restoreFocus) mobileToggle.focus({preventScroll: true});
     }
     updateScrollHint();
+    document.dispatchEvent(new Event('aura:mobile-menu-change'));
   }
 
   const initialExpansion = !compact && !mobile.matches && (opensAfterSignIn || savedExpansion());
@@ -131,24 +132,58 @@
     });
     mobileToggle.addEventListener('click', () => setMobileMenu(true));
     backdrop.addEventListener('click', () => setMobileMenu(false));
-    const previewNotice = document.getElementById('sidebar-preview-notice');
-    sidebar.addEventListener('click', event => {
-      const item = event.target.closest('nav :is(a, button), a[href^="#"]');
-      if (!item) return;
+    const tooltip = document.getElementById('sidebar-coming-soon');
+    let describedItem;
 
-      setMobileMenu(false);
-      if (item.hasAttribute('data-preview-only')) previewNotice.showModal();
-    }, {capture: true});
-    previewNotice.addEventListener('click', event => {
-      if (event.target !== previewNotice) return;
-      const {left, right, top, bottom} = previewNotice.getBoundingClientRect();
-      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-        previewNotice.close();
-      }
+    function hideTooltip() {
+      if (describedItem) tooltip.hidePopover();
+      describedItem = undefined;
+    }
+
+    function showTooltip(item) {
+      if (describedItem === item) return;
+      describedItem = item;
+      tooltip.showPopover();
+      const itemBounds = item.getBoundingClientRect();
+      const tooltipBounds = tooltip.getBoundingClientRect();
+      const left = mobile.matches ? itemBounds.left + 12 : itemBounds.right + 8;
+      const top = mobile.matches ? itemBounds.bottom : itemBounds.top + (itemBounds.height - tooltipBounds.height) / 2;
+      tooltip.style.left = Math.max(8, Math.min(left, innerWidth - tooltipBounds.width - 8)) + 'px';
+      tooltip.style.top = Math.max(8, Math.min(top, innerHeight - tooltipBounds.height - 8)) + 'px';
+    }
+
+    for (const item of navigation.querySelectorAll('[aria-disabled="true"]')) {
+      item.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') showTooltip(item);
+      });
+      item.addEventListener('pointerleave', () => {
+        if (!item.matches(':focus-visible')) hideTooltip();
+      });
+      item.addEventListener('focus', () => {
+        if (item.matches(':focus-visible')) showTooltip(item);
+      });
+      item.addEventListener('blur', hideTooltip);
+      item.addEventListener('click', () => showTooltip(item));
+    }
+    document.addEventListener('pointerdown', event => {
+      if (describedItem && !describedItem.contains(event.target)) hideTooltip();
     });
+    document.addEventListener('aura:mobile-menu-change', hideTooltip);
+    sidebar.addEventListener('scroll', hideTooltip, {capture: true, passive: true});
+    window.addEventListener('resize', hideTooltip);
+    sidebar.addEventListener('click', event => {
+      const item = event.target.closest('nav a, a[href^="#"]');
+      if (!item) return;
+      setMobileMenu(false);
+    }, {capture: true});
 
     document.addEventListener('keydown', event => {
       if (event.defaultPrevented) return;
+      if (event.key === 'Escape' && describedItem) {
+        event.preventDefault();
+        hideTooltip();
+        return;
+      }
       if (root.classList.contains('mobile-navigation-open')) {
         if (event.key === 'Escape' && !sidebar.querySelector(':popover-open')) {
           event.preventDefault();

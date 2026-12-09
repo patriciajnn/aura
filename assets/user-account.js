@@ -7,16 +7,17 @@
   const mobile = matchMedia('(max-width: 640px)');
 
   function moveNotifications() {
-    const destination = mobile.matches && !document.body.classList.contains('report-chat-compact')
-      ? mobileBar : sidebarFooter;
-    if (notificationArea.parentElement === destination) return;
+    const inMobileHeader = mobile.matches && !document.body.classList.contains('report-chat-compact')
+      && !document.documentElement.classList.contains('mobile-navigation-open');
+    const destination = inMobileHeader ? mobileBar : sidebarFooter;
+    if (destination.lastElementChild === notificationArea) return;
     if (notifications.matches(':popover-open')) notifications.hidePopover();
-    if (destination === mobileBar) destination.append(notificationArea);
-    else destination.prepend(notificationArea);
+    destination.append(notificationArea);
   }
 
   moveNotifications();
   mobile.addEventListener('change', moveNotifications);
+  document.addEventListener('aura:mobile-menu-change', moveNotifications);
   mobileBar.querySelector('.mobile-menu-toggle').addEventListener('click', () => {
     if (notifications.matches(':popover-open')) notifications.hidePopover();
   });

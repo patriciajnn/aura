@@ -392,6 +392,9 @@ p, ul { margin: 0; }
 }
 .report-chat-compact .history { padding-block: 16px calc(16px + var(--simulation-scroll-space, 0px)); }
 .report-chat-compact .input-row input { font-size: 16px; }
+@media (width > 640px) {
+  .report-chat-compact .chat { --chat-inset: max(24px, calc((100% - 680px) / 2)); }
+}
 
 @media (min-width: 1151px) {
   .chat { --chat-inset: 24px; }
