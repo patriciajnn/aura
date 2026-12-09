@@ -41,13 +41,21 @@ body {
   color: var(--report-ink);
 }
 
-.report-content { container: report / inline-size; }
+.report-content {
+  --report-card-gap: 20px;
+  container: report / inline-size;
+}
+@media (max-width: 850px) {
+  .report-content { --report-card-gap: 16px; }
+}
+.report-content .overview { gap: var(--report-card-gap); }
 @media (min-width: 850px) {
   /* Match the Projects title, which is centered on the filter controls. */
   #report-consumption-title { min-block-size: var(--sizing-medium); }
 }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
+  margin-block-end: var(--report-card-gap);
 }
 .report-content .kpis:has(.kpi .metric > .txt > br) {
   --report-kpi-divider-height: 64px;
