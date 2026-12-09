@@ -325,10 +325,26 @@ th[aria-sort] .table-sort-indicator,
 }
 
 :is(#project-table-viewport, .vp-comparison-table-wrap, .sticky-table-context) table[data-scroll-headings] > thead .table-sort-button > .txt {
-  flex: 0 0 auto;
+  flex: var(--report-scroll-heading-flex, 0 0 auto);
   white-space: var(--report-scroll-heading-space, nowrap);
 }
 table[data-scroll-headings] > thead .txt br { display: none; }
+@media (width > 640px) {
+  .vp-comparison-table {
+    --report-scroll-heading-flex: 0 1 auto;
+    --report-scroll-heading-space: normal;
+  }
+  .vp-comparison-table > thead .table-sort-button > .txt {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+  .vp-comparison-table > thead > tr > th:nth-child(n+2):nth-child(-n+5) {
+    padding-inline-start: 8px !important;
+  }
+  .vp-comparison-table > thead > tr > th:nth-child(n+2):nth-child(-n+5) .table-sort-button {
+    padding-inline-start: 0;
+  }
+}
 .vp-comparison-table-wrap > .vp-comparison-table[data-scroll-headings] {
   min-width: 1040px;
   --vp-registered-width: 172px;
