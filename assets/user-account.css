@@ -115,10 +115,10 @@
 :is(#app-sidebar, #dashboard-sidebar) > nav { scrollbar-color: #789a91 transparent; }
 
 [data-sidebar-scroll-above] {
-  --sidebar-scroll-shadow-above: inset 0 1px rgb(167 243 208 / 28%), inset 0 13px 10px -10px rgb(0 12 10 / 75%);
+  --sidebar-scroll-shadow-above: inset 0 13px 10px -10px rgb(0 12 10 / 75%);
 }
 [data-sidebar-scroll-below] {
-  --sidebar-scroll-shadow-below: inset 0 -1px rgb(167 243 208 / 28%), inset 0 -13px 10px -10px rgb(0 12 10 / 75%);
+  --sidebar-scroll-shadow-below: inset 0 -13px 10px -10px rgb(0 12 10 / 75%);
 }
 :is([data-sidebar-scroll-above], [data-sidebar-scroll-below]) {
   box-shadow: var(--sidebar-scroll-shadow-above, inset 0 0 transparent),

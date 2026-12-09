@@ -514,7 +514,6 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 
 
-.vp-workbench.directory-layout-study .vp-consumption { padding-inline: var(--table-side-padding); }
 .vp-workbench.directory-layout-study .vp-consumption > table { min-width: var(--vp-cost-table-min); }
 #directory-sidesheet .directory-consumption-table { min-width: 304px; }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead th:first-child { width: 43%; }
@@ -599,6 +598,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 
 @media (max-width: 640px) {
+  .vp-workbench.directory-layout-study { --vp-detail-padding: 16px; }
   .vp-workbench:has(> .vp-comparison-table-wrap) { position: relative; }
   .vp-workbench[data-vp-can-scroll-right]::after {
     content: "";
@@ -633,7 +633,6 @@ table[data-scroll-headings] > thead .txt br { display: none; }
     box-shadow: inset -1px 0 var(--report-divider), inset 0 -1px var(--report-divider);
   }
 
-  .vp-workbench.directory-layout-study .director .directory-study-list { margin-inline-start: 0; }
   .vp-workbench.directory-layout-study .director .directory-trigger {
     --directory-row-background: var(--report-vp-surface);
     padding-block: 0;
@@ -644,16 +643,25 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   .vp-workbench.directory-layout-study .director .directory-trigger:active { --directory-row-background: var(--item-pressed); }
   .vp-workbench.directory-layout-study .director .directory-info {
     position: sticky;
-    inset-inline-start: 0;
+    inset-inline-start: var(--vp-detail-padding);
     z-index: 1;
     align-self: stretch;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-inline-start: var(--table-side-padding);
+    padding-inline-start: 0;
     background: var(--directory-row-background);
     box-shadow: inset -1px 0 var(--report-divider), inset 0 -1px var(--report-vp-divider);
     text-align: start;
+  }
+  .vp-workbench.directory-layout-study .director .directory-info::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 100%;
+    width: var(--vp-detail-padding);
+    background: var(--report-vp-surface);
+    pointer-events: none;
   }
   .vp-workbench.directory-layout-study .director .directory-info > .txt {
     white-space: normal;

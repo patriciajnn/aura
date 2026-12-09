@@ -223,7 +223,7 @@ body{--item-hover:#edf2f7;--item-pressed:#dbe7f5;--item-selected:#e5edf7;--item-
 .vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]>th,.vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]>td{background:var(--item-selected)}
 .vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:hover>th,.vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:hover>td{background:var(--item-selected-hover)}
 .vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:active>th,.vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:active>td{background:var(--item-pressed)}
-</style><link rel="stylesheet" href="../assets/user-account.css?sidebar=8"><script src="../assets/user-account.js?notificacoes=3" defer></script><style id="directory-rows-study">
+</style><link rel="stylesheet" href="../assets/user-account.css?sidebar=9"><script src="../assets/user-account.js?notificacoes=3" defer></script><style id="directory-rows-study">
 /* Separate study: one directory per row, sharing the VP indicators. */
 .vp-workbench.directory-layout-study{
  container:director-study / inline-size;
@@ -288,18 +288,18 @@ body>aside{transition:width var(--sidebar-motion),padding-left var(--sidebar-mot
 @media(prefers-reduced-motion:reduce){body>aside{transition:none}}
 </style><style id="directory-hierarchy-study">
 /* Place directory indicators directly under their corresponding VP columns. */
-.vp-workbench.directory-layout-study{--directory-hit-inset:calc(var(--table-side-padding) - 8px)}
+.vp-workbench.directory-layout-study{--directory-hit-inset:calc(var(--table-side-padding) - 8px);--vp-detail-padding:24px}
 .directory-layout-study .vp-comparison-table{
  --vp-metric-tracks:var(--vp-registered-width) var(--vp-production-width) var(--vp-agents-width) var(--vp-cost-width);
- --directory-name-track-min:calc(var(--directory-name-min) + var(--vp-value-padding) + var(--table-side-padding) - var(--directory-hit-inset));
- --directory-columns:minmax(var(--directory-name-track-min),1fr) var(--vp-metric-tracks) calc(var(--vp-action-width) - var(--directory-hit-inset));
+ --directory-name-track-min:calc(var(--directory-name-min) + var(--vp-value-padding) + var(--table-side-padding) - var(--vp-detail-padding));
+ --directory-columns:minmax(var(--directory-name-track-min),1fr) var(--vp-metric-tracks) calc(var(--vp-action-width) - var(--vp-detail-padding));
 }
-.vp-workbench.directory-layout-study .vpbody{grid-template-columns:1fr;gap:24px;padding:8px 0 16px;background:transparent}
+.vp-workbench.directory-layout-study .vpbody{grid-template-columns:1fr;gap:24px;padding:var(--vp-detail-padding);background:transparent}
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage{background:#f0f5fb}
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage::before{z-index:2}
 .vp-workbench.directory-layout-study .director::before{display:none}
 .vp-workbench.directory-layout-study .directory-study-scroll{overflow:visible}
-.vp-workbench.directory-layout-study .director .directory-study-list{min-width:0;gap:0;grid-auto-rows:minmax(48px,auto);margin:0 var(--directory-hit-inset)}
+.vp-workbench.directory-layout-study .director .directory-study-list{min-width:0;gap:0;grid-auto-rows:minmax(48px,auto);margin:0}
 .vp-workbench.directory-layout-study .director .directory-trigger{position:relative;background:transparent;border:0;border-bottom:1px solid transparent;border-bottom-color:transparent!important;border-radius:0;min-height:48px;padding:8px 0}
 .vp-workbench.directory-layout-study .director .directory-trigger:not(:last-child)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#cbd7e4;pointer-events:none}
 .vp-workbench.directory-layout-study .director .directory-trigger:last-child{border-bottom:0}
@@ -312,7 +312,7 @@ body>aside{transition:width var(--sidebar-motion),padding-left var(--sidebar-mot
 .vp-workbench.directory-layout-study .director .directory-info>.txt::before{content:"Dir. "}
 .vp-workbench.directory-layout-study .directory-study-stat,.vp-workbench.directory-layout-study .director .dirlink{transform:none}
 .vp-workbench.directory-layout-study .director .dirlink{justify-content:flex-end;padding-right:calc(var(--table-side-padding) - var(--directory-hit-inset) + 4px)}
-.vp-workbench.directory-layout-study .vp-consumption{position:relative;padding:0 16px 0 19px}
+.vp-workbench.directory-layout-study .vp-consumption{position:relative;padding:0}
 .vp-workbench.directory-layout-study .vp-consumption::before{display:none}
 .vp-workbench.directory-layout-study .vp-consumption>table{width:max(var(--vp-cost-table-min),calc(100% / 3))}
 #directory-sidesheet .directory-consumption-table{width:100%}
@@ -352,9 +352,9 @@ body .recent table>tbody>tr>td.project-row-action>.rdicon{position:absolute;righ
 /* 1090 px fits the cost table, directory name, indicators and gutters. */
 @container director-study (min-width:1090px){
  .directory-layout-study .vp-comparison-table{--directory-name-min:160px}
- .vp-workbench.directory-layout-study .vpbody{grid-template-columns:minmax(calc(var(--vp-cost-table-min) + var(--table-side-padding)),min(calc(26% + 32px),calc(100% - 824px))) minmax(0,1fr);column-gap:calc(24px - var(--directory-hit-inset));align-items:start;padding-top:16px;padding-bottom:16px}
+ .vp-workbench.directory-layout-study .vpbody{grid-template-columns:minmax(var(--vp-cost-table-min),min(26%,calc(100% - 824px))) minmax(0,1fr);align-items:start}
  .vp-workbench.directory-layout-study .vpbody>.director{grid-column:2;grid-row:1}
- .vp-workbench.directory-layout-study .vpbody>.vp-consumption{grid-column:1;grid-row:1;padding-right:0}
+ .vp-workbench.directory-layout-study .vpbody>.vp-consumption{grid-column:1;grid-row:1}
  .vp-workbench.directory-layout-study .vp-consumption>table{width:100%}
 }
 </style><style id="project-horizontal-scroll">
@@ -523,7 +523,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=12"><link rel="stylesheet" href="assets/visual-theme.css?paleta=48"><link rel="stylesheet" href="assets/report-chat.css?ui=7"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=12"><link rel="stylesheet" href="assets/visual-theme.css?paleta=49"><link rel="stylesheet" href="assets/report-chat.css?ui=7"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
