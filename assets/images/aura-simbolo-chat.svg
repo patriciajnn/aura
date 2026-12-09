@@ -1,18 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none">
+  <title>Símbolo da Aura para o chat</title>
   <defs>
-    <radialGradient id="chat-orb" cx="35%" cy="30%" r="70%">
-      <stop offset="0" stop-color="#6EE7B7"/>
-      <stop offset=".48" stop-color="#10B981"/>
-      <stop offset="1" stop-color="#065F46"/>
+    <radialGradient id="orb" cx="32%" cy="27%" r="75%">
+      <stop stop-color="#A7F3D0"/>
+      <stop offset=".46" stop-color="#34D399"/>
+      <stop offset=".79" stop-color="#159A77"/>
+      <stop offset="1" stop-color="#087562"/>
     </radialGradient>
+    <linearGradient id="halo" x1="10.5" x2="18.5" y1="10" y2="10" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34D399" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#28B899" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#087F65" stop-opacity=".72"/>
+    </linearGradient>
   </defs>
-  <circle cx="9" cy="10" r="6.8" fill="url(#chat-orb)"/>
-  <path d="M10.4 1.2C15.4 1.8 19 5.5 19 10S15.4 18.2 10.4 18.8
-           C14.7 17.6 17.5 14.1 17.5 10S14.7 2.4 10.4 1.2Z" fill="#087F65"/>
-  <path d="M7.5 11.85 11.7 10.95 10.8 7" stroke="#A7F3D0" stroke-width=".75" stroke-opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#F0FDF4">
-    <circle cx="7.5" cy="11.85" r="1"/>
-    <circle cx="11.7" cy="10.95" r=".92"/>
-    <circle cx="10.8" cy="7" r="1.14"/>
+  <path d="M10 1.65A8.35 8.35 0 0 1 10 18.35" stroke="url(#halo)" stroke-width=".85" stroke-linecap="round"/>
+  <circle cx="9.6" cy="10" r="6.6" fill="url(#orb)" stroke="#A7F3D0" stroke-opacity=".5" stroke-width=".45"/>
+  <path d="m6.55 11.9 5.3-4.65-.55 4.7" stroke="#E5FFF4" stroke-width=".55" stroke-opacity=".68" stroke-linejoin="round"/>
+  <g fill="#F0FFF8">
+    <circle cx="6.55" cy="11.9" r=".62"/>
+    <circle cx="11.85" cy="7.25" r=".76"/>
+    <circle cx="11.3" cy="11.95" r=".65"/>
   </g>
 </svg>
