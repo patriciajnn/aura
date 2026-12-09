@@ -232,8 +232,7 @@
       return;
     }
     if (!list.children.length) {
-      form.hidden = true;
-      openFlow('registration', {forRelease: true});
+      openFlow('registration', {forRelease: true, keepCurrentHistory: false});
       return;
     }
     if (!returning) {
@@ -372,8 +371,7 @@
       projects.get(projectCode).inReview = !approved;
     };
     setOutcome(el('eval-status'), el('eval-message'), false);
-    const archived = archiveChatMessage(confirmation, el('welcome'), null);
-    archived.classList.add('reply');
+    const archived = archiveChatMessage(confirmation.closest('.reply'), el('welcome'), null);
     const alternate = archived.querySelector('button');
     alternate.disabled = false;
     alternate.addEventListener('click', () => {
