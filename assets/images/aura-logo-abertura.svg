@@ -2,7 +2,7 @@
   <style>
     .login-halo, .login-orb { transform-origin: 70px 70px; }
     .motion-logo { display: none; }
-    #sidebar:target ~ .login-symbol { transform: none; }
+    :is(#sidebar, #orbe):target ~ .login-symbol { transform: none; }
     #sidebar:target ~ .login-name {
       animation: none;
       transform: translateX(18px);
@@ -56,6 +56,7 @@
     </clipPath>
   </defs>
   <view id="sidebar" viewBox="0 0 420 140"/>
+  <view id="orbe" viewBox="0 0 140 140"/>
   <g class="login-symbol" transform="translate(70 70) scale(.92) translate(-70 -70)">
     <g class="login-halo" clip-path="url(#halo-outside-orb)">
       <circle cx="70" cy="70" r="66" fill="url(#atmosphere)"/>

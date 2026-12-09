@@ -140,21 +140,28 @@
       describedItem = undefined;
     }
 
-    function showTooltip(item) {
-      if (describedItem === item) return;
+    function showTooltip(item, pointer) {
+      if (!describedItem) tooltip.showPopover();
       describedItem = item;
-      tooltip.showPopover();
       const itemBounds = item.getBoundingClientRect();
       const tooltipBounds = tooltip.getBoundingClientRect();
-      const left = mobile.matches ? itemBounds.left + 12 : itemBounds.right + 8;
-      const top = mobile.matches ? itemBounds.bottom : itemBounds.top + (itemBounds.height - tooltipBounds.height) / 2;
+      const gap = 8;
+      const anchorX = pointer?.clientX ?? itemBounds.left + itemBounds.width / 2;
+      const anchorTop = pointer?.clientY ?? itemBounds.top;
+      const anchorBottom = pointer?.clientY ?? itemBounds.bottom;
+      const left = anchorX - tooltipBounds.width / 2;
+      const above = anchorTop - tooltipBounds.height - gap;
+      const top = above >= gap ? above : anchorBottom + gap;
       tooltip.style.left = Math.max(8, Math.min(left, innerWidth - tooltipBounds.width - 8)) + 'px';
       tooltip.style.top = Math.max(8, Math.min(top, innerHeight - tooltipBounds.height - 8)) + 'px';
     }
 
     for (const item of navigation.querySelectorAll('[aria-disabled="true"]')) {
       item.addEventListener('pointerenter', event => {
-        if (event.pointerType !== 'touch') showTooltip(item);
+        if (event.pointerType !== 'touch') showTooltip(item, event);
+      });
+      item.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'touch' && describedItem === item) showTooltip(item, event);
       });
       item.addEventListener('pointerleave', () => {
         if (!item.matches(':focus-visible')) hideTooltip();
@@ -163,7 +170,7 @@
         if (item.matches(':focus-visible')) showTooltip(item);
       });
       item.addEventListener('blur', hideTooltip);
-      item.addEventListener('click', () => showTooltip(item));
+      item.addEventListener('click', event => showTooltip(item, event.detail ? event : undefined));
     }
     document.addEventListener('pointerdown', event => {
       if (describedItem && !describedItem.contains(event.target)) hideTooltip();
