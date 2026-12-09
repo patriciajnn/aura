@@ -140,6 +140,9 @@ body:not(.collapsed) #dashboard-sidebar .navitem[data-tools-nav] > .rdicon {
     z-index: 1100;
     background: rgb(11 17 22 / 36%);
   }
+  .mobile-nav-ready :is(#app-sidebar, #dashboard-sidebar) > :is(.app-brand, .brand) {
+    height: 44px;
+  }
   .mobile-nav-ready :is(#sidebar-toggle, #collapse) > svg:not(.mobile-menu-close-icon) { display: none; }
   .mobile-nav-ready :is(#sidebar-toggle, #collapse) > .mobile-menu-close-icon { display: block; }
   .mobile-nav-ready :is(#app-sidebar, #dashboard-sidebar) :is(#sidebar-toggle, #collapse) {

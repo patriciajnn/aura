@@ -303,9 +303,9 @@ button:disabled { opacity: 1; }
 .avatar {
   position: absolute;
   inset-inline-start: calc(-1 * var(--chat-avatar-space));
-  inset-block-start: 4px;
-  width: 18px;
-  height: 18px;
+  inset-block-start: 3px;
+  width: 20px;
+  height: 20px;
   background: url("../assets/images/aura-simbolo-chat.svg?marca=8") center / contain no-repeat;
 }
 .bubble { background: #EDF7F3; border-radius: 4px 13px 13px; padding: 10px 13px; line-height: var(--aura-leading-body); }
@@ -385,7 +385,7 @@ p, ul { margin: 0; }
 .report-chat-compact .shell { flex: 1; min-height: 0; padding: 0; }
 .report-chat-compact .chat {
   --chat-inset: 12px;
-  --chat-avatar-space: 20px;
+  --chat-avatar-space: 22px;
   width: 100%;
   border: 0;
   border-radius: 0;
@@ -409,7 +409,7 @@ p, ul { margin: 0; }
   }
   .app-brand { margin-block-end: 26px; }
   .shell { padding-block-end: 8px; }
-  .chat { --chat-inset: 12px; --chat-avatar-space: 20px; }
+  .chat { --chat-inset: 12px; --chat-avatar-space: 22px; }
 }
 
 @media (max-width: 850px) {

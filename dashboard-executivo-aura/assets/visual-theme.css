@@ -477,6 +477,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   .report-content .overview > .chart-panel > .chartbody {
     padding: 16px;
   }
+  #ferramentas .tools tr > :nth-child(n + 2) { text-align: right; }
   .report-filter-toggle,
   .report-filter-results {
     min-height: 44px;
