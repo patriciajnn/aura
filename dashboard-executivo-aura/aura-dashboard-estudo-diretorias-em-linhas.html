@@ -994,6 +994,7 @@ const allocateDashboardTotal=(total,shares)=>{
    <div class="directory-sheet-metric"><dt>Retorno<br> do projeto</dt><dd id="project-sheet-return"></dd></div>
   </dl></div>
   <dl class="project-sheet-fields" id="project-sheet-fields">
+   <div><dt>Código do projeto:</dt><dd id="project-sheet-code"></dd></div>
    <div><dt>Descrição:</dt><dd id="project-sheet-description"></dd></div>
    <div><dt>Gerência:</dt><dd id="project-sheet-management"></dd></div>
    <div><dt>Responsável de negócio:</dt><dd class="project-owner-contact"><span id="project-sheet-owner" class="project-owner-tooltip-anchor"><span id="project-owner-teams-tooltip" role="tooltip"></span></span></dd></div>
@@ -1029,6 +1030,7 @@ const allocateDashboardTotal=(total,shares)=>{
   const cells=projectCells.get(row);
   const projectName=cells[0].querySelector('.txt').textContent.trim();
   setText('project-sheet-title',projectName);
+  setText('project-sheet-code',cells[0].querySelector('.project-code')?.textContent.trim()||'—');
   document.getElementById('project-alert-details').dispatchEvent(new CustomEvent('project-alerts-open',{detail:projectName}));
   const vp=cells[1].textContent.trim(),directory=cells[2].textContent.trim();
   const context=vp?[formatReportVp(vp)]:[];
