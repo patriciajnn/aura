@@ -1,7 +1,6 @@
 (() => {
   const notifications = document.querySelector('.sidebar-notification-panel');
   const notificationTrigger = document.querySelector('.sidebar-notifications');
-  const conversation = notifications.querySelector('.sidebar-notification-conversation');
 
   function positionNotifications() {
     const anchor = notificationTrigger.getBoundingClientRect();
@@ -17,14 +16,9 @@
   notifications.addEventListener('beforetoggle', event => {
     if (event.newState !== 'open') return;
     positionNotifications();
-    if (conversation) conversation.hidden = !document.querySelector('#license-update:not([hidden])');
   });
   window.addEventListener('resize', () => {
     if (notifications.matches(':popover-open')) positionNotifications();
-  });
-  conversation?.addEventListener('click', () => {
-    notifications.hidePopover();
-    document.querySelector('.mobile-menu-toggle[aria-expanded="true"]')?.click();
   });
 
   const account = document.querySelector('.user-account');

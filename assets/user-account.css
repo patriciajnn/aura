@@ -172,14 +172,14 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
 }
 .sidebar-notifications:is(:hover, :active, :has(+ :popover-open)) { background: #19453e; }
 .sidebar-notification-panel {
-  --notification-width: 352px;
+  --notification-width: 240px;
   position: fixed;
   inset: var(--notification-top, auto) auto var(--notification-bottom, 8px)
     clamp(8px, var(--notification-anchor-left, 8px), calc(100% - var(--notification-width) - 8px));
   width: min(var(--notification-width), calc(100% - 16px));
   max-height: var(--notification-available-height, calc(100dvh - 16px));
   margin: 0;
-  padding: 16px;
+  padding: 4px;
   box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -191,34 +191,11 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
   line-height: 20px;
   box-shadow: 0 4px 16px #0a2f2a26;
 }
-.sidebar-notification-panel :is(h2, h3, p) { margin: 0; }
-.sidebar-notification-panel h2 { font-size: 16px; line-height: 24px; font-weight: 600; }
-.sidebar-notification-panel h3 { font-size: 14px; line-height: 20px; font-weight: 600; }
-.sidebar-notification-panel .sidebar-notification-meta {
-  margin-top: 4px;
-  color: #575757;
-  font-size: 12px;
-  line-height: 16px;
-}
-.sidebar-notification-list {
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.sidebar-notification-list li + li {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #e4e7e5;
-}
-.sidebar-notification-list .sidebar-notification-description { margin-top: 4px; }
-.sidebar-notification-conversation:not([hidden]) { display: inline-block; margin-top: 12px; }
-.sidebar-notification-panel a { color: #245680; text-underline-offset: 3px; }
-
-.login-preview-link {
+.sidebar-login-link {
   display: block;
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid #dce5e0;
-  font-size: 12px;
-  line-height: 16px;
+  padding: 12px;
+  border-radius: 4px;
+  color: #245680;
+  text-underline-offset: 3px;
 }
+.sidebar-login-link:hover { background: #f4f7f6; }
