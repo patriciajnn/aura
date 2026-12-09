@@ -90,8 +90,8 @@ h1, h2, p { margin: 0; }
   display: grid;
   gap: 12px;
   font-size: 14px;
-  padding: 20px 0 0;
-  margin: 28px 0 0;
+  padding: 24px 0 0;
+  margin: 24px 0 0;
   border-top: 1px solid rgb(167 243 208 / 25%);
   list-style: none;
 }
