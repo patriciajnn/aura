@@ -109,6 +109,20 @@
   margin-inline: -6px;
   padding-inline: 6px;
   scrollbar-width: thin;
+  overscroll-behavior-y: contain;
+}
+.mobile-navigation-open :is(#app-sidebar, #dashboard-sidebar),
+:is(#app-sidebar, #dashboard-sidebar) > nav { scrollbar-color: #789a91 transparent; }
+
+[data-sidebar-scroll-above] {
+  --sidebar-scroll-shadow-above: inset 0 1px rgb(167 243 208 / 28%), inset 0 13px 10px -10px rgb(0 12 10 / 75%);
+}
+[data-sidebar-scroll-below] {
+  --sidebar-scroll-shadow-below: inset 0 -1px rgb(167 243 208 / 28%), inset 0 -13px 10px -10px rgb(0 12 10 / 75%);
+}
+:is([data-sidebar-scroll-above], [data-sidebar-scroll-below]) {
+  box-shadow: var(--sidebar-scroll-shadow-above, inset 0 0 transparent),
+    var(--sidebar-scroll-shadow-below, inset 0 0 transparent);
 }
 .sidebar-account-footer {
   flex: none;
@@ -248,6 +262,11 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
   text-underline-offset: 3px;
 }
 .sidebar-login-link:hover { background: #f4f7f6; }
+.sidebar-login-note {
+  margin-inline-start: 4px;
+  color: #575757;
+  font-size: 12px;
+}
 
 @media (max-width: 640px) {
   .mobile-menu-bar:has(> .sidebar-notifications-area) { column-gap: 8px; }

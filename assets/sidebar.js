@@ -9,10 +9,18 @@
   const mobile = matchMedia('(max-width: 640px)');
   const mobileToggle = document.querySelector('.mobile-menu-toggle');
   const backdrop = document.querySelector('.mobile-menu-backdrop');
+  let navigation;
   let toggle;
   let background = [];
 
   if (!compact) root.classList.add('mobile-nav-ready');
+
+  function updateScrollHint() {
+    const area = mobile.matches ? sidebar : navigation;
+    const top = area.scrollTop;
+    area.toggleAttribute('data-sidebar-scroll-above', top > 1);
+    area.toggleAttribute('data-sidebar-scroll-below', area.scrollHeight - area.clientHeight - top > 1);
+  }
 
   function savedExpansion() {
     try {
@@ -72,6 +80,7 @@
       background = [];
       if (restoreFocus) mobileToggle.focus({preventScroll: true});
     }
+    updateScrollHint();
   }
 
   const initialExpansion = !compact && !mobile.matches && (opensAfterSignIn || savedExpansion());
@@ -102,9 +111,23 @@
 
     if (compact) return;
 
+    navigation = sidebar.querySelector('nav');
+    for (const area of [sidebar, navigation]) {
+      area.addEventListener('scroll', updateScrollHint, {passive: true});
+    }
+    const resizeObserver = new ResizeObserver(updateScrollHint);
+    for (const item of [sidebar, navigation, ...navigation.children, sidebar.querySelector('.sidebar-account-footer')]) {
+      resizeObserver.observe(item);
+    }
+    updateScrollHint();
+
     mobile.addEventListener('change', () => {
       setMobileMenu(false, false);
       renderWithoutMotion(!mobile.matches && savedExpansion());
+      const inactiveArea = mobile.matches ? navigation : sidebar;
+      inactiveArea.removeAttribute('data-sidebar-scroll-above');
+      inactiveArea.removeAttribute('data-sidebar-scroll-below');
+      updateScrollHint();
     });
     mobileToggle.addEventListener('click', () => setMobileMenu(true));
     backdrop.addEventListener('click', () => setMobileMenu(false));
