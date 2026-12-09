@@ -299,6 +299,11 @@ body[data-report-view="diretor"] .report-content > .overview {
 .recent tbody tr:is(:hover, :active, .is-selected) .description .txt {
   color: var(--report-secondary) !important;
 }
+.vp-workbench.directory-layout-study {
+  --report-vp-accent: var(--report-chart);
+  --report-vp-surface: color-mix(in srgb, var(--report-chart) 9%, white);
+  --report-vp-divider: color-mix(in srgb, var(--report-chart) 19%, white);
+}
 .vp-comparison-table > tbody.vp-open-group > .vp-compare-row[aria-selected="true"] > :is(th, td) {
   background: #fff;
   border-bottom-color: transparent;
@@ -311,10 +316,10 @@ body[data-report-view="diretor"] .report-content > .overview {
   outline-offset: 2px;
 }
 .vp-workbench.directory-layout-study .vp-inline-detail-row .vp-detail-stage {
-  --item-hover: #DDF0EB;
-  --item-selected: #D1EAE4;
-  --item-selected-hover: #C9E5DE;
-  --item-pressed: #BFDED6;
+  --item-hover: color-mix(in srgb, var(--report-chart) 13%, white);
+  --item-selected: color-mix(in srgb, var(--report-chart) 18%, white);
+  --item-selected-hover: color-mix(in srgb, var(--report-chart) 22%, white);
+  --item-pressed: color-mix(in srgb, var(--report-chart) 26%, white);
   background: var(--report-vp-surface);
 }
 .vp-comparison-table .vp-compare-row[aria-selected="true"] > th::before,
@@ -322,7 +327,7 @@ body[data-report-view="diretor"] .report-content > .overview {
   background: var(--report-vp-accent);
 }
 .vp-workbench.directory-layout-study .director .directory-trigger::after {
-  background: #CFE5DF;
+  background: var(--report-vp-divider);
 }
 .table-sort-button:hover { background: var(--item-hover); }
 th > .table-sort-button:active { background: var(--item-pressed); }
@@ -647,7 +652,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
     justify-content: center;
     padding-inline-start: var(--table-side-padding);
     background: var(--directory-row-background);
-    box-shadow: inset -1px 0 var(--report-divider), inset 0 -1px #cfe5df;
+    box-shadow: inset -1px 0 var(--report-divider), inset 0 -1px var(--report-vp-divider);
     text-align: start;
   }
   .vp-workbench.directory-layout-study .director .directory-info > .txt {

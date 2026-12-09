@@ -125,10 +125,28 @@
   padding: 4px 8px;
   color: #f1faf6;
 }
-.sidebar-notifications svg { flex: none; margin-inline: 4px; }
+.sidebar-notification-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  flex: none;
+}
+.sidebar-notifications[data-unread] .sidebar-notification-icon::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 3px;
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid #0a2f2a;
+  border-radius: 50%;
+  background: #6ee7b7;
+}
 .sidebar-account-footer .user-account-details small { color: #c7d9d5; }
 .sidebar-account-footer .user-account-trigger:is(:hover,:active,[aria-expanded="true"]) { background: #19453e; }
-:is(#app-sidebar:not(.is-expanded), body.collapsed #dashboard-sidebar) :is(.user-account-details,.sidebar-notifications span) { display: none; }
+:is(#app-sidebar:not(.is-expanded), body.collapsed #dashboard-sidebar) :is(.user-account-details, .sidebar-notification-label) { display: none; }
 :is(#app-sidebar:not(.is-expanded), body.collapsed #dashboard-sidebar) :is(.user-account-trigger,.sidebar-notifications) { justify-content: center; padding-inline: 0; }
 .sidebar-account-footer .user-account-menu {
   position: absolute;
@@ -139,7 +157,7 @@
   box-shadow: 0 4px 16px #0a2f2a26;
 }
 
-/* In the expanded sidebar, navigation and account share one scroll area. */
+/* The mobile drawer keeps navigation and account in the same scroll area. */
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) {
   overflow: hidden auto;
   scrollbar-width: thin;
@@ -160,6 +178,14 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .user-account-menu {
   width: 100%;
   max-height: var(--profile-menu-space, calc(100dvh - 90px));
+}
+
+@media (width > 640px) {
+  :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) { overflow: visible; }
+  :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) > nav {
+    flex: 0 1 auto;
+    overflow: hidden auto;
+  }
 }
 
 .sidebar-notifications {
@@ -222,3 +248,23 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
   text-underline-offset: 3px;
 }
 .sidebar-login-link:hover { background: #f4f7f6; }
+
+@media (max-width: 640px) {
+  .mobile-menu-bar:has(> .sidebar-notifications-area) { column-gap: 8px; }
+  .mobile-menu-bar:has(> .sidebar-notifications-area) .mobile-menu-logo { margin-inline-start: auto; }
+  .mobile-menu-bar > .sidebar-notifications-area { flex: none; }
+  .mobile-menu-bar .sidebar-notifications {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .mobile-menu-bar .sidebar-notification-label { display: none; }
+  .mobile-menu-bar .sidebar-notification-panel {
+    inset-inline: auto max(16px, env(safe-area-inset-right));
+    width: min(var(--notification-width), calc(100% - 32px));
+  }
+  .mobile-menu-bar .sidebar-notifications:focus-visible {
+    outline: 2px solid #a7f3d0;
+    outline-offset: 2px;
+  }
+}
