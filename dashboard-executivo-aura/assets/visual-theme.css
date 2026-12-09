@@ -326,7 +326,7 @@ th[aria-sort] .table-sort-indicator,
 
 :is(#project-table-viewport, .vp-comparison-table-wrap, .sticky-table-context) table[data-scroll-headings] > thead .table-sort-button > .txt {
   flex: 0 0 auto;
-  white-space: nowrap;
+  white-space: var(--report-scroll-heading-space, nowrap);
 }
 table[data-scroll-headings] > thead .txt br { display: none; }
 .vp-comparison-table-wrap > .vp-comparison-table[data-scroll-headings] {
@@ -459,18 +459,23 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 
 .report-mobile-filters,
-.report-filter-results { display: none; }
+.report-filter-results,
+.vp-mobile-heading-break { display: none; }
 
 @media (max-width: 640px) {
   .report-toolbar:has(> .report-mobile-filters:not([hidden])) {
-    align-items: stretch;
-    gap: 12px;
-  }
-  .report-mobile-filters:not([hidden]) {
     display: grid;
-    justify-items: start;
-    flex: 0 0 100%;
-    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 8px 12px;
+  }
+  .report-toolbar h1 { min-height: 44px; white-space: normal; }
+  .report-mobile-filters:not([hidden]) { display: contents; }
+  .report-toolbar :is(.report-active-filters, #dashboard-filters) { grid-column: 1 / -1; }
+
+  .report-content .overview > .chart-panel > .panelhead { padding-inline: 16px; }
+  .report-content .overview > .chart-panel > .chartbody {
+    padding: 16px;
   }
   .report-filter-toggle,
   .report-filter-results {
@@ -497,7 +502,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
     flex-wrap: wrap;
     gap: 8px;
     max-width: 100%;
-    margin: 8px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -528,9 +533,24 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 
 @media (max-width: 640px) {
+  .vp-workbench:has(> .vp-comparison-table-wrap) { position: relative; }
+  .vp-workbench[data-vp-can-scroll-right]::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 12px;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(to left, rgb(30 48 70 / 9%), transparent);
+  }
   .vp-comparison-table-wrap { container-type: inline-size; }
   .vp-comparison-table-wrap > .vp-comparison-table[data-scroll-headings] {
-    --report-vp-name-width: clamp(120px, 43cqi, 180px);
+    --report-vp-name-width: clamp(120px, 38cqi, 164px);
+    --vp-registered-width: 112px;
+    --vp-production-width: 112px;
+    --vp-agents-width: 96px;
+    --vp-cost-width: 120px;
     --directory-name-min: 0px;
     min-width: 100%;
     width: calc(
@@ -539,6 +559,40 @@ table[data-scroll-headings] > thead .txt br { display: none; }
     );
   }
   .vp-comparison-table-wrap .vp-name-col { width: var(--report-vp-name-width); }
+  :is(.vp-comparison-table-wrap, .sticky-table-context) .vp-comparison-table > thead .vp-mobile-heading-break {
+    display: initial;
+  }
+  .vp-comparison-table { --report-scroll-heading-space: normal; }
+  .vp-comparison-table-wrap > .vp-comparison-table > tbody.vp-open-group:not(:last-child) > .vp-compare-row:not([aria-selected="true"]) > th {
+    box-shadow: inset -1px 0 var(--report-divider), inset 0 -1px var(--report-divider);
+  }
+
+  .vp-workbench.directory-layout-study .director .directory-study-list { margin-inline-start: 0; }
+  .vp-workbench.directory-layout-study .director .directory-trigger {
+    --directory-row-background: var(--report-vp-surface);
+    padding-block: 0;
+  }
+  .vp-workbench.directory-layout-study .director .directory-trigger:hover { --directory-row-background: var(--item-hover); }
+  .vp-workbench.directory-layout-study .director .directory-trigger[aria-expanded="true"] { --directory-row-background: var(--item-selected); }
+  .vp-workbench.directory-layout-study .director .directory-trigger[aria-expanded="true"]:hover { --directory-row-background: var(--item-selected-hover); }
+  .vp-workbench.directory-layout-study .director .directory-trigger:active { --directory-row-background: var(--item-pressed); }
+  .vp-workbench.directory-layout-study .director .directory-info {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-inline-start: var(--table-side-padding);
+    background: var(--directory-row-background);
+    box-shadow: inset -1px 0 var(--report-divider), inset 0 -1px #cfe5df;
+    text-align: start;
+  }
+  .vp-workbench.directory-layout-study .director .directory-info > .txt {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 
   .vp-comparison-table-wrap .vp-comparison-table > thead > tr > :first-child,
   .vp-comparison-table-wrap > .vp-comparison-table > tbody > .vp-compare-row > th,
@@ -588,9 +642,12 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   .project-toolbar .pulso-field :is(
     button[role="combobox"], .rounded-pill:has(> input[data-testid="search-bar"])
   ) { min-height: 44px; }
-  .project-toolbar .pulso-field input[data-testid="search-bar"] { font-size: 16px; }
+  .project-toolbar .pulso-field :is(input[data-testid="search-bar"], button[role="combobox"] .text-threepulse) {
+    font-size: var(--font-size-fourpulse, 16px);
+  }
 
-  :is(#projetos, .sticky-table-context.recent) { --project-alert-space: 24px; }
+  :is(#projetos, .sticky-table-context.recent) { --project-alert-space: 32px; }
+  #project-table-viewport .project-alert-indicator { inset-block-start: 6px; }
   #project-table-viewport > table > tbody > tr > .project-name-cell { padding-inline-end: 12px; }
   #project-table-viewport .project-name-cell > .txt {
     word-break: normal;

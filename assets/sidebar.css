@@ -92,14 +92,19 @@ body:not(.collapsed) #dashboard-sidebar .navitem[data-tools-nav] > .rdicon {
     background: #0A2F2A;
     color: #F1FAF6;
   }
-  .mobile-menu-logo { display: block; }
+  .mobile-menu-logo {
+    display: block;
+    width: 77px;
+    object-fit: cover;
+    object-position: left center;
+  }
   .mobile-menu-toggle {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 4px 10px;
-    border: 1px solid #41635E;
+    padding: 4px 8px 4px 0;
+    border: 0;
     border-radius: 8px;
     background: transparent;
     color: inherit;
