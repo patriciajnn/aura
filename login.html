@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0A2F2A">
   <title>Entrar na Aura · RD Saúde</title>
-  <link rel="stylesheet" href="assets/login.css?layout=4">
+  <link rel="stylesheet" href="assets/login.css?layout=5">
 </head>
 <body>
   <main class="login">
@@ -51,5 +51,21 @@
       </div>
     </section>
   </main>
+  <script>
+    const mobileLogin = matchMedia('(max-width: 760px)');
+    const login = document.querySelector('.login');
+    const intro = login.querySelector('.intro-content');
+    const topics = intro.querySelector('.capabilities');
+    const signIn = login.querySelector('.microsoft-sign-in');
+
+    function arrangeLogin() {
+      if (mobileLogin.matches) signIn.after(topics);
+      else if (topics.parentElement !== intro) intro.append(topics);
+      login.classList.toggle('login-mobile-order', mobileLogin.matches);
+    }
+
+    mobileLogin.addEventListener('change', arrangeLogin);
+    arrangeLogin();
+  </script>
 </body>
 </html>

@@ -154,4 +154,17 @@ h1, h2, p { margin: 0; }
   .microsoft-sign-in { margin-top: 16px; }
   .access-help { margin-top: 16px; }
   .rd-brand { margin-top: 24px; padding-top: 16px; }
+
+  body:has(.login-mobile-order) { align-items: start; }
+  .login-mobile-order .aura-intro { padding-block: 24px; }
+  .login-mobile-order .aura-wordmark { margin-bottom: 12px; }
+  .login-mobile-order :is(.intro-content > p, .sign-in-content > h2, .sign-in-content > p) { display: none; }
+  .login-mobile-order .sign-in { padding-block-start: 20px; }
+  .login-mobile-order .microsoft-sign-in { margin-top: 0; }
+  .login-mobile-order .capabilities {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-color: var(--aura-border);
+  }
+  .login-mobile-order .capabilities svg { color: var(--aura-deep); }
 }
