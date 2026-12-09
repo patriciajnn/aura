@@ -5,7 +5,6 @@
   const sidebarFooter = notificationArea.parentElement;
   const mobileBar = document.querySelector('.mobile-menu-bar');
   const mobile = matchMedia('(max-width: 640px)');
-  const seenKey = 'aura.preview-notifications-seen';
 
   function moveNotifications() {
     const destination = mobile.matches && !document.body.classList.contains('report-chat-compact')
@@ -16,20 +15,6 @@
     else destination.prepend(notificationArea);
   }
 
-  function showUnread(unread) {
-    const label = unread ? 'Notificações, avisos não lidos' : 'Notificações';
-    notificationTrigger.toggleAttribute('data-unread', unread);
-    notificationTrigger.setAttribute('aria-label', label);
-    notificationTrigger.title = label;
-  }
-
-  let unread = true;
-  try {
-    unread = sessionStorage.getItem(seenKey) !== 'true';
-  } catch {
-    // The indicator can still be cleared on this page when storage is unavailable.
-  }
-  showUnread(unread);
   moveNotifications();
   mobile.addEventListener('change', moveNotifications);
   mobileBar.querySelector('.mobile-menu-toggle').addEventListener('click', () => {
@@ -50,23 +35,6 @@
   notifications.addEventListener('beforetoggle', event => {
     if (event.newState !== 'open') return;
     positionNotifications();
-  });
-  notifications.addEventListener('toggle', event => {
-    if (event.newState !== 'open') return;
-    showUnread(false);
-    try {
-      sessionStorage.setItem(seenKey, 'true');
-    } catch {
-      // Storage is only needed to keep the simulation in sync across pages.
-    }
-  });
-  window.addEventListener('pageshow', event => {
-    if (!event.persisted) return;
-    try {
-      showUnread(sessionStorage.getItem(seenKey) !== 'true');
-    } catch {
-      // Preserve the current indicator when storage is unavailable.
-    }
   });
   window.addEventListener('resize', () => {
     if (notifications.matches(':popover-open')) positionNotifications();
