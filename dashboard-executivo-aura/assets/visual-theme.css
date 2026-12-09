@@ -43,15 +43,59 @@ body {
 
 .report-content {
   --report-card-gap: 20px;
+  --report-section-gap: 48px;
   container: report / inline-size;
 }
 @media (max-width: 850px) {
   .report-content { --report-card-gap: 16px; }
 }
 .report-content .overview { gap: var(--report-card-gap); }
+.report-content > :is(.overview, .vp-workbench),
+body[data-report-view="diretor"] .report-content > .overview {
+  margin-block-end: var(--report-section-gap);
+}
 @media (min-width: 850px) {
-  /* Match the Projects title, which is centered on the filter controls. */
-  #report-consumption-title { min-block-size: var(--sizing-medium); }
+  .report-content { --report-section-title-min: var(--sizing-medium); }
+}
+#report-consumption-title { min-block-size: var(--report-section-title-min, 0px); }
+.sectiontitle.project-toolbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(var(--report-section-title-min, 0px), auto) auto;
+  grid-template-areas: "title divider sort" "filters filters filters";
+}
+.sectiontitle.project-toolbar > h2 { grid-area: title; }
+.sectiontitle.project-toolbar::after { grid-area: divider; }
+.sectiontitle.project-toolbar > h2,
+.sectiontitle.project-toolbar::after {
+  align-self: center;
+  transform: none;
+}
+.project-toolbar-sort {
+  grid-area: sort;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  block-size: 0;
+}
+.sectiontitle.project-toolbar > .filter-fields {
+  grid-area: filters;
+  justify-self: end;
+}
+@container report (min-width: 700px) {
+  .sectiontitle.project-toolbar {
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 528px);
+    grid-template-rows: minmax(var(--report-section-title-min, 0px), auto);
+    grid-template-areas: "title divider sort filters";
+  }
+  .sectiontitle.project-toolbar > .filter-fields {
+    /* Let the labels extend above the title row and center the controls on it. */
+    align-self: center;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    transform: translateY(calc(var(--sizing-medium) / 2));
+  }
 }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
