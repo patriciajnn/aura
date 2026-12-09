@@ -173,6 +173,7 @@
 
 /* The mobile drawer keeps navigation and account in the same scroll area. */
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
   overflow: hidden auto;
   scrollbar-width: thin;
 }
@@ -185,7 +186,6 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
 :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .sidebar-account-footer {
   margin-top: 24px;
   padding-top: 24px;
-  padding-bottom: 16px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px;
   align-items: center;
