@@ -200,6 +200,13 @@ body:not(.collapsed) #dashboard-sidebar .navgroup:last-child { margin-bottom: 0;
     flex: 0 1 auto;
     overflow: hidden auto;
   }
+  :is(#app-sidebar.is-expanded, body:not(.collapsed) #dashboard-sidebar) .sidebar-account-footer {
+    margin-block-start: 8px;
+    padding-block-start: 4px;
+  }
+  :is(#app-sidebar, #dashboard-sidebar) > nav[data-sidebar-scroll-below] + .sidebar-account-footer {
+    border-block-start-color: transparent;
+  }
 }
 
 .sidebar-notifications {
