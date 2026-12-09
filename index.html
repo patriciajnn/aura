@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
   <link rel="stylesheet" href="aura-responde/style.css?tema=21">
-  <link rel="stylesheet" href="assets/user-account.css?sidebar=3">
+  <link rel="stylesheet" href="assets/user-account.css?sidebar=4">
   <script src="aura-responde/preview.js?texto=6" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
   <script src="aura-responde/avaliacao.js" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
-  <script src="assets/user-account.js" defer></script>
+  <script src="assets/user-account.js?notificacoes=1" defer></script>
   <link rel="stylesheet" href="assets/sidebar.css?nav=10">
 </head>
 <body>
@@ -59,8 +59,20 @@
   <div class="sidebar-account-footer"><div class="sidebar-notifications-area">
       <button class="sidebar-notifications" type="button" aria-label="Notificações" popovertarget="sidebar-notification-panel"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Notificações</span></button>
       <section class="sidebar-notification-panel" id="sidebar-notification-panel" popover aria-labelledby="sidebar-notification-title">
-        <strong id="sidebar-notification-title">Notificações</strong>
-        <p>Nenhuma notificação por enquanto.</p>
+        <h2 id="sidebar-notification-title">Notificações</h2>
+        <p class="sidebar-notification-meta">Exemplos da prévia</p>
+        <ul class="sidebar-notification-list" role="list">
+          <li>
+            <h3>Licença aprovada</h3>
+            <p class="sidebar-notification-description">Microsoft 365 Copilot para o projeto Atas e ações de reuniões no Teams (INI-1037).</p>
+            <p class="sidebar-notification-meta">Pedido LIC-10481</p>
+          </li>
+          <li>
+            <h3>Projeto liberado para uso</h3>
+            <p class="sidebar-notification-description">Você já pode disponibilizar o projeto Consulta de materiais da equipe (INI-1038) para o público indicado.</p>
+          </li>
+        </ul>
+        <a class="sidebar-notification-conversation" href="#license-update" hidden>Ver atualização na conversa</a>
         <a class="login-preview-link" href="login.html">Abrir prévia da tela de acesso</a>
       </section>
     </div>

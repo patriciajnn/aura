@@ -1,19 +1,30 @@
 (() => {
   const notifications = document.querySelector('.sidebar-notification-panel');
   const notificationTrigger = document.querySelector('.sidebar-notifications');
+  const conversation = notifications.querySelector('.sidebar-notification-conversation');
+
+  function positionNotifications() {
+    const anchor = notificationTrigger.getBoundingClientRect();
+    const spaceAbove = Math.max(0, anchor.top - 16);
+    const spaceBelow = Math.max(0, innerHeight - anchor.bottom - 16);
+    const opensAbove = spaceAbove >= spaceBelow;
+    notifications.style.setProperty('--notification-anchor-left', anchor.left + 'px');
+    notifications.style.setProperty('--notification-top', opensAbove ? 'auto' : (anchor.bottom + 8) + 'px');
+    notifications.style.setProperty('--notification-bottom', opensAbove ? (innerHeight - anchor.top + 8) + 'px' : 'auto');
+    notifications.style.setProperty('--notification-available-height', Math.max(spaceAbove, spaceBelow) + 'px');
+  }
+
   notifications.addEventListener('beforetoggle', event => {
     if (event.newState !== 'open') return;
-    const anchor = notificationTrigger.getBoundingClientRect();
-    notifications.style.setProperty('--notification-bottom', Math.max(8, innerHeight - anchor.top + 8) + 'px');
-    notifications.style.setProperty('--notification-left', Math.max(8, Math.min(anchor.left, innerWidth - 248)) + 'px');
-    const update = document.querySelector('#license-update:not([hidden])');
-    if (update) {
-      const link = document.createElement('a');
-      link.href = '#license-update';
-      link.textContent = 'Ver atualização na conversa';
-      link.addEventListener('click', () => notifications.hidePopover());
-      notifications.querySelector('p').replaceChildren(link);
-    }
+    positionNotifications();
+    if (conversation) conversation.hidden = !document.querySelector('#license-update:not([hidden])');
+  });
+  window.addEventListener('resize', () => {
+    if (notifications.matches(':popover-open')) positionNotifications();
+  });
+  conversation?.addEventListener('click', () => {
+    notifications.hidePopover();
+    document.querySelector('.mobile-menu-toggle[aria-expanded="true"]')?.click();
   });
 
   const account = document.querySelector('.user-account');
