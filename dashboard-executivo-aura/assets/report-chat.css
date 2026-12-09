@@ -134,3 +134,37 @@ html:has(#report-detail-layer:modal) {
     max-height: none;
   }
 }
+
+.report-chat-reduce-label { display: none; }
+
+@media (max-width: 640px) {
+  html:has(.report-chat[data-mobile-fullscreen]) { overflow: hidden; }
+  .report-chat[data-mobile-fullscreen] {
+    inset: 0;
+    z-index: 1102;
+  }
+  body .report-chat[data-mobile-fullscreen] .report-chat-panel {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .report-chat[data-mobile-fullscreen] .report-chat-reduce-label { display: inline; }
+  .report-chat[data-mobile-fullscreen] .report-chat-header a > svg { display: none; }
+  .report-chat[data-mobile-fullscreen] .report-chat-header a {
+    width: auto;
+    padding-inline: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .report-chat[data-mobile-fullscreen][data-mobile-keyboard] {
+    inset-block-start: var(--aura-visual-top);
+    inset-block-end: auto;
+  }
+  body .report-chat[data-mobile-fullscreen][data-mobile-keyboard] .report-chat-panel {
+    height: var(--aura-visual-height);
+  }
+}

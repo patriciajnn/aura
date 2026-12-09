@@ -523,7 +523,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=10"><link rel="stylesheet" href="assets/visual-theme.css?paleta=40"><link rel="stylesheet" href="assets/report-chat.css?ui=5"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=10"><link rel="stylesheet" href="assets/visual-theme.css?paleta=41"><link rel="stylesheet" href="assets/report-chat.css?ui=6"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -789,6 +789,17 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  const root=document.querySelector('.vp-workbench');
  const rows=Array.from(root.querySelectorAll('.vp-compare-row'));
  const buttons=rows.map(row=>row.querySelector('.vp-action button'));
+ const mobileButtons=rows.map((row,index)=>{
+  const heading=row.querySelector('th');
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='vp-mobile-toggle';
+  button.setAttribute('aria-controls',buttons[index].getAttribute('aria-controls'));
+  button.setAttribute('aria-label','Detalhes de '+heading.querySelector('.txt').textContent.trim());
+  button.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  heading.append(button);
+  return button;
+ });
  const detailRows=Array.from(root.querySelectorAll('.vp-inline-detail-row'));
  const stages=detailRows.map(row=>row.querySelector('.vp-detail-stage'));
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -810,6 +821,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  const setState=(index,expanded)=>{
   rows[index].setAttribute('aria-selected',String(expanded));
   buttons[index].setAttribute('aria-expanded',String(expanded));
+  mobileButtons[index].setAttribute('aria-expanded',String(expanded));
   buttons[index].firstElementChild.innerHTML=expanded?less:more;
   buttons[index].querySelector('.icon').textContent=expanded?'\ue94b':'\ue944';
   detailRows[index].querySelector('.vpbody').hidden=false;
@@ -820,6 +832,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   animate(index,expanded);
  };
  buttons.forEach((button,i)=>button.onclick=()=>select(i));
+ mobileButtons.forEach((button,i)=>button.onclick=()=>select(i));
  rows.forEach((row,i)=>row.addEventListener('click',event=>{
   if(event.composedPath().some(node=>node instanceof Element&&node.matches('button,a,input,select,textarea')))return;
   if(window.getSelection()?.toString().trim())return;
@@ -1253,7 +1266,10 @@ function prepareStickyTableHeaders(){
     const description=row.cells[0].querySelector('.description');
     const lines=Array.from(description.querySelectorAll('.txt'));
     lines[0].textContent=lines.map(line=>line.textContent.trim()).join(' ');
-    description.replaceChildren(codeLabel,' · ',lines[0]);
+    const separator=document.createElement('span');
+    separator.className='project-description-separator';
+    separator.textContent=' · ';
+    description.replaceChildren(codeLabel,separator,lines[0]);
     const date = new Date();
     date.setHours(0,0,0,0);
     date.setDate(date.getDate()-i*9);
@@ -1689,17 +1705,18 @@ function prepareStickyTableHeaders(){
     <div class="report-chat-header">
       <h2 id="report-chat-title">Aura Responde</h2>
       <a href="../index.html?conversa=relatorio" aria-label="Abrir Aura Responde em tela cheia" title="Abrir em tela cheia">
+        <span class="report-chat-reduce-label">Reduzir</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>
       </a>
       <button type="button" aria-label="Fechar painel do Aura Responde" title="Fechar painel">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro&amp;ui=10"></iframe>
+    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro&amp;ui=11"></iframe>
   </section>
 </div>
 </dialog>
-<script src="assets/report-chat.js?ui=2" defer></script>
+<script src="assets/report-chat.js?ui=3" defer></script>
 <script src="../aura-responde/mobile-keyboard.js?ui=2" defer></script>
 <script src="assets/report-kpi-labels.js" defer></script>
 <script src="assets/report-mobile-filters.js" defer></script>

@@ -480,9 +480,20 @@ function normalizeRequest(request) {
   return request.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-function syncMessageComposer() {
-  const prompt = infoTopics.hidden ? 'Digite o que você quer fazer' : 'Escreva sua pergunta sobre IA';
+const mobileComposer = (window.frameElement ? window.parent : window).matchMedia('(max-width: 640px)');
+
+function updateComposerPrompt() {
+  const prompt = infoTopics.hidden
+    ? (mobileComposer.matches ? 'Escreva sua mensagem' : 'Digite o que você quer fazer')
+    : (mobileComposer.matches ? 'Pergunte sobre IA' : 'Escreva sua pergunta sobre IA');
   messageInput.placeholder = prompt;
   messageInput.setAttribute('aria-label', prompt);
+}
+
+function syncMessageComposer() {
+  updateComposerPrompt();
   messageFeedback.textContent = '';
 }
+
+mobileComposer.addEventListener('change', updateComposerPrompt);
+updateComposerPrompt();

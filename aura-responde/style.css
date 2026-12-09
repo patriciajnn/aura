@@ -791,3 +791,18 @@ button:focus-visible, a:focus-visible, .bubble:focus-visible, .tool-options labe
     padding-block: 8px;
   }
 }
+
+.choice-cards > button:where(:not(.compact-action)) .chat-choice-description-narrow { display: none; }
+
+@media (max-width: 360px) {
+  .history { padding-block-start: 16px; }
+  [data-menu-options]:has(.chat-choice-description-narrow) {
+    gap: 6px;
+    margin-block-start: 8px;
+  }
+  [data-menu-options] > button:has(.chat-choice-description-narrow) {
+    padding-block: 7px;
+  }
+  .choice-cards > button:where(:not(.compact-action)) .chat-choice-description-full { display: none; }
+  .choice-cards > button:where(:not(.compact-action)) .chat-choice-description-narrow { display: block; }
+}
