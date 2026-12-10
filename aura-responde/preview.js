@@ -5,6 +5,9 @@ const licenseActions = document.querySelector('#license-actions');
 const projectForm = document.querySelector('#edit-project');
 const titleField = document.querySelector('#project-title');
 const descriptionField = document.querySelector('#project-description');
+const confirmProjectDetails = document.querySelector('#confirm-project-details');
+const cancelLicenseEdit = document.querySelector('#cancel-license-edit');
+const summarySubmit = document.querySelector('[data-panel="registration-summary"] .primary');
 
 const licenseForm = document.querySelector('#license-form');
 const licenseStates = new Map();
@@ -28,8 +31,11 @@ let nextProjectNumber = 1042;
 let nextLicenseNumber = 10482;
 let registrationCode;
 let registrationForRelease = false;
+let selectedLicenses = [];
+let editingRegistration;
 let title = '';
 let description = '';
+const formatLicenses = new Intl.ListFormat('pt-BR');
 
 const chatMessageAnimations = new WeakMap();
 
@@ -94,6 +100,10 @@ let hasMatches = true;
 function startRegistration(forRelease = false, idea = '') {
   typedIdea = idea;
   registrationForRelease = forRelease;
+  editingRegistration = undefined;
+  selectedLicenses = [];
+  confirmProjectDetails.dataset.step = forRelease ? 'registered' : 'license-offer';
+  confirmProjectDetails.textContent = forRelease ? 'Cadastrar projeto' : 'Confirmar e continuar';
   for (const entry of document.querySelectorAll('#registration > [data-registration-history]')) entry.remove();
   document.querySelector('#project-start-prompt').textContent = forRelease
     ? 'Me conte o que seu projeto faz.'
@@ -142,7 +152,7 @@ function startRegistration(forRelease = false, idea = '') {
   toolFeedback.textContent = '';
   const step = typedIdea || hasMatches ? 'results' : 'review';
   const first = typedIdea ? step : 'describe';
-  showStep(step, '', document.querySelector('[data-panel="' + first + '"]'));
+  showStep(step, document.querySelector('[data-panel="' + first + '"]'));
 }
 
 compareCopilot.addEventListener('click', () => {
@@ -153,7 +163,7 @@ compareCopilot.addEventListener('click', () => {
 
 function renderLicenseOptions(recommendCopilot) {
   const copilotStatus = licenseStatus('Microsoft 365 Copilot');
-  licenseActions.querySelector('[data-tools]').hidden = !recommendCopilot || Boolean(copilotStatus);
+  licenseActions.querySelector('[data-license-choice="copilot"]').hidden = !recommendCopilot || Boolean(copilotStatus);
   recommendation.nextElementSibling.textContent = recommendCopilot && copilotStatus
     ? 'Microsoft 365 Copilot: ' + copilotStatus + ' Você precisa de outra ferramenta?'
     : 'Você precisa pedir alguma licença?';
@@ -182,32 +192,42 @@ function renderLicenseOptions(recommendCopilot) {
   }
 }
 
-function showStep(step, tools = '', firstMessage) {
+function showStep(step, firstMessage) {
   syncMessageComposer();
-  if (step === 'requested') {
-    const code = 'LIC-' + nextLicenseNumber++;
-    document.querySelector('#license-code').textContent = code;
-    for (const tool of savedPreviewProjects.get(registrationCode).tools) licenseStates.set(tool, {code});
+  if (step === 'registration-summary') {
+    editingRegistration = undefined;
+    selectedLicenses = selectedLicenses.filter(tool => !currentLicense(tool));
+    document.querySelector('#registration-summary-title').textContent = title;
+    document.querySelector('#registration-summary-description').textContent = description;
+    document.querySelector('#registration-summary-licenses').textContent = selectedLicenses.length
+      ? formatLicenses.format(selectedLicenses)
+      : 'Nenhum pedido de licença.';
+    summarySubmit.textContent = selectedLicenses.length ? 'Cadastrar e solicitar licença' : 'Cadastrar projeto';
   }
-  if (step === 'registered' && !registrationCode) {
+  const requestLicenses = step === 'registered' && selectedLicenses.length > 0;
+  if (step === 'registered') {
+    if (registrationCode) return;
     registrationCode = allocateProjectCode();
     for (const label of document.querySelectorAll('#registration [data-registration-code]')) label.textContent = registrationCode;
-    savedPreviewProjects.set(registrationCode, {title, description, tools: []});
+    savedPreviewProjects.set(registrationCode, {title, description, tools: [...selectedLicenses]});
+    document.querySelector('#no-license-receipt-note').hidden = registrationForRelease || requestLicenses;
+    if (requestLicenses) {
+      const code = 'LIC-' + nextLicenseNumber++;
+      document.querySelector('#license-code').textContent = code;
+      document.querySelector('#requested-tools').textContent = formatLicenses.format(selectedLicenses);
+      for (const tool of selectedLicenses) licenseStates.set(tool, {code});
+    }
   }
-  const beforeRegistration = ['results', 'reuse', 'review', 'edit'].includes(step);
-  if (step === 'registered') resetChoices(licenseActions);
-  const offerLicenses = step === 'registered' && !registrationForRelease;
   const panel = panels.find(({ dataset }) => dataset.panel === step);
   const alreadyVisible = panel && !panel.hidden;
   const returningToProjects = step === 'results' && !firstMessage && alreadyVisible;
 
   for (const panel of panels) {
     const name = panel.dataset.panel;
-    const showReceipt = name === 'registered' && !beforeRegistration;
-    const showOffer = name === 'license-offer' && offerLicenses;
+    const showReceipt = name === 'requested' && requestLicenses;
     const showPrompt = !typedIdea && (name === 'describe' || name === 'clarify');
     const showMatches = name === 'results' && hasMatches;
-    const hide = name !== step && !showReceipt && !showOffer && !showPrompt && !showMatches;
+    const hide = name !== step && !showReceipt && !showPrompt && !showMatches;
     if (!firstMessage && !panel.hidden && (hide || (returningToProjects && name === 'results'))) {
       const entry = archiveChatMessage(panel, panel.parentElement, panel);
       entry.setAttribute('data-registration-history', '');
@@ -215,35 +235,33 @@ function showStep(step, tools = '', firstMessage) {
     panel.hidden = hide;
   }
 
-  if (panel && ['review', 'edit', 'tool'].includes(step)) resetChoices(panel.querySelector('.shortcuts'));
+  const actions = panel?.querySelector('.shortcuts');
+  if (actions) resetChoices(actions);
+  cancelLicenseEdit.hidden = editingRegistration !== 'licenses';
   if (step === 'tool') {
+    for (const input of licenseForm.querySelectorAll('[name=tool]')) {
+      input.checked = !input.disabled && selectedLicenses.includes(input.value);
+    }
+    toolFeedback.textContent = '';
     const available = licenseForm.querySelector('[name=tool]:enabled');
     licenseForm.querySelector('[type=submit]').hidden = !available;
     document.querySelector('#tool-hint').textContent = available
       ? 'Selecione apenas as ferramentas que você vai usar neste projeto.'
       : 'Você já tem uma licença ou um pedido para cada ferramenta desta lista.';
   }
-  if (step === 'results') {
-    resetChoices(resultActions);
-    resultActions.hidden = Boolean(typedIdea);
-  }
+  if (step === 'results') resultActions.hidden = Boolean(typedIdea);
   if (returningToProjects && !typedIdea) {
     document.querySelector('#similar-projects-intro').textContent = 'Trouxe de volta os projetos parecidos para você consultar.';
   }
-  licenseActions.hidden = !offerLicenses;
   document.querySelector('#review-title').textContent = title;
   document.querySelector('#review-description').textContent = description;
   for (const label of document.querySelectorAll('#registration [data-registration-title]')) label.textContent = title;
-  document.querySelector('#requested-tools').textContent = tools;
-
-  if (step === 'registered' && registrationForRelease) {
+  if (step === 'registered' || step === 'reuse') {
     panel.parentElement.append(panel);
-    document.dispatchEvent(new CustomEvent('aura:registration-finished', {detail: registrationCode}));
-    return;
-  }
-  if (['reuse', 'no-request', 'requested'].includes(step)) {
-    panel.parentElement.append(panel);
-    document.dispatchEvent(new CustomEvent('aura:registration-finished'));
+    if (requestLicenses) panel.parentElement.append(document.querySelector('[data-panel="requested"]'));
+    document.dispatchEvent(new CustomEvent('aura:registration-finished', {
+      detail: step === 'registered' && registrationForRelease ? registrationCode : undefined
+    }));
     return;
   }
   const nextFocus = panel ? panel.querySelector('[tabindex="-1"]') : resultActions.querySelector('button');
@@ -252,14 +270,7 @@ function showStep(step, tools = '', firstMessage) {
       revealChatMessage(firstMessage, firstMessage.querySelector('[tabindex="-1"]'), {instant: true, alignTop: true});
     } else {
       if (!alreadyVisible || returningToProjects) panel.parentElement.append(panel);
-      if (offerLicenses) panel.parentElement.append(document.querySelector('[data-panel="license-offer"]'));
-      const nextMessage = alreadyVisible && offerLicenses
-        ? document.querySelector('[data-panel="license-offer"]')
-        : panel;
-      revealChatMessage(nextMessage, nextMessage === panel ? nextFocus : nextMessage.querySelector('button:not([hidden])'), {alignTop: step === 'registered'});
-    }
-    if (offerLicenses && !alreadyVisible) {
-      animateChatMessage(document.querySelector('[data-panel="license-offer"]'), 90);
+      revealChatMessage(panel, nextFocus);
     }
   } else {
     nextFocus.focus({preventScroll: true});
@@ -271,13 +282,13 @@ function resetChoices(group) {
   for (const option of group.querySelectorAll('button')) option.disabled = false;
 }
 
-function commitChoice(button) {
+function commitChoice(button, text) {
   const group = button.closest('.shortcuts');
   const reply = button.closest('.reply');
   const title = button.querySelector('strong') || button;
-  const message = appendUserRequest(title.textContent.trim(), reply.parentElement, reply.nextSibling);
+  const message = appendUserRequest(text ?? title.textContent.trim(), reply.parentElement, reply.nextSibling);
   if (reply.closest('#registration')) message.setAttribute('data-registration-history', '');
-  group.hidden = true;
+  if (group) group.hidden = true;
 }
 
 function lockMenuOptions() {
@@ -303,15 +314,17 @@ document.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-step]:enabled');
   if (!button) return;
 
-  commitChoice(button);
-
-  if (button.dataset.step === 'edit') {
+  const {step, licenseChoice} = button.dataset;
+  const fromSummary = button.closest('[data-panel]').dataset.panel === 'registration-summary';
+  commitChoice(button, fromSummary ? button.getAttribute('aria-label') : undefined);
+  if (step === 'edit') {
+    editingRegistration = fromSummary ? 'details' : undefined;
     titleField.value = title;
     descriptionField.value = description;
   }
-
-  if (button.dataset.step === 'requested') savedPreviewProjects.get(registrationCode).tools = [button.dataset.tools];
-  showStep(button.dataset.step, button.dataset.tools);
+  if (button.id === 'edit-registration-licenses') editingRegistration = 'licenses';
+  if (licenseChoice) selectedLicenses = licenseChoice === 'copilot' ? [copilot] : [];
+  showStep(step === 'review' && editingRegistration === 'details' ? 'registration-summary' : step);
 });
 
 projectForm.addEventListener('submit', (event) => {
@@ -325,7 +338,7 @@ projectForm.addEventListener('submit', (event) => {
   commitChoice(projectForm.querySelector('[type=submit]'));
   title = titleField.value;
   description = descriptionField.value;
-  showStep('review');
+  showStep(editingRegistration === 'details' ? 'registration-summary' : 'review');
 });
 
 licenseForm.addEventListener('change', () => {
@@ -336,14 +349,14 @@ licenseForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const selected = new FormData(licenseForm).getAll('tool');
   if (!selected.length) {
-    toolFeedback.textContent = 'Para eu abrir o pedido, selecione pelo menos uma ferramenta.';
+    toolFeedback.textContent = 'Selecione pelo menos uma ferramenta ou continue sem pedir licença.';
     licenseForm.querySelector('[name=tool]:enabled')?.focus();
     return;
   }
 
-  commitChoice(licenseForm.querySelector('[type=submit]'));
-  savedPreviewProjects.get(registrationCode).tools = selected;
-  showStep('requested', new Intl.ListFormat('pt-BR').format(selected));
+  commitChoice(licenseForm.querySelector('[type=submit]'), formatLicenses.format(selected));
+  selectedLicenses = selected;
+  showStep('registration-summary');
 });
 
 const infoButton = document.querySelector('#open-info');

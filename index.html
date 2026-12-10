@@ -6,9 +6,9 @@
   <title>Aura Responde</title>
   <link rel="stylesheet" href="aura-responde/style.css?tema=25">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=6" defer></script>
+  <script src="aura-responde/preview.js?texto=7" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
-  <script src="aura-responde/avaliacao.js?fluxo=3" defer></script>
+  <script src="aura-responde/avaliacao.js?fluxo=4" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
   <script src="assets/user-account.js?perfil=6" defer></script>
   <link rel="stylesheet" href="assets/sidebar.css?nav=15">
@@ -211,7 +211,7 @@
         <article class="reply" data-panel="review" aria-label="Aura" hidden>
           <span class="avatar" aria-hidden="true"></span>
           <div class="bubble form-bubble" tabindex="-1">
-            <p><strong>Preparei um resumo do projeto. Confira os dados antes de cadastrar.</strong></p>
+            <p><strong>Confira o título e a descrição do projeto.</strong></p>
             <dl class="project-summary">
               <dt id="review-title-label">Título sugerido</dt>
               <dd id="review-title"></dd>
@@ -219,7 +219,7 @@
               <dd id="review-description"></dd>
             </dl>
             <div class="shortcuts form-actions" role="group" aria-label="Revisão dos dados do projeto">
-              <button class="primary" type="button" data-step="registered">Cadastrar projeto</button>
+              <button class="primary" type="button" id="confirm-project-details" data-step="license-offer">Confirmar e continuar</button>
               <button type="button" data-step="edit">Editar dados</button>
               <button type="button" id="back-to-similar-projects" data-step="results">Voltar aos projetos</button>
             </div>
@@ -247,20 +247,22 @@
         <article class="reply" data-panel="registered" aria-label="Aura" hidden>
           <span class="avatar" aria-hidden="true"></span>
           <div class="bubble" tabindex="-1">
-            <p>Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong>.</p>
+            <p>Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong><span id="no-license-receipt-note" hidden> sem abrir um pedido de licença</span>.</p>
           </div>
         </article>
 
         <article class="reply" data-panel="license-offer" aria-label="Aura" hidden>
           <span class="avatar" aria-hidden="true"></span>
-          <div class="bubble">
+          <div class="bubble" tabindex="-1">
             <p>Como suas reuniões acontecem no Teams, recomendo o <strong>Microsoft 365 Copilot</strong>. Com a transcrição, você pode pedir um resumo das decisões e uma lista das próximas ações para conferir com a equipe.</p>
             <p>Você precisa pedir alguma licença?</p>
+            <p>Se escolher alguma, eu abro o pedido quando você concluir o cadastro.</p>
           </div>
           <div class="shortcuts form-actions" id="license-actions" role="group" aria-label="Opções de licença" data-choice-group>
-            <button class="primary" type="button" data-step="requested" data-tools="Microsoft 365 Copilot">Solicitar licença do Copilot</button>
+            <button class="primary" type="button" data-step="registration-summary" data-license-choice="copilot">Solicitar licença do Copilot</button>
             <button type="button" data-step="tool">Escolher outras ferramentas</button>
-            <button type="button" data-step="no-request">Concluir sem pedir licença</button>
+            <button type="button" data-step="registration-summary" data-license-choice="none">Continuar sem pedir licença</button>
+            <button type="button" id="cancel-license-edit" data-step="registration-summary" hidden>Cancelar edição</button>
           </div>
           <aside class="scenario-preview" aria-label="Controle da prévia">
             <span id="copilot-preview-label">Simulação da prévia</span>
@@ -283,16 +285,36 @@
             </fieldset>
             <p id="tool-feedback" role="status"></p>
             <div class="shortcuts form-actions" role="group" aria-label="Ações do pedido de licença">
-              <button class="primary" type="submit">Enviar pedido de licença</button>
-              <button type="button" data-step="no-request">Finalizar sem solicitar licença</button>
-              <button type="button" class="compact-navigation" data-step="registered">Voltar</button>
+              <button class="primary" type="submit">Revisar cadastro</button>
+              <button type="button" data-step="registration-summary" data-license-choice="none">Continuar sem pedir licença</button>
+              <button type="button" class="compact-navigation" data-step="license-offer">Voltar</button>
             </div>
           </form>
         </article>
 
-        <article class="reply" data-panel="no-request" aria-label="Aura" hidden>
+        <article class="reply" data-panel="registration-summary" aria-label="Aura" hidden>
           <span class="avatar" aria-hidden="true"></span>
-          <p class="bubble" tabindex="-1">Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong> sem abrir um pedido de licença.</p>
+          <div class="bubble form-bubble" tabindex="-1">
+            <p><strong>Confira os dados antes de concluir o cadastro.</strong></p>
+            <dl class="project-summary">
+              <div class="eval-summary-row">
+                <dt>Dados do projeto</dt>
+                <dd>
+                  <p><b>Título:</b> <span id="registration-summary-title"></span></p>
+                  <p><b>Descrição:</b> <span id="registration-summary-description"></span></p>
+                </dd>
+                <dd class="eval-summary-action"><button type="button" data-step="edit" aria-label="Editar dados do projeto">Editar</button></dd>
+              </div>
+              <div class="eval-summary-row">
+                <dt>Pedido de licença</dt>
+                <dd id="registration-summary-licenses"></dd>
+                <dd class="eval-summary-action"><button type="button" data-step="license-offer" id="edit-registration-licenses" aria-label="Editar pedido de licença">Editar</button></dd>
+              </div>
+            </dl>
+            <div class="shortcuts form-actions" role="group" aria-label="Conclusão do cadastro">
+              <button class="primary" type="button" data-step="registered">Cadastrar projeto</button>
+            </div>
+          </div>
         </article>
 
         <article class="reply" data-panel="requested" aria-label="Aura" hidden>
