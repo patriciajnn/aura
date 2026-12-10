@@ -6,7 +6,7 @@
   <title>Aura Responde</title>
   <link rel="stylesheet" href="aura-responde/style.css?tema=25">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=7" defer></script>
+  <script src="aura-responde/preview.js?texto=8" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
   <script src="aura-responde/avaliacao.js?fluxo=4" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
@@ -198,7 +198,7 @@
             </ul>
           </div>
           <div class="shortcuts" id="result-actions" data-choice-group>
-            <button class="primary" type="button" data-step="review">Quero criar meu projeto</button>
+            <button class="primary" type="button" data-step="license-offer">Quero criar meu projeto</button>
             <button type="button" data-step="reuse">Já encontrei um projeto</button>
           </div>
         </article>
@@ -219,9 +219,8 @@
               <dd id="review-description"></dd>
             </dl>
             <div class="shortcuts form-actions" role="group" aria-label="Revisão dos dados do projeto">
-              <button class="primary" type="button" id="confirm-project-details" data-step="license-offer">Confirmar e continuar</button>
+              <button class="primary" type="button" id="confirm-project-details" data-step="registered">Cadastrar projeto</button>
               <button type="button" data-step="edit">Editar dados</button>
-              <button type="button" id="back-to-similar-projects" data-step="results">Voltar aos projetos</button>
             </div>
           </div>
         </article>
@@ -262,6 +261,7 @@
             <button class="primary" type="button" data-step="registration-summary" data-license-choice="copilot">Solicitar licença do Copilot</button>
             <button type="button" data-step="tool">Escolher outras ferramentas</button>
             <button type="button" data-step="registration-summary" data-license-choice="none">Continuar sem pedir licença</button>
+            <button type="button" id="back-to-similar-projects" data-step="results">Voltar aos projetos</button>
             <button type="button" id="cancel-license-edit" data-step="registration-summary" hidden>Cancelar edição</button>
           </div>
           <aside class="scenario-preview" aria-label="Controle da prévia">

@@ -5,8 +5,8 @@ const licenseActions = document.querySelector('#license-actions');
 const projectForm = document.querySelector('#edit-project');
 const titleField = document.querySelector('#project-title');
 const descriptionField = document.querySelector('#project-description');
-const confirmProjectDetails = document.querySelector('#confirm-project-details');
 const cancelLicenseEdit = document.querySelector('#cancel-license-edit');
+const backToSimilarProjects = document.querySelector('#back-to-similar-projects');
 const summarySubmit = document.querySelector('[data-panel="registration-summary"] .primary');
 
 const licenseForm = document.querySelector('#license-form');
@@ -102,8 +102,6 @@ function startRegistration(forRelease = false, idea = '') {
   registrationForRelease = forRelease;
   editingRegistration = undefined;
   selectedLicenses = [];
-  confirmProjectDetails.dataset.step = forRelease ? 'registered' : 'license-offer';
-  confirmProjectDetails.textContent = forRelease ? 'Cadastrar projeto' : 'Confirmar e continuar';
   for (const entry of document.querySelectorAll('#registration > [data-registration-history]')) entry.remove();
   document.querySelector('#project-start-prompt').textContent = forRelease
     ? 'Me conte o que seu projeto faz.'
@@ -117,7 +115,6 @@ function startRegistration(forRelease = false, idea = '') {
   const visible = matches.filter(item => item.dataset.example === group);
   for (const item of matches) item.hidden = !visible.includes(item);
   hasMatches = !forRelease && visible.length > 0;
-  document.querySelector('#back-to-similar-projects').hidden = !hasMatches;
   registrationCode = undefined;
   const intro = document.querySelector('#similar-projects-intro');
   if (typedIdea) {
@@ -150,7 +147,8 @@ function startRegistration(forRelease = false, idea = '') {
   licenseForm.reset();
   renderLicenseOptions(recommendCopilot);
   toolFeedback.textContent = '';
-  const step = typedIdea || hasMatches ? 'results' : 'review';
+  const detailsStep = forRelease ? 'review' : 'license-offer';
+  const step = typedIdea || hasMatches ? 'results' : detailsStep;
   const first = typedIdea ? step : 'describe';
   showStep(step, document.querySelector('[data-panel="' + first + '"]'));
 }
@@ -238,6 +236,7 @@ function showStep(step, firstMessage) {
   const actions = panel?.querySelector('.shortcuts');
   if (actions) resetChoices(actions);
   cancelLicenseEdit.hidden = editingRegistration !== 'licenses';
+  backToSimilarProjects.hidden = !hasMatches || editingRegistration === 'licenses';
   if (step === 'tool') {
     for (const input of licenseForm.querySelectorAll('[name=tool]')) {
       input.checked = !input.disabled && selectedLicenses.includes(input.value);
