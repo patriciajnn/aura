@@ -1,6 +1,7 @@
 (() => {
   const widget = document.querySelector('.report-chat');
   const launcher = widget.querySelector('.report-chat-launcher');
+  const launcherLabel = launcher.querySelector('.report-chat-launcher-label');
   const panel = widget.querySelector('.report-chat-panel');
   const frame = widget.querySelector('.report-chat-frame');
   const close = panel.querySelector('.report-chat-close');
@@ -13,6 +14,7 @@
     launcher.hidden = true;
     if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
     panel.show();
+    launcherLabel.hidden = true;
     expand.focus({preventScroll: true});
   }
 
