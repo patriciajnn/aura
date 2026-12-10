@@ -177,8 +177,6 @@ small, .project-code {
 }
 .is-expanded #sidebar-toggle { margin-inline-end: 4px; }
 #sidebar-toggle:hover { background: var(--aura-hover-border); }
-#sidebar-toggle .app-symbol { transition: transform var(--sidebar-motion); }
-.is-expanded #sidebar-toggle .app-symbol { transform: rotate(180deg); }
 .app-symbol {
   display: inline-grid;
   place-items: center;

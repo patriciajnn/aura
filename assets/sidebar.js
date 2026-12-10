@@ -38,7 +38,7 @@
     const label = mobile.matches && !compact ? 'Fechar menu' : expanded ? 'Recolher menu' : 'Expandir menu';
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.setAttribute('aria-label', label);
-    if (isReport) toggle.title = label + '.';
+    toggle.title = label;
   }
 
   function renderWithoutMotion(expanded) {

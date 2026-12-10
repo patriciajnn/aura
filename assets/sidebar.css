@@ -35,6 +35,9 @@
 :is(#app-sidebar, #dashboard-sidebar) :is(#sidebar-toggle, #collapse) { border-radius: 999px; }
 #app-sidebar [aria-current="page"], #dashboard-sidebar .navitem.active { background: #24574e; }
 #app-sidebar :focus-visible, #dashboard-sidebar :focus-visible { outline-color: #a7f3d0; }
+.sidebar-toggle-collapse,
+:is(#sidebar-toggle, #collapse)[aria-expanded="true"] .sidebar-toggle-expand { display: none; }
+:is(#sidebar-toggle, #collapse)[aria-expanded="true"] .sidebar-toggle-collapse { display: inline; }
 
 .mobile-menu-bar, .mobile-menu-backdrop, .mobile-menu-close-icon { display: none; }
 
