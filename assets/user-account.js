@@ -77,8 +77,8 @@
 
   menu.addEventListener('click', event => {
     const option = event.target.closest('[role="menuitemradio"]');
-    if (option?.getAttribute('aria-checked') !== 'true') return;
-    event.preventDefault();
+    if (!option) return;
+    if (option.matches('a[aria-checked="true"]')) event.preventDefault();
     close({restoreFocus: true});
   });
 

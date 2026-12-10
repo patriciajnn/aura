@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
   <link rel="stylesheet" href="aura-responde/style.css?tema=25">
-  <link rel="stylesheet" href="assets/user-account.css?sidebar=13">
+  <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
   <script src="aura-responde/preview.js?texto=6" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
-  <script src="aura-responde/avaliacao.js?fluxo=2" defer></script>
+  <script src="aura-responde/avaliacao.js?fluxo=3" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
-  <script src="assets/user-account.js?notificacoes=5" defer></script>
+  <script src="assets/user-account.js?perfil=6" defer></script>
   <link rel="stylesheet" href="assets/sidebar.css?nav=14">
 </head>
 <body>
@@ -68,19 +68,27 @@
         <img class="user-account-avatar" src="assets/images/jorge-avatar-ficticio.png" width="32" height="32" alt="">
         <span class="user-account-details"><strong>Jorge Silva</strong><small>Colaborador</small></span>
       </button>
-      <div class="user-account-menu" id="user-account-menu" role="menu" aria-labelledby="user-account-menu-label" hidden>
-        <p class="user-account-menu-label" id="user-account-menu-label">Cenários da prévia</p>
-        <a href="?cenario=primeiro" role="menuitemradio" aria-checked="true" tabindex="-1">Primeiro uso</a>
-        <a href="?cenario=retorno-sem-projetos" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno sem projetos</a>
-        <a href="?cenario=projeto-unico" role="menuitemradio" aria-checked="false" tabindex="-1">Um projeto para avaliar</a>
-        <a href="?cenario=pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Dois projetos para avaliar</a>
-        <a href="?cenario=licencas-pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licenças pendentes</a>
-        <a href="?cenario=licencas-parciais" role="menuitemradio" aria-checked="false" tabindex="-1">Uma licença aprovada e outra pendente</a>
-        <a href="?cenario=licencas-existentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licença ativa e pedido em andamento</a>
-        <a href="?cenario=varias-novidades" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno com várias novidades</a>
-        <a href="?cenario=licenca-reprovada" role="menuitemradio" aria-checked="false" tabindex="-1">Licença reprovada</a>
-        <a href="?cenario=fora-do-escopo" role="menuitemradio" aria-checked="false" tabindex="-1">Pergunta fora do escopo</a>
-        <a href="?cenario=liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</a>
+      <div class="user-account-menu" id="user-account-menu" role="menu" aria-label="Perfis e cenários da prévia" hidden>
+        <div role="group" aria-labelledby="profile-report-label">
+          <p class="user-account-menu-label" id="profile-report-label">Relatório Executivo</p>
+          <a href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html" data-report-view="executivo" role="menuitemradio" aria-checked="false" tabindex="-1">CEO ou COO</a>
+          <a href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html?visao=diretor" data-report-view="diretor" role="menuitemradio" aria-checked="false" tabindex="-1">Diretor</a>
+          <a href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html?visao=gerente" data-report-view="gerente" role="menuitemradio" aria-checked="false" tabindex="-1">Gerente Executivo ou Gerente</a>
+        </div>
+        <div role="group" aria-labelledby="profile-aura-label">
+          <p class="user-account-menu-label" id="profile-aura-label">Aura Responde</p>
+          <a href="?cenario=primeiro" data-aura-scenario="primeiro" role="menuitemradio" aria-checked="true" tabindex="-1">Primeiro uso</a>
+          <a href="?cenario=retorno-sem-projetos" data-aura-scenario="retorno-sem-projetos" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno sem projetos</a>
+          <a href="?cenario=projeto-unico" data-aura-scenario="projeto-unico" role="menuitemradio" aria-checked="false" tabindex="-1">Um projeto para avaliar</a>
+          <a href="?cenario=pendentes" data-aura-scenario="pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Dois projetos para avaliar</a>
+          <a href="?cenario=licencas-pendentes" data-aura-scenario="licencas-pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licenças pendentes</a>
+          <a href="?cenario=licencas-parciais" data-aura-scenario="licencas-parciais" role="menuitemradio" aria-checked="false" tabindex="-1">Uma licença aprovada e outra pendente</a>
+          <a href="?cenario=licencas-existentes" data-aura-scenario="licencas-existentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licença ativa e pedido em andamento</a>
+          <a href="?cenario=varias-novidades" data-aura-scenario="varias-novidades" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno com várias novidades</a>
+          <a href="?cenario=licenca-reprovada" data-aura-scenario="licenca-reprovada" role="menuitemradio" aria-checked="false" tabindex="-1">Licença reprovada</a>
+          <a href="?cenario=fora-do-escopo" data-aura-scenario="fora-do-escopo" role="menuitemradio" aria-checked="false" tabindex="-1">Pergunta fora do escopo</a>
+          <a href="?cenario=liberados" data-aura-scenario="liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</a>
+        </div>
       </div>
     </div></div></aside>
   <main class="shell" id="aura-responde">

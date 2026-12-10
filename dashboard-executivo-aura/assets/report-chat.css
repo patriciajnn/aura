@@ -49,22 +49,19 @@ html:has(#report-detail-layer:modal) {
   gap: 4px;
   min-width: 48px;
   height: 48px;
-  padding: 0;
+  padding-inline: 3px 16px;
   border: 1px solid #41635E;
   border-radius: 999px;
   background: #0A2F2A;
   box-shadow: 0 4px 12px rgb(30 48 70 / 16%);
 }
 .report-chat-launcher[hidden] { display: none; }
-.report-chat-launcher:has(.report-chat-launcher-label:not([hidden])) {
-  padding-inline: 3px 16px;
-}
 .report-chat-launcher-label {
   color: #fff;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  transform: translateY(1px);
+  transform: translateY(-1px);
 }
 .report-chat-launcher img { display: block; width: 36px; height: 36px; }
 .report-chat-launcher:hover { background: #19453E; }

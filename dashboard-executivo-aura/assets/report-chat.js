@@ -1,7 +1,6 @@
 (() => {
   const widget = document.querySelector('.report-chat');
   const launcher = widget.querySelector('.report-chat-launcher');
-  const launcherLabel = launcher.querySelector('.report-chat-launcher-label');
   const panel = widget.querySelector('.report-chat-panel');
   const frame = widget.querySelector('.report-chat-frame');
   const close = panel.querySelector('.report-chat-close');
@@ -14,7 +13,6 @@
     launcher.hidden = true;
     if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
     panel.show();
-    launcherLabel.hidden = true;
     expand.focus({preventScroll: true});
   }
 
@@ -59,6 +57,21 @@
   }
 
   launcher.addEventListener('click', openPanel);
+  const profileMenu = document.querySelector('.user-account-menu');
+  const scenarioButtons = [...profileMenu.querySelectorAll('button[data-aura-scenario]')];
+  profileMenu.addEventListener('click', event => {
+    const option = event.target.closest('button[data-aura-scenario]');
+    if (!option) return;
+    const source = new URL(frame.dataset.src, location.href);
+    source.searchParams.set('cenario', option.dataset.auraScenario);
+    if (frame.src !== source.href) frame.src = source.href;
+    for (const button of scenarioButtons) button.setAttribute('aria-checked', String(button === option));
+    if (document.documentElement.classList.contains('mobile-navigation-open')) {
+      document.querySelector('#collapse').click();
+    }
+    openPanel();
+    expand.focus({preventScroll: true});
+  });
   expand.addEventListener('click', () => {
     if (panel.matches(':modal')) {
       reduceChat();

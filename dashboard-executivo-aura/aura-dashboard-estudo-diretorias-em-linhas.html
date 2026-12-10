@@ -221,7 +221,7 @@ body{--item-hover:#edf2f7;--item-pressed:#dbe7f5;--item-selected:#e5edf7;--item-
 .vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]>th,.vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]>td{background:var(--item-selected)}
 .vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:hover>th,.vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:hover>td{background:var(--item-selected-hover)}
 .vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:active>th,.vp-comparison-table>tbody>.vp-compare-row[aria-selected="true"]:active>td{background:var(--item-pressed)}
-</style><link rel="stylesheet" href="../assets/user-account.css?sidebar=13"><script src="../assets/user-account.js?notificacoes=5" defer></script><style id="directory-rows-study">
+</style><link rel="stylesheet" href="../assets/user-account.css?sidebar=14"><script src="../assets/user-account.js?perfil=6" defer></script><style id="directory-rows-study">
 /* Separate study: one directory per row, sharing the VP indicators. */
 .vp-workbench.directory-layout-study{
  container:director-study / inline-size;
@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=14"><link rel="stylesheet" href="assets/visual-theme.css?paleta=49"><link rel="stylesheet" href="assets/report-chat.css?ui=14"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=14"><link rel="stylesheet" href="assets/visual-theme.css?paleta=49"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -554,11 +554,27 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
     <img class="user-account-avatar" src="../assets/images/jorge-avatar-ficticio.png" width="32" height="32" alt="">
     <span class="user-account-details"><strong>Jorge Silva</strong><small data-current-profile>CEO ou COO</small></span>
   </button>
-  <div class="user-account-menu" id="user-account-menu" role="menu" aria-labelledby="user-account-menu-label" hidden>
-    <p class="user-account-menu-label" id="user-account-menu-label">Perfis da prévia</p>
-    <a href="aura-dashboard-estudo-diretorias-em-linhas.html" data-report-view="executivo" role="menuitemradio" aria-checked="true" tabindex="-1">CEO ou COO</a>
-    <a href="?visao=diretor" data-report-view="diretor" role="menuitemradio" aria-checked="false" tabindex="-1">Diretor</a>
-    <a href="?visao=gerente" data-report-view="gerente" role="menuitemradio" aria-checked="false" tabindex="-1">Gerente Executivo ou Gerente</a>
+  <div class="user-account-menu" id="user-account-menu" role="menu" aria-label="Perfis e cenários da prévia" hidden>
+    <div role="group" aria-labelledby="profile-report-label">
+      <p class="user-account-menu-label" id="profile-report-label">Relatório Executivo</p>
+      <a href="aura-dashboard-estudo-diretorias-em-linhas.html" data-report-view="executivo" role="menuitemradio" aria-checked="true" tabindex="-1">CEO ou COO</a>
+      <a href="?visao=diretor" data-report-view="diretor" role="menuitemradio" aria-checked="false" tabindex="-1">Diretor</a>
+      <a href="?visao=gerente" data-report-view="gerente" role="menuitemradio" aria-checked="false" tabindex="-1">Gerente Executivo ou Gerente</a>
+    </div>
+    <div role="group" aria-labelledby="profile-aura-label">
+      <p class="user-account-menu-label" id="profile-aura-label">Aura Responde</p>
+      <button type="button" data-aura-scenario="primeiro" role="menuitemradio" aria-checked="true" tabindex="-1">Primeiro uso</button>
+      <button type="button" data-aura-scenario="retorno-sem-projetos" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno sem projetos</button>
+      <button type="button" data-aura-scenario="projeto-unico" role="menuitemradio" aria-checked="false" tabindex="-1">Um projeto para avaliar</button>
+      <button type="button" data-aura-scenario="pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Dois projetos para avaliar</button>
+      <button type="button" data-aura-scenario="licencas-pendentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licenças pendentes</button>
+      <button type="button" data-aura-scenario="licencas-parciais" role="menuitemradio" aria-checked="false" tabindex="-1">Uma licença aprovada e outra pendente</button>
+      <button type="button" data-aura-scenario="licencas-existentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licença ativa e pedido em andamento</button>
+      <button type="button" data-aura-scenario="varias-novidades" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno com várias novidades</button>
+      <button type="button" data-aura-scenario="licenca-reprovada" role="menuitemradio" aria-checked="false" tabindex="-1">Licença reprovada</button>
+      <button type="button" data-aura-scenario="fora-do-escopo" role="menuitemradio" aria-checked="false" tabindex="-1">Pergunta fora do escopo</button>
+      <button type="button" data-aura-scenario="liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</button>
+    </div>
   </div>
 </div></div></aside><main id="executivo"><div class="report-content"><div class="report-toolbar"><div class="report-heading"><h1><span class="txt" style="font-family: &quot;RD Modern&quot;,sans-serif;font-weight:700;font-size:20px;color:#303030">Relatório Executivo</span></h1><p id="report-directory" hidden></p></div><div class="report-mobile-filters" hidden>
   <button class="report-filter-toggle" type="button" aria-expanded="false" aria-controls="dashboard-filters">
@@ -1725,11 +1741,11 @@ function prepareStickyTableHeaders(){
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro&amp;ui=15"></iframe>
+    <iframe class="report-chat-frame" title="Conversa com a Aura" data-src="../index.html?modo=compacto&amp;conversa=relatorio&amp;cenario=primeiro&amp;ui=16"></iframe>
   </dialog>
 </div>
 </dialog>
-<script src="assets/report-chat.js?ui=7" defer></script>
+<script src="assets/report-chat.js?ui=8" defer></script>
 <script src="../aura-responde/mobile-keyboard.js?ui=2" defer></script>
 <script src="assets/report-kpi-labels.js" defer></script>
 <script src="assets/report-mobile-filters.js" defer></script>
