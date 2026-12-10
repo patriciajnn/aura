@@ -425,9 +425,7 @@
       for (const message of active.children) {
         if (!message.hidden) {
           const archived = archiveChatMessage(message, welcome, active);
-          if ((completed || resumeCode) && ['registered', 'reuse'].includes(message.dataset.panel)) {
-            confirmation = archived;
-          }
+          if (completed || resumeCode) confirmation = archived;
         }
       }
     }
