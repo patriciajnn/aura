@@ -130,18 +130,15 @@ body[data-report-view="diretor"] .report-content > .overview {
   font-size: clamp(24px, 3.3cqi, 32px) !important;
 }
 .report-content .kpi-supporting {
+  align-self: flex-end;
   flex-shrink: 0;
   white-space: nowrap;
-  transform: none;
+  transform: translateY(-4px);
 }
 .report-content .kpi-supporting > .txt {
   white-space: nowrap;
   flex-shrink: 0;
 }
-@container report (min-width: 480px) {
-  .report-content .kpi-supporting { transform: translateY(-3px); }
-}
-
 @container report (max-width: 979px) {
   .report-content .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .report-content .kpis > .kpi:nth-child(n) { grid-column: span 2; }
