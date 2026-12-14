@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=63"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=64"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -646,6 +646,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   clearTimeout(openTimer);clearTimeout(categoryExitTimer);cancelAnimationFrame(moveFrame);
   openTimer=null;moveFrame=null;activeRow=null;point=null;
   tooltip.removeAttribute('data-copyable');
+  tooltip.removeAttribute('data-indicator-tooltip');
   tooltip.classList.remove('is-visible');
   if(!tooltip.hidden&&closeTimer===null){
    if(FADE_DURATION===0)tooltip.hidden=true;
@@ -657,6 +658,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   clearTimeout(closeTimer);closeTimer=null;
   tooltip.textContent=content(activeRow);
   tooltip.toggleAttribute('data-copyable',activeRow.hasAttribute('data-category-tooltip'));
+  tooltip.toggleAttribute('data-indicator-tooltip',activeRow.matches('.kpis > .kpi'));
   tooltip.hidden=false;position();
   void tooltip.offsetWidth;
   tooltip.classList.add('is-visible');

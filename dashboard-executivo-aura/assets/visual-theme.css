@@ -523,7 +523,9 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   outline: 2px solid var(--item-focus);
   outline-offset: -2px;
 }
-.report-content .kpi[data-category-tooltip] { cursor: default; }
+.report-content .kpi[data-category-tooltip],
+.report-content .kpi[data-category-tooltip] *,
+#chart-item-tooltip[data-indicator-tooltip] { cursor: default; }
 .project-cost-tooltip {
   position: fixed;
   inset: auto;
