@@ -58,6 +58,15 @@ body[data-report-view="diretor"] .report-content > .overview {
   .report-content { --report-section-title-min: var(--sizing-medium); }
 }
 #report-consumption-title { min-block-size: var(--report-section-title-min, 0px); }
+#report-consumption-title::after { order: 1; }
+#report-consumption-title .vp-alert-filter {
+  order: 2;
+  width: min(52%, 180px);
+  min-width: 0;
+  margin: 0;
+}
+#report-consumption-title .vp-alert-filter > .pulso-field { width: 100%; min-width: 0; }
+.vp-comparison-table > tbody[data-outside-cost-filter] { display: none; }
 .sectiontitle.project-toolbar {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -82,9 +91,9 @@ body[data-report-view="diretor"] .report-content > .overview {
   grid-area: filters;
   justify-self: end;
 }
-@container report (min-width: 700px) {
+@container report (min-width: 870px) {
   .sectiontitle.project-toolbar {
-    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 528px);
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 620px);
     grid-template-rows: minmax(var(--report-section-title-min, 0px), auto);
     grid-template-areas: "title divider sort filters";
   }
@@ -97,6 +106,8 @@ body[data-report-view="diretor"] .report-content > .overview {
     transform: translateY(calc(var(--sizing-medium) / 2));
   }
 }
+.report-content .project-toolbar .filter-fields { width: min(100%, 620px); }
+.project-toolbar .filter-fields > .pulso-field:has([aria-label="Tipo de alerta"]) { flex-basis: 210px; }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
   margin-block-end: var(--report-card-gap);
@@ -512,6 +523,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   outline: 2px solid var(--item-focus);
   outline-offset: -2px;
 }
+.report-content .kpi[data-category-tooltip] { cursor: default; }
 .project-cost-tooltip {
   position: fixed;
   inset: auto;
