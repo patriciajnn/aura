@@ -365,9 +365,9 @@ th[aria-sort] .table-sort-indicator,
   inset-block-start: 2px;
   display: none;
   color: var(--report-alert);
-  font-size: 14px;
-  line-height: 1;
+  font: normal 14px/1 AuraPulsoIcons;
 }
+.directory-cost-indicator::before { content: "\ea15"; }
 .directory-trigger[data-high-cost] .directory-cost-indicator { display: block; }
 .project-alert-trigger:is(:hover, :active) {
   color: var(--report-alert-emphasis);
