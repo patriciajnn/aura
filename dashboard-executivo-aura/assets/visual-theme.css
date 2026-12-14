@@ -216,25 +216,20 @@ body[data-report-view="diretor"] .report-content > .overview {
 .tools-view-more {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  margin-inline-start: -8px;
-  padding: 0 6px;
+  justify-content: center;
+  min-height: var(--sizing-mediumlarge, 40px);
+  margin-inline-start: -16px;
+  padding: 0 14px;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--border-radius-pill, 999px);
   background: transparent;
   color: var(--report-vp-accent);
   text-decoration: underline solid;
   cursor: pointer;
   font: 600 14px/20px "RD Modern", sans-serif;
 }
-.tools-view-more:hover {
-  border-color: var(--item-hover-border);
-  background: var(--item-hover);
-}
-.tools-view-more:active {
-  border-color: var(--item-pressed-border);
-  background: var(--item-pressed);
-}
+.tools-view-more:hover { background: var(--item-selected); }
+.tools-view-more:active { background: var(--item-pressed); }
 .tools-view-more:focus-visible {
   border-color: var(--report-vp-accent);
   outline: none;
