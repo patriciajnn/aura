@@ -357,18 +357,33 @@ th[aria-sort] .table-sort-indicator,
 .project-alert-trigger { color: var(--report-alert); }
 .vp-workbench.directory-layout-study .director .directory-info > .txt {
   position: relative;
-  padding-inline-start: 18px;
+  padding-inline-start: 26px;
 }
 .directory-cost-indicator {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: 2px;
+  inset-block-start: 0;
   display: none;
   color: var(--report-alert);
-  font: normal 14px/1 AuraPulsoIcons;
+  font: normal 20px/1 AuraPulsoIcons;
 }
 .directory-cost-indicator::before { content: "\ea15"; }
 .directory-trigger[data-high-cost] .directory-cost-indicator { display: block; }
+.vp-comparison-table-wrap, .sticky-table-context.vp {
+  --project-row-inset: 8px;
+  --project-alert-space: 28px;
+}
+:is(.vp-comparison-table-wrap, .sticky-table-context.vp) .vp-comparison-table >
+  :is(thead, tbody) > :is(tr:first-child, .vp-compare-row) > th:first-child {
+  padding-inline-start: calc(var(--project-row-inset) + var(--project-alert-space)) !important;
+}
+.vp-cost-alert {
+  position: absolute;
+  inset-inline-start: var(--project-row-inset);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
 .project-alert-trigger:is(:hover, :active) {
   color: var(--report-alert-emphasis);
   background: var(--report-alert-fill);
@@ -785,7 +800,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
     font-size: var(--font-size-fourpulse, 16px);
   }
 
-  :is(#projetos, .sticky-table-context.recent) { --project-alert-space: 32px; }
+  :is(#projetos, .sticky-table-context.recent, .vp-comparison-table-wrap, .sticky-table-context.vp) { --project-alert-space: 32px; }
   #project-table-viewport .project-alert-indicator { inset-block-start: 6px; }
   #project-table-viewport > table > tbody > tr > .project-name-cell { padding-inline-end: 12px; }
   #project-table-viewport .project-name-cell > .txt {

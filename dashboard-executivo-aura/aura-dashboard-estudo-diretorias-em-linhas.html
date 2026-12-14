@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=57"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=58"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -612,6 +612,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  };
  let activeRow=null,point=null,openTimer=null,closeTimer=null,moveFrame=null,categoryExitTimer=null;
  const content=row=>{
+  if(row.dataset.reportTooltip)return row.dataset.reportTooltip;
   if(row.hasAttribute('data-category-tooltip'))return categoryDescriptions[row.textContent.trim()];
   if(row.matches('.directory-info>.txt'))return row.textContent.trim().replace(/\.?$/,'.');
   const name=row.querySelector('.txt').textContent.trim();
@@ -694,8 +695,10 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   label.setAttribute('aria-description',description);
   label.tabIndex=0;
  });
+ const categoryTrigger=target=>target?.closest('[data-category-tooltip]')
+  ||target?.closest('.directory-trigger[data-high-cost]')?.querySelector('.directory-cost-indicator');
  const showCategory=(event,hover)=>{
-  const label=event.target.closest('[data-category-tooltip]');
+  const label=hover?event.target.closest('[data-category-tooltip]'):categoryTrigger(event.target);
   if(!label || (hover&&label.contains(event.relatedTarget)))return;
   if(activeRow===label&&!tooltip.hidden){
    clearTimeout(categoryExitTimer);
@@ -706,7 +709,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   else show();
  };
  const leaveCategory=target=>{
-  if(tooltip.contains(target)||activeRow.contains(target)||activeRow===document.activeElement)return;
+  if(tooltip.contains(target)||activeRow.contains(target)||categoryTrigger(document.activeElement)===activeRow)return;
   if(tooltip.hidden){hide();return;}
   clearTimeout(categoryExitTimer);
   categoryExitTimer=setTimeout(hide,180);
@@ -721,7 +724,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  });
  document.addEventListener('focusin',event=>showCategory(event,false));
  document.addEventListener('focusout',event=>{
-  if(activeRow===event.target&&activeRow.hasAttribute('data-category-tooltip')&&!tooltip.matches(':hover'))hide();
+  if(activeRow?.hasAttribute('data-category-tooltip')&&activeRow===categoryTrigger(event.target)&&!tooltip.matches(':hover'))hide();
  });
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&activeRow?.hasAttribute('data-category-tooltip')){
@@ -732,6 +735,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  window.addEventListener('scroll',hide,{passive:true,capture:true});
  window.addEventListener('resize',hide);
  window.addEventListener('blur',hide);
+ document.addEventListener('report-detail-open',hide);
 })();
 </script><div id="project-selection-feedback" class="project-selection-feedback" aria-live="polite"></div><script>
 (()=>{
@@ -989,13 +993,14 @@ const allocateDashboardTotal=(total,shares)=>{
   {total:500,trained:325,involved:90},
  ];
  const alert=sheet.querySelector('.directory-cost-alert');
- let active=null,closeTimer=null;
+ let active=null,returnFocusTo=null,closeTimer=null;
  const setText=(id,text)=>document.getElementById(id).textContent=text;
- const open=button=>{
+ const open=(button,origin=button)=>{
   sheet.dispatchEvent(new CustomEvent("report-detail-open", {bubbles:true}));
   clearTimeout(closeTimer);
   active?.setAttribute('aria-expanded','false');
   active=button;button.setAttribute('aria-expanded','true');
+  returnFocusTo=origin;
   const pane=button.closest('.vp-detail-pane');
   const summary=pane.closest('.vp-inline-detail-row').previousElementSibling;
   const siblings=Array.from(pane.querySelectorAll('.directory-trigger:not([hidden])'));
@@ -1044,10 +1049,11 @@ const allocateDashboardTotal=(total,shares)=>{
   if(sheet.hidden||!sheet.classList.contains('is-open'))return;
   sheet.classList.remove('is-open');
   const origin=active;
+  const returnTarget=returnFocusTo;
   const finish=()=>{
    hideReportDetail(sheet);
    origin?.setAttribute('aria-expanded','false');if(active===origin)active=null;
-   const target=origin?.getClientRects().length?origin:origin?.closest('.vp-inline-detail-row')?.previousElementSibling?.querySelector('.vp-action button');
+   const target=returnTarget?.getClientRects().length?returnTarget:origin?.closest('.vp-inline-detail-row')?.previousElementSibling?.querySelector('.vp-action button');
    if(restoreFocus)target?.focus({preventScroll:true});
   };
   if(immediate||reduced.matches)finish();else closeTimer=setTimeout(finish,240);
@@ -1056,10 +1062,55 @@ const allocateDashboardTotal=(total,shares)=>{
   const icon=document.createElement('i');
   icon.className='directory-cost-indicator';
   icon.setAttribute('aria-hidden','true');
+  icon.setAttribute('data-category-tooltip','');
+  icon.dataset.reportTooltip='Custo acima da média.\n[descricao do alerta]';
   button.querySelector('.directory-info>.txt').prepend(icon);
   markDirectoryCost(button,consolidatedDirectoryCosts.get(button),averageOtherDirectories(consolidatedDirectoryCosts,button));
   button.onclick=()=>open(button);
  }
+ const vpTable=document.querySelector('.vp-comparison-table');
+ const flaggedDirectories=group=>Array.from(group.querySelectorAll('.directory-trigger[data-high-cost]:not([hidden])'));
+ const vpAlerts=new Map();
+ for(const group of vpTable.querySelectorAll('.vp-open-group')){
+  const heading=group.querySelector('.vp-compare-row > th');
+  const expand=group.querySelector('.vp-action button');
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='vp-cost-alert project-alert-trigger';
+  button.hidden=true;
+  button.setAttribute('data-category-tooltip','');
+  button.innerHTML='<i class="rdicon-warning" aria-hidden="true"></i>';
+  button.addEventListener('click',()=>{
+   const directories=flaggedDirectories(group);
+   if(directories.length===1){
+    open(directories[0],button);
+   }else if(directories.length>1){
+    if(expand.getAttribute('aria-expanded')==='false')expand.click();
+    directories[0].focus();
+   }
+  });
+  vpAlerts.set(group,button);
+  heading.prepend(button);
+ }
+ function updateVpAlerts(){
+  for(const [group,button] of vpAlerts){
+   const names=flaggedDirectories(group).map(directory=>directory.querySelector('.directory-info>.txt').textContent.trim());
+   button.hidden=!names.length;
+   if(!names.length)continue;
+   if(names.length===1){
+    button.setAttribute('aria-label','Abrir diretoria '+names[0]);
+    button.setAttribute('aria-haspopup','dialog');
+    button.dataset.reportTooltip='Diretoria '+names[0]+' com custos acima da média.';
+   }else{
+    button.setAttribute('aria-label','Ver diretorias com custos acima da média');
+    button.removeAttribute('aria-haspopup');
+    button.dataset.reportTooltip='Diretorias com custos acima da média:\n'+names.join('\n');
+   }
+   button.setAttribute('aria-description',button.dataset.reportTooltip);
+  }
+ }
+ vpTable.addEventListener('table-values-change',updateVpAlerts);
+ updateVpAlerts();
  bindReportDetailPanel(sheet,close);
 })();
 </script>
