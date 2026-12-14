@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=59"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=60"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -1130,10 +1130,11 @@ const allocateDashboardTotal=(total,shares)=>{
   <div class="directory-sheet-metrics-wrap"><dl class="directory-sheet-metrics project-financial-metrics" aria-label="Indicadores financeiros do projeto">
    <div class="directory-sheet-metric project-cost-metric"><dt><button type="button" class="project-cost-info" aria-describedby="project-monthly-description">Custo<br>mensal</button></dt><dd id="project-sheet-monthly"></dd></div>
    <div class="directory-sheet-metric project-cost-metric"><dt><button type="button" class="project-cost-info" aria-describedby="project-total-description">Custo total<br>com IA</button></dt><dd id="project-sheet-total"></dd></div>
-   <div class="directory-sheet-metric"><dt>Retorno<br> do projeto</dt><dd id="project-sheet-return"></dd></div>
+   <div class="directory-sheet-metric project-cost-metric"><dt><button type="button" class="project-cost-info" aria-describedby="project-return-description">Retorno<br>do projeto</button></dt><dd id="project-sheet-return"></dd></div>
   </dl></div>
   <p class="project-cost-tooltip" id="project-monthly-description" role="tooltip" popover="manual">[descricao do custo]</p>
   <p class="project-cost-tooltip" id="project-total-description" role="tooltip" popover="manual">[descricao do custo]</p>
+  <p class="project-cost-tooltip" id="project-return-description" role="tooltip" popover="manual">[descricao]</p>
   <dl class="project-sheet-fields" id="project-sheet-fields">
    <div><dt>Código do projeto:</dt><dd id="project-sheet-code"></dd></div>
    <div><dt>Descrição:</dt><dd id="project-sheet-description"></dd></div>
