@@ -216,7 +216,6 @@ body[data-report-view="diretor"] .report-content > .overview {
 .tools-view-more {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 44px;
   margin-inline-start: -8px;
   padding: 0 6px;
@@ -224,10 +223,10 @@ body[data-report-view="diretor"] .report-content > .overview {
   border-radius: 6px;
   background: transparent;
   color: var(--report-vp-accent);
+  text-decoration: underline solid;
   cursor: pointer;
   font: 600 14px/20px "RD Modern", sans-serif;
 }
-.tools-view-more svg { width: 16px; height: 16px; }
 .tools-view-more:hover {
   border-color: var(--item-hover-border);
   background: var(--item-hover);
