@@ -369,6 +369,7 @@ th[aria-sort] .table-sort-indicator,
 }
 .directory-cost-indicator::before { content: "\ea15"; }
 .directory-trigger[data-high-cost] .directory-cost-indicator { display: block; }
+.directory-trigger .directory-cost-indicator { cursor: pointer; }
 .vp-comparison-table-wrap, .sticky-table-context.vp {
   --project-row-inset: 8px;
   --project-alert-space: 28px;
