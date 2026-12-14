@@ -526,6 +526,9 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .directory-sheet .directory-consumption-table > tbody .txt {
   font-weight: 400 !important;
 }
+@media (hover: hover) {
+  #directory-sidesheet .directory-consumption-table > tbody > tr:hover { background: var(--item-hover); }
+}
 .directory-sheet .directory-consumption-table > tfoot .txt {
   color: var(--report-ink) !important;
   font-weight: 600 !important;
