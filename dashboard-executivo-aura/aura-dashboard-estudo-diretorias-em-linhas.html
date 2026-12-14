@@ -949,20 +949,24 @@ function averageOtherDirectories(costs, current){
  const peers=Array.from(costs).filter(([id])=>id!==current);
  return peers.length?peers.reduce((sum,[,cost])=>sum+cost,0)/peers.length:null;
 }
-const hasHighDirectoryCost=(cost,average)=>average>0&&cost>=average*directoryCostThreshold;
+// Keep a single-directory example and a multiple-directory example in the preview.
+const costAlertPreviewVps=new Set(['Comercial','Operações de Farmácias']);
+const hasHighDirectoryCost=(vp,cost,average)=>
+ costAlertPreviewVps.has(vp)&&average>0&&cost>=average*directoryCostThreshold;
 const consolidatedDirectoryCosts=new Map(Array.from(
  document.querySelectorAll('.directory-trigger:not([data-filter-only])'),button=>[
   button,readDashboardNumber(button.querySelector('[data-indicator="cost"] .directory-study-value').textContent)
  ]
 ));
 function markDirectoryCost(button,cost,average){
- const above=hasHighDirectoryCost(cost,average);
+ const vp=button.closest('.vp-open-group').querySelector('.vp-compare-row th>.txt').textContent.trim();
+ const above=hasHighDirectoryCost(vp,cost,average);
  button.toggleAttribute('data-high-cost',above);
  if(above)button.setAttribute('aria-description','Custo acima da média.');
  else button.removeAttribute('aria-description');
 }
-function showDirectoryCostAlert(alert,cost,average){
- const above=hasHighDirectoryCost(cost,average);
+function showDirectoryCostAlert(alert,vp,cost,average){
+ const above=hasHighDirectoryCost(vp,cost,average);
  alert.hidden=!above;
  if(above&&alert.classList.contains('report-director-cost-alert')){
   alert.querySelector('p').textContent=
@@ -1011,7 +1015,8 @@ const allocateDashboardTotal=(total,shares)=>{
   const costCents=Math.round(readDashboardNumber(button.querySelector('[data-indicator="cost"] .directory-study-value').textContent)*100);
   const filtered=summary.hasAttribute('data-filtered')?JSON.parse(button.dataset.filteredDetails):null;
   setText('directory-sheet-title','Diretoria '+button.querySelector('.directory-info>.txt').textContent.trim());
-  setText('directory-sheet-context',formatReportVp(summary.querySelector('th>.txt').textContent.trim()));
+  const vp=summary.querySelector('th>.txt').textContent.trim();
+  setText('directory-sheet-context',formatReportVp(vp));
   const projectCount=indicator=>readDashboardNumber(button.querySelector('[data-indicator="'+indicator+'"] .directory-study-value').textContent);
   const registered=projectCount('registered');
   const inProduction=projectCount('projects');
@@ -1024,7 +1029,7 @@ const allocateDashboardTotal=(total,shares)=>{
   setText('directory-sheet-cost','R$ '+money.format(costCents/100));
   setText('directory-sheet-trained',staffRate(staff.trained));
   setText('directory-sheet-people',staffRate(filtered?.people??staff.involved));
-  showDirectoryCostAlert(alert,costCents/100,filtered?filtered.peerCostAverage:averageOtherDirectories(consolidatedDirectoryCosts,button));
+  showDirectoryCostAlert(alert,vp,costCents/100,filtered?filtered.peerCostAverage:averageOtherDirectories(consolidatedDirectoryCosts,button));
   const table=pane.querySelector('.vp-consumption table').cloneNode(true);
   for(const label of table.querySelectorAll('[data-category-tooltip]')){
    label.removeAttribute('data-category-tooltip');
@@ -1870,7 +1875,7 @@ function prepareStickyTableHeaders(){
       renderFilteredTools(scope.length?toolCatalog.map(tool=>[tool,scope.filter(project=>project.tools.includes(tool)).length]):[]);
     }
     if(directorConsumption){
-      showDirectoryCostAlert(directorAlert,cost,peerAverage(directorDirectory.vp,directorDirectory.name));
+      showDirectoryCostAlert(directorAlert,directorDirectory.vp,cost,peerAverage(directorDirectory.vp,directorDirectory.name));
       const {usage,costs}=consumptionTotals(scope);
       Array.from(directorConsumption.tBodies[0].rows).forEach((row,index)=>{
         row.cells[1].querySelector('.txt').textContent=integer(usage[index]);
