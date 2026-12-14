@@ -508,8 +508,9 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   text-align: start;
   cursor: inherit;
 }
-@media (hover: hover) {
-  #project-sidesheet .project-cost-metric:hover { background: var(--item-hover); }
+.report-content .kpi[data-category-tooltip]:focus-visible {
+  outline: 2px solid var(--item-focus);
+  outline-offset: -2px;
 }
 .project-cost-tooltip {
   position: fixed;

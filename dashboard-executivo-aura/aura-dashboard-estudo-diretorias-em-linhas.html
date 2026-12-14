@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=61"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=62"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -695,6 +695,12 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   label.setAttribute('aria-description',description);
   label.tabIndex=0;
  });
+ for(const indicator of document.querySelectorAll('.report-content .kpis > .kpi')){
+  indicator.setAttribute('data-category-tooltip','');
+  indicator.dataset.reportTooltip='[descricao]';
+  indicator.setAttribute('aria-description',indicator.dataset.reportTooltip);
+  indicator.tabIndex=0;
+ }
  const categoryTrigger=target=>target?.closest('[data-category-tooltip]')
   ||target?.closest('.directory-trigger[data-high-cost]')?.querySelector('.directory-cost-indicator');
  const showCategory=(event,hover)=>{
@@ -725,6 +731,11 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  document.addEventListener('focusin',event=>showCategory(event,false));
  document.addEventListener('focusout',event=>{
   if(activeRow?.hasAttribute('data-category-tooltip')&&activeRow===categoryTrigger(event.target)&&!tooltip.matches(':hover'))hide();
+ });
+ document.addEventListener('click',event=>{
+  if(event.pointerType!=='touch'&&!matchMedia('(hover: none)').matches)return;
+  if(event.target.closest('.kpis > .kpi'))showCategory(event,false);
+  else if(activeRow?.matches('.kpis > .kpi')&&!tooltip.contains(event.target))hide();
  });
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&activeRow?.hasAttribute('data-category-tooltip')){
