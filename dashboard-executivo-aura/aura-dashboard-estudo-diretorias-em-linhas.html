@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=71"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=72"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -1893,6 +1893,14 @@ function prepareStickyTableHeaders(){
   const toolsSheet=one('#tools-sidesheet');
   const toolsSheetContent=one('#tools-sidesheet .directory-sheet-content');
   let toolsCloseTimer;
+  function positionToolsSheetTable(){
+    if(toolsSheet.hidden)return;
+    const table=toolsSheetContent.querySelector('table');
+    const labelTop=Math.min(...Array.from(table.tHead.querySelectorAll('.txt'),label=>label.getBoundingClientRect().top));
+    // Move the table as a unit to preserve the original header spacing below each label.
+    table.style.setProperty('--tools-label-offset',(labelTop-table.getBoundingClientRect().top)+'px');
+  }
+  const toolsTableObserver=new ResizeObserver(positionToolsSheetTable);
   function closeToolsSheet(restoreFocus=true,immediate=false){
     if(toolsSheet.hidden)return;
     clearTimeout(toolsCloseTimer);
@@ -1911,11 +1919,15 @@ function prepareStickyTableHeaders(){
     const fullTable=current.cloneNode(true);
     fullTable.classList.add('tools-sheet-table');
     for(const row of fullTable.tBodies[0].rows)row.hidden=false;
+    toolsTableObserver.disconnect();
     toolsSheetContent.replaceChildren(fullTable);
     toolsSheetContent.scrollTop=0;
     toolsSheet.dispatchEvent(new CustomEvent('report-detail-open',{bubbles:true}));
     clearTimeout(toolsCloseTimer);
     showReportDetail(toolsSheet);
+    positionToolsSheetTable();
+    toolsTableObserver.observe(fullTable);
+    document.fonts.ready.then(positionToolsSheetTable);
   });
   function updateToolPreview(table){
     const rows=table?.tBodies[0].rows;
