@@ -359,7 +359,7 @@ th[aria-sort] .table-sort-indicator,
   color: var(--report-alert-emphasis);
   background: var(--report-alert-fill);
 }
-#project-alert-details .project-alert-details {
+:is(#project-alert-details .project-alert-details, #directory-sidesheet .directory-cost-alert) {
   gap: 12px;
   margin-block-end: var(--sheet-block-gap);
   padding: 12px 16px;
@@ -454,17 +454,17 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .directory-sheet .directory-sheet-metric dd {
   font-weight: 700;
 }
-.directory-cost-alert {
+.report-director-cost-alert {
   margin-block-end: 16px;
   padding: 12px 16px;
   border-inline-start: 3px solid var(--report-alert);
   border-radius: 8px;
   background: var(--report-alert-fill);
   color: var(--report-alert-emphasis);
-  font-size: 14px;
-  line-height: 1.4;
 }
-.directory-cost-alert p { margin: 4px 0 0; }
+.directory-cost-alert { font-size: 14px; line-height: 1.4; }
+.directory-cost-alert p { margin: 2px 0 0; }
+.report-director-cost-alert p { margin-block-start: 4px; }
 .project-sheet .directory-sheet-metrics-wrap { margin-block-end: 24px; }
 .project-sheet .project-financial-metrics dd { flex-wrap: wrap; }
 .project-cost-label {

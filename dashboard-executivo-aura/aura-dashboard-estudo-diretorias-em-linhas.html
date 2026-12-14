@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=53"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=54"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -873,6 +873,10 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   <button class="directory-sheet-close" type="button" aria-label="Fechar detalhes da diretoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  </div>
  <div class="directory-sheet-content">
+  <div class="directory-cost-alert" hidden>
+   <strong>Custo acima da média</strong>
+   <p>[descricao do alerta]</p>
+  </div>
   <div class="directory-sheet-metrics-wrap"><dl class="directory-sheet-metrics">
    <div class="directory-sheet-metric"><dt>Projetos<br>cadastrados</dt><dd id="directory-sheet-projects"></dd></div>
    <div class="directory-sheet-metric"><dt>Projetos<br>em produção</dt><dd id="directory-sheet-production"></dd></div>
@@ -881,10 +885,6 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
    <div class="directory-sheet-metric"><dt>Colaboradores<br>treinados</dt><dd id="directory-sheet-trained"></dd></div>
    <div class="directory-sheet-metric"><dt>Colaboradores<br>envolvidos</dt><dd id="directory-sheet-people"></dd></div>
   </dl></div>
-  <div class="directory-cost-alert" hidden>
-   <strong>Custo acima da média</strong>
-   <p></p>
-  </div>
   <div class="directory-sheet-table-wrap" id="directory-sheet-table"></div>
  </div>
 </section>
@@ -949,7 +949,7 @@ function averageOtherDirectories(costs, current){
 function showDirectoryCostAlert(alert,cost,average){
  const above=average>0&&cost>=average*directoryCostThreshold;
  alert.hidden=!above;
- if(above){
+ if(above&&alert.classList.contains('report-director-cost-alert')){
   alert.querySelector('p').textContent=
    directoryPercentage.format(cost/average-1)+' acima da média das outras diretorias no mesmo período ('+reportMoney.format(average)+'). Na prévia, o alerta aparece a partir de 50% acima da média.';
  }
