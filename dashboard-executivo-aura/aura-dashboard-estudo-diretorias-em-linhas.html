@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=77"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=78"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -1920,6 +1920,7 @@ function prepareStickyTableHeaders(){
   function positionToolsSheetTable(){
     if(toolsSheet.hidden)return;
     const table=toolsSheetContent.querySelector('table');
+    sizeToolRows(table);
     const labelTop=Math.min(...Array.from(table.tHead.querySelectorAll('.txt'),label=>label.getBoundingClientRect().top));
     // Move the table as a unit to preserve the original header spacing below each label.
     table.style.setProperty('--tools-label-offset',(labelTop-table.getBoundingClientRect().top)+'px');
@@ -1950,18 +1951,18 @@ function prepareStickyTableHeaders(){
     clearTimeout(toolsCloseTimer);
     showReportDetail(toolsSheet);
     positionToolsSheetTable();
-    toolsTableObserver.observe(fullTable);
+    toolsTableObserver.observe(fullTable.tHead);
     document.fonts.ready.then(positionToolsSheetTable);
   });
-  function sizeToolPreviewRows(table){
+  function sizeToolRows(table){
     if(!table.getClientRects().length)return;
     const body=table.tBodies[0];
-    body.style.removeProperty('--tool-preview-row-height');
+    body.style.removeProperty('--tool-row-height');
     const tallest=Math.max(...Array.from(body.rows,row=>row.getBoundingClientRect().height));
-    body.style.setProperty('--tool-preview-row-height',tallest+'px');
+    body.style.setProperty('--tool-row-height',tallest+'px');
   }
   const toolPreviewObserver=new ResizeObserver(([entry])=>{
-    sizeToolPreviewRows(entry.target.closest('table'));
+    sizeToolRows(entry.target.closest('table'));
   });
   function updateToolPreview(table){
     toolPreviewObserver.disconnect();
@@ -1969,9 +1970,9 @@ function prepareStickyTableHeaders(){
     toolsActions.hidden=!rows||rows.length<=toolPreviewLimit;
     if(!rows)return;
     Array.from(rows).forEach((row,index)=>{row.hidden=index>=toolPreviewLimit;});
-    sizeToolPreviewRows(table);
+    sizeToolRows(table);
     toolPreviewObserver.observe(table.tHead);
-    document.fonts.ready.then(()=>sizeToolPreviewRows(table));
+    document.fonts.ready.then(()=>sizeToolRows(table));
   }
   function renderFilteredTools(rows){
     if(!rows.length){

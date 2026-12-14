@@ -202,7 +202,7 @@ body[data-report-view="diretor"] .report-content > .overview {
 .overview :is(#ferramentas, #director-consumption) .tools :is(thead, tbody) tr::after,
 .kpis .kpi:not(:first-child)::after { background: var(--report-divider); }
 .overview #ferramentas .tools tbody td { height: 34px; padding-block: 6px; }
-#ferramentas .tools tbody tr { height: var(--tool-preview-row-height, auto); }
+:is(#ferramentas .tools, .tools-sheet-table) tbody tr { height: var(--tool-row-height, auto); }
 .overview #ferramentas .tools tr > :first-child { width: 46%; }
 .overview #ferramentas .tools tr > :nth-child(2) { width: 20%; }
 .overview #ferramentas .tools tr > :last-child { width: 34%; }
@@ -252,7 +252,12 @@ body[data-report-view="diretor"] .report-content > .overview {
 .tools-sheet-table .txt { white-space: normal; }
 .tools-sheet-table th:first-child { width: 48%; }
 .tools-sheet-table :is(th, td):nth-child(n + 2) { padding-inline-start: 8px; text-align: right; }
-.tools-sheet-table tbody tr:last-child td { border-bottom: 0; }
+.tools-sheet-table tbody td { vertical-align: bottom !important; cursor: default; }
+.tools-sheet-table tbody .txt { display: block; }
+.tools-sheet-table tbody tr:last-child td { border-bottom: 1px solid transparent; }
+@media (hover: hover) {
+  .tools-sheet-table tbody tr:hover { background: var(--item-hover); }
+}
 
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead > tr > th {
   box-shadow: inset 0 -3px 0 var(--report-divider);
