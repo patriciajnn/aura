@@ -209,7 +209,7 @@ body[data-report-view="diretor"] .report-content > .overview {
 #ferramentas .tools tr > :nth-child(n + 2) { text-align: right; }
 .tools-card-actions {
   margin-inline: var(--table-side-padding, 24px);
-  padding-block: 4px;
+  padding-block: 0 11px;
 }
 .tools-card-actions[hidden] { display: none; }
 .tools-view-more {
