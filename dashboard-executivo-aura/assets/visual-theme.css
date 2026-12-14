@@ -202,6 +202,9 @@ body[data-report-view="diretor"] .report-content > .overview {
 .overview :is(#ferramentas, #director-consumption) .tools :is(thead, tbody) tr::after,
 .kpis .kpi:not(:first-child)::after { background: var(--report-divider); }
 .overview #ferramentas .tools tbody td { height: 34px; padding-block: 6px; }
+.overview #ferramentas .tools tr > :first-child { width: 46%; }
+.overview #ferramentas .tools tr > :nth-child(2) { width: 20%; }
+.overview #ferramentas .tools tr > :last-child { width: 34%; }
 #ferramentas .tools tr > :nth-child(n + 2) { text-align: right; }
 :is(.vp-workbench.directory-layout-study .vp-consumption, #directory-sidesheet .directory-sheet-table-wrap) table > thead > tr > th {
   box-shadow: inset 0 -3px 0 var(--report-divider);
