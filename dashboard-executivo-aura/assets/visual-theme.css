@@ -58,25 +58,29 @@ body[data-report-view="diretor"] .report-content > .overview {
   .report-content { --report-section-title-min: var(--sizing-medium); }
 }
 #report-consumption-title { min-block-size: var(--report-section-title-min, 0px); }
-#report-consumption-title::after { order: 1; }
 #report-consumption-title .vp-alert-filter {
-  order: 2;
   width: min(52%, 180px);
   min-width: 0;
   margin: 0;
 }
 #report-consumption-title .vp-alert-filter > .pulso-field { width: 100%; min-width: 0; }
 .vp-comparison-table > tbody[data-outside-cost-filter] { display: none; }
-.sectiontitle.project-toolbar {
+:is(.sectiontitle.project-toolbar, [id="report-consumption-title"]) {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: minmax(var(--report-section-title-min, 0px), auto) auto;
+}
+#report-consumption-title {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "title divider" "filters filters";
+}
+.sectiontitle.project-toolbar {
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "title divider sort" "filters filters filters";
 }
-.sectiontitle.project-toolbar > h2 { grid-area: title; }
-.sectiontitle.project-toolbar::after { grid-area: divider; }
-.sectiontitle.project-toolbar > h2,
-.sectiontitle.project-toolbar::after {
+:is(.sectiontitle.project-toolbar, #report-consumption-title) > h2 { grid-area: title; margin: 0; }
+:is(.sectiontitle.project-toolbar, #report-consumption-title)::after { grid-area: divider; }
+:is(.sectiontitle.project-toolbar, #report-consumption-title) > h2,
+:is(.sectiontitle.project-toolbar, #report-consumption-title)::after {
   align-self: center;
   transform: none;
 }
@@ -87,17 +91,22 @@ body[data-report-view="diretor"] .report-content > .overview {
   align-self: center;
   block-size: 0;
 }
-.sectiontitle.project-toolbar > .filter-fields {
+:is(.sectiontitle.project-toolbar, #report-consumption-title) > .filter-fields {
   grid-area: filters;
   justify-self: end;
 }
 @container report (min-width: 870px) {
+  #report-consumption-title {
+    grid-template-columns: auto minmax(0, 1fr) 180px;
+    grid-template-rows: minmax(var(--report-section-title-min, 0px), auto);
+    grid-template-areas: "title divider filters";
+  }
   .sectiontitle.project-toolbar {
     grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 620px);
     grid-template-rows: minmax(var(--report-section-title-min, 0px), auto);
     grid-template-areas: "title divider sort filters";
   }
-  .sectiontitle.project-toolbar > .filter-fields {
+  :is(.sectiontitle.project-toolbar, #report-consumption-title) > .filter-fields {
     /* Let the labels extend above the title row and center the controls on it. */
     align-self: center;
     width: 100%;
@@ -105,9 +114,10 @@ body[data-report-view="diretor"] .report-content > .overview {
     margin: 0;
     transform: translateY(calc(var(--sizing-medium) / 2));
   }
+  #report-consumption-title .vp-alert-filter { width: 100%; flex-wrap: nowrap; }
 }
 .report-content .project-toolbar .filter-fields { width: min(100%, 620px); }
-.project-toolbar .filter-fields > .pulso-field:has([aria-label="Tipo de alerta"]) { flex-basis: 210px; }
+.project-toolbar .filter-fields > .pulso-field:has([aria-label="Tipo de alerta"]) { flex: 0 1 232px; min-width: 160px; }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
   margin-block-end: var(--report-card-gap);
@@ -810,7 +820,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
     width: 100%;
   }
   .project-toolbar .filter-fields > .pulso-field { min-width: 0; width: 100%; }
-  .project-toolbar .pulso-field :is(
+  :is(.project-toolbar, .vp-alert-filter) .pulso-field :is(
     button[role="combobox"], .rounded-pill:has(> input[data-testid="search-bar"])
   ) { min-height: 44px; }
   .project-toolbar .pulso-field :is(input[data-testid="search-bar"], button[role="combobox"] .text-threepulse) {
