@@ -636,6 +636,12 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   tooltip.style.left=left+'px';
   tooltip.style.top=Math.max(8,Math.min(top,window.innerHeight-box.height-8))+'px';
  };
+ const moveWithPointer=event=>{
+  point={x:event.clientX,y:event.clientY};
+  if(!tooltip.hidden&&moveFrame===null){
+   moveFrame=requestAnimationFrame(()=>{moveFrame=null;position();});
+  }
+ };
  const hide=()=>{
   clearTimeout(openTimer);clearTimeout(categoryExitTimer);cancelAnimationFrame(moveFrame);
   openTimer=null;moveFrame=null;activeRow=null;point=null;
@@ -662,10 +668,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   });
   row.addEventListener('mousemove',event=>{
    if(activeRow!==row)return;
-   point={x:event.clientX,y:event.clientY};
-   if(!tooltip.hidden&&moveFrame===null){
-    moveFrame=requestAnimationFrame(()=>{moveFrame=null;position();});
-   }
+   moveWithPointer(event);
   });
   row.addEventListener('mouseleave',()=>{if(activeRow===row)hide();});
   row.addEventListener('focus',()=>{hide();activeRow=row;show();});
@@ -700,6 +703,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
   indicator.dataset.reportTooltip='[descricao]';
   indicator.setAttribute('aria-description',indicator.dataset.reportTooltip);
   indicator.tabIndex=0;
+  indicator.addEventListener('mousemove',event=>{if(activeRow===indicator)moveWithPointer(event);});
  }
  const categoryTrigger=target=>target?.closest('[data-category-tooltip]')
   ||target?.closest('.directory-trigger[data-high-cost]')?.querySelector('.directory-cost-indicator');
@@ -711,8 +715,10 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
    return;
   }
   hide();activeRow=label;
-  if(hover)openTimer=setTimeout(show,OPEN_DELAY);
-  else show();
+  if(hover){
+   if(label.matches('.kpis > .kpi'))point={x:event.clientX,y:event.clientY};
+   openTimer=setTimeout(show,OPEN_DELAY);
+  }else show();
  };
  const leaveCategory=target=>{
   if(tooltip.contains(target)||activeRow.contains(target)||categoryTrigger(document.activeElement)===activeRow)return;
@@ -1180,24 +1186,32 @@ const allocateDashboardTotal=(total,shares)=>{
  for(const trigger of sheet.querySelectorAll('.project-cost-info')){
   const metric=trigger.closest('.project-cost-metric');
   const tip=document.getElementById(trigger.getAttribute('aria-describedby'));
-  const show=()=>{
-   clearTimeout(costTipExit);
-   if(activeCostTip===tip)return;
-   hideCostTip();
-   activeCostTip=tip;
-   tip.showPopover();
+  const positionTip=pointer=>{
    const anchor=trigger.getBoundingClientRect();
    const bounds=sheet.getBoundingClientRect();
    const width=tip.offsetWidth;
-   const center=anchor.left+anchor.width/2;
-   const left=Math.max(bounds.left+8,Math.min(center-width/2,bounds.right-width-8));
-   const top=anchor.top-tip.offsetHeight-6;
+   const center=pointer?.clientX??anchor.left+anchor.width/2;
+   const left=Math.max(bounds.left+8,Math.min(center-24,bounds.right-width-8));
+   const top=(pointer?.clientY??anchor.top)-tip.offsetHeight-8;
    tip.dataset.placement=top>=8?'above':'below';
-   tip.style.setProperty('--cost-tooltip-arrow-x',center-left+'px');
+   tip.style.setProperty('--cost-tooltip-arrow-x',Math.max(8,Math.min(width-8,center-left))+'px');
    tip.style.left=left+'px';
-   tip.style.top=(top>=8?top:anchor.bottom+6)+'px';
+   const below=(pointer?.clientY??anchor.bottom)+8;
+   tip.style.top=Math.max(8,Math.min(top>=8?top:below,window.innerHeight-tip.offsetHeight-8))+'px';
   };
-  metric.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show();});
+  const show=pointer=>{
+   clearTimeout(costTipExit);
+   if(activeCostTip!==tip){
+    hideCostTip();
+    activeCostTip=tip;
+    tip.showPopover();
+   }
+   if(pinnedCostTip!==tip)positionTip(pointer);
+  };
+  metric.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show(event);});
+  metric.addEventListener('pointermove',event=>{
+   if(event.pointerType==='mouse'&&activeCostTip===tip&&pinnedCostTip!==tip)positionTip(event);
+  });
   const scheduleHide=()=>{
    if(pinnedCostTip!==tip&&trigger!==document.activeElement&&activeCostTip===tip){
     costTipExit=setTimeout(hideCostTip,140);
