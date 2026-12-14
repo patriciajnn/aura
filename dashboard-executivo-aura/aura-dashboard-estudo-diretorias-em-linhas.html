@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=51"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=52"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -879,9 +879,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
    <div class="directory-sheet-metric"><dt>Agentes<br>criados</dt><dd id="directory-sheet-agents"></dd></div>
    <div class="directory-sheet-metric"><dt>Custo total<br>com IA</dt><dd id="directory-sheet-cost"></dd></div>
    <div class="directory-sheet-metric"><dt>Colaboradores<br>envolvidos</dt><dd id="directory-sheet-people"></dd></div>
-   <div class="directory-sheet-metric"><dt>Adoção<br>simulada</dt><dd id="directory-sheet-adoption"></dd></div>
   </dl></div>
-  <p class="directory-adoption-note">Adoção considera os colaboradores envolvidos que usaram os projetos.</p>
   <div class="directory-cost-alert" hidden>
    <strong>Custo acima da média</strong>
    <p></p>
@@ -972,12 +970,10 @@ const allocateDashboardTotal=(total,shares)=>{
  const integer=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
  // Fictitious counts used only by this visual prototype.
  const people=[22,12,10,66,90];
- const adoptionRates=[.64,.75,.5,.58,.42];
  const consolidatedCosts=new Map(triggers.filter(button=>!button.hasAttribute('data-filter-only')).map(button=>[
   button,readDashboardNumber(button.querySelector('[data-indicator="cost"] .directory-study-value').textContent)
  ]));
  const alert=sheet.querySelector('.directory-cost-alert');
- const showRate=(part,total)=>total?directoryPercentage.format(part/total)+' ('+integer.format(part)+')':'— ('+integer.format(part)+')';
  let active=null,closeTimer=null;
  const setText=(id,text)=>document.getElementById(id).textContent=text;
  const open=button=>{
@@ -1002,11 +998,10 @@ const allocateDashboardTotal=(total,shares)=>{
   const sampleIndex=(Number(button.dataset.directoryAllocationIndex)+vpIndex)%people.length;
   const involved=filtered?.people??people[sampleIndex];
   setText('directory-sheet-projects',integer.format(registered));
-  setText('directory-sheet-production',showRate(inProduction,registered));
+  setText('directory-sheet-production',integer.format(inProduction));
   setText('directory-sheet-agents',integer.format(agentCount));
   setText('directory-sheet-cost','R$ '+money.format(costCents/100));
   setText('directory-sheet-people',integer.format(involved));
-  setText('directory-sheet-adoption',showRate(Math.round(involved*adoptionRates[sampleIndex]),involved));
   showDirectoryCostAlert(alert,costCents/100,filtered?filtered.peerCostAverage:averageOtherDirectories(consolidatedCosts,button));
   const table=pane.querySelector('.vp-consumption table').cloneNode(true);
   const totalCell=table.querySelector('tfoot td:last-child .txt');
