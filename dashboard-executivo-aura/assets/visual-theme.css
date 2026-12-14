@@ -497,7 +497,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .report-director-cost-alert p { margin-block-start: 4px; }
 .project-sheet .directory-sheet-metrics-wrap { margin-block-end: 24px; }
 .project-sheet .project-financial-metrics dd { flex-wrap: wrap; }
-.project-cost-metric { cursor: pointer; }
+.project-cost-metric { cursor: default; }
 .project-cost-info {
   display: block;
   width: 100%;
