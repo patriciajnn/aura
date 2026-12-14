@@ -202,15 +202,14 @@ body[data-report-view="diretor"] .report-content > .overview {
 .overview :is(#ferramentas, #director-consumption) .tools :is(thead, tbody) tr::after,
 .kpis .kpi:not(:first-child)::after { background: var(--report-divider); }
 .overview #ferramentas .tools tbody td { height: 34px; padding-block: 6px; }
+#ferramentas .tools tbody tr { height: var(--tool-preview-row-height, auto); }
 .overview #ferramentas .tools tr > :first-child { width: 46%; }
 .overview #ferramentas .tools tr > :nth-child(2) { width: 20%; }
 .overview #ferramentas .tools tr > :last-child { width: 34%; }
 #ferramentas .tools tr > :nth-child(n + 2) { text-align: right; }
-#ferramentas .tools tbody tr:has(+ tr[hidden])::after { display: none; }
 .tools-card-actions {
   margin-inline: var(--table-side-padding, 24px);
   padding-block: 4px;
-  border-top: 1px solid var(--report-divider);
 }
 .tools-card-actions[hidden] { display: none; }
 .tools-view-more {
