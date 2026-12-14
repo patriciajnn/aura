@@ -355,6 +355,20 @@ th[aria-sort] .table-sort-indicator,
   font-weight: 600 !important;
 }
 .project-alert-trigger { color: var(--report-alert); }
+.vp-workbench.directory-layout-study .director .directory-info > .txt {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.directory-cost-indicator {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 2px;
+  display: none;
+  color: var(--report-alert);
+  font-size: 14px;
+  line-height: 1;
+}
+.directory-trigger[data-high-cost] .directory-cost-indicator { display: block; }
 .project-alert-trigger:is(:hover, :active) {
   color: var(--report-alert-emphasis);
   background: var(--report-alert-fill);
@@ -467,25 +481,19 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 .report-director-cost-alert p { margin-block-start: 4px; }
 .project-sheet .directory-sheet-metrics-wrap { margin-block-end: 24px; }
 .project-sheet .project-financial-metrics dd { flex-wrap: wrap; }
-.project-cost-label {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 4px;
-}
 .project-cost-info {
-  display: inline-grid;
-  flex: 0 0 28px;
-  place-items: center;
-  min-height: 28px;
-  margin-block-start: -4px;
+  display: block;
+  width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 6px;
   background: transparent;
-  color: var(--item-focus);
+  color: inherit;
+  text-align: start;
+  cursor: inherit;
 }
-.project-cost-info:hover, .project-cost-info:focus-visible { background: var(--item-hover); }
+@media (hover: hover) {
+  #project-sidesheet .project-cost-metric:hover { background: var(--item-hover); }
+}
 .project-cost-tooltip {
   position: fixed;
   inset: auto;
@@ -525,9 +533,6 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 }
 .directory-sheet .directory-consumption-table > tbody .txt {
   font-weight: 400 !important;
-}
-@media (hover: hover) {
-  #directory-sidesheet .directory-consumption-table > tbody > tr:hover { background: var(--item-hover); }
 }
 .directory-sheet .directory-consumption-table > tfoot .txt {
   color: var(--report-ink) !important;
