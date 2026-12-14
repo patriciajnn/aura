@@ -540,7 +540,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
 @container sheet-content (width < 416px) {
   #directory-sidesheet .directory-sheet-metrics,
   .project-sheet .project-financial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .directory-sheet .directory-sheet-metric:last-child { grid-column: 1 / -1; }
+  #project-sidesheet .directory-sheet-metric:last-child { grid-column: 1 / -1; }
   #project-sidesheet .directory-sheet-metric:last-child::before {
     content: "";
     inset-block-start: 0;
