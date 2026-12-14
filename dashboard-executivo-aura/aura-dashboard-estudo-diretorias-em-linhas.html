@@ -521,7 +521,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
 #projetos .description>.txt{display:inline;line-height:inherit;white-space:normal}
 #projetos .project-code{white-space:nowrap}
 .kpis .value>.txt[data-missing]{min-width:0;white-space:normal;overflow-wrap:anywhere}
-</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=50"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
+</style><link rel="stylesheet" href="../assets/sidebar.css?nav=15"><link rel="stylesheet" href="assets/visual-theme.css?paleta=51"><link rel="stylesheet" href="assets/report-chat.css?ui=15"></head><body class="collapsed"><div class="mobile-menu-bar">
   <button class="mobile-menu-toggle" type="button" aria-controls="dashboard-sidebar" aria-expanded="false" aria-haspopup="dialog">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
@@ -879,7 +879,13 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
    <div class="directory-sheet-metric"><dt>Agentes<br>criados</dt><dd id="directory-sheet-agents"></dd></div>
    <div class="directory-sheet-metric"><dt>Custo total<br>com IA</dt><dd id="directory-sheet-cost"></dd></div>
    <div class="directory-sheet-metric"><dt>Colaboradores<br>envolvidos</dt><dd id="directory-sheet-people"></dd></div>
+   <div class="directory-sheet-metric"><dt>Adoção<br>simulada</dt><dd id="directory-sheet-adoption"></dd></div>
   </dl></div>
+  <p class="directory-adoption-note">Adoção considera os colaboradores envolvidos que usaram os projetos.</p>
+  <div class="directory-cost-alert" hidden>
+   <strong>Custo acima da média</strong>
+   <p></p>
+  </div>
   <div class="directory-sheet-table-wrap" id="directory-sheet-table"></div>
  </div>
 </section>
@@ -934,6 +940,21 @@ function formatReportVp(name){
  return name&&name!=='CEO'&&name!=='COO'?'VP '+name:name;
 }
 const readDashboardNumber=text=>Number(text.replace(/[^\d,-]/g,'').replace(',','.'));
+const directoryCostThreshold=1.5;
+const reportMoney=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const directoryPercentage=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1});
+function averageOtherDirectories(costs, current){
+ const peers=Array.from(costs).filter(([id])=>id!==current);
+ return peers.length?peers.reduce((sum,[,cost])=>sum+cost,0)/peers.length:null;
+}
+function showDirectoryCostAlert(alert,cost,average){
+ const above=average>0&&cost>=average*directoryCostThreshold;
+ alert.hidden=!above;
+ if(above){
+  alert.querySelector('p').textContent=
+   directoryPercentage.format(cost/average-1)+' acima da média das outras diretorias no mesmo período ('+reportMoney.format(average)+'). Na prévia, o alerta aparece a partir de 50% acima da média.';
+ }
+}
 const allocateDashboardTotal=(total,shares)=>{
  if(!shares.length)return [];
  const sum=shares.reduce((a,b)=>a+b,0);
@@ -951,6 +972,12 @@ const allocateDashboardTotal=(total,shares)=>{
  const integer=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
  // Fictitious counts used only by this visual prototype.
  const people=[22,12,10,66,90];
+ const adoptionRates=[.64,.75,.5,.58,.42];
+ const consolidatedCosts=new Map(triggers.filter(button=>!button.hasAttribute('data-filter-only')).map(button=>[
+  button,readDashboardNumber(button.querySelector('[data-indicator="cost"] .directory-study-value').textContent)
+ ]));
+ const alert=sheet.querySelector('.directory-cost-alert');
+ const showRate=(part,total)=>total?directoryPercentage.format(part/total)+' ('+integer.format(part)+')':'— ('+integer.format(part)+')';
  let active=null,closeTimer=null;
  const setText=(id,text)=>document.getElementById(id).textContent=text;
  const open=button=>{
@@ -970,11 +997,17 @@ const allocateDashboardTotal=(total,shares)=>{
   setText('directory-sheet-title','Diretoria '+button.querySelector('.directory-info>.txt').textContent.trim());
   setText('directory-sheet-context',formatReportVp(summary.querySelector('th>.txt').textContent.trim()));
   const projectCount=indicator=>readDashboardNumber(button.querySelector('[data-indicator="'+indicator+'"] .directory-study-value').textContent);
-  setText('directory-sheet-projects',integer.format(projectCount('registered')));
-  setText('directory-sheet-production',integer.format(projectCount('projects')));
+  const registered=projectCount('registered');
+  const inProduction=projectCount('projects');
+  const sampleIndex=(Number(button.dataset.directoryAllocationIndex)+vpIndex)%people.length;
+  const involved=filtered?.people??people[sampleIndex];
+  setText('directory-sheet-projects',integer.format(registered));
+  setText('directory-sheet-production',showRate(inProduction,registered));
   setText('directory-sheet-agents',integer.format(agentCount));
   setText('directory-sheet-cost','R$ '+money.format(costCents/100));
-  setText('directory-sheet-people',integer.format(filtered?.people ?? people[(Number(button.dataset.directoryAllocationIndex)+vpIndex)%people.length]));
+  setText('directory-sheet-people',integer.format(involved));
+  setText('directory-sheet-adoption',showRate(Math.round(involved*adoptionRates[sampleIndex]),involved));
+  showDirectoryCostAlert(alert,costCents/100,filtered?filtered.peerCostAverage:averageOtherDirectories(consolidatedCosts,button));
   const table=pane.querySelector('.vp-consumption table').cloneNode(true);
   const totalCell=table.querySelector('tfoot td:last-child .txt');
   if(totalCell)totalCell.textContent=money.format(costCents/100);
@@ -1015,10 +1048,12 @@ const allocateDashboardTotal=(total,shares)=>{
  <div class="directory-sheet-content">
   <div id="project-alert-details" role="group" aria-label="Detalhes dos alertas"></div>
   <div class="directory-sheet-metrics-wrap"><dl class="directory-sheet-metrics project-financial-metrics" aria-label="Indicadores financeiros do projeto">
-   <div class="directory-sheet-metric"><dt>Custo<br>mensal</dt><dd id="project-sheet-monthly"></dd></div>
-   <div class="directory-sheet-metric"><dt>Custo total<br>com IA</dt><dd id="project-sheet-total"></dd></div>
+   <div class="directory-sheet-metric"><dt class="project-cost-label"><span>Custo<br>mensal</span><button type="button" class="project-cost-info" aria-label="Sobre o custo mensal" aria-describedby="project-monthly-description"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.5v4m0-7h.01"/></svg></button></dt><dd id="project-sheet-monthly"></dd></div>
+   <div class="directory-sheet-metric"><dt class="project-cost-label"><span>Custo total<br>com IA</span><button type="button" class="project-cost-info" aria-label="Sobre o custo total com IA" aria-describedby="project-total-description"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9.5v4m0-7h.01"/></svg></button></dt><dd id="project-sheet-total"></dd></div>
    <div class="directory-sheet-metric"><dt>Retorno<br> do projeto</dt><dd id="project-sheet-return"></dd></div>
   </dl></div>
+  <p class="project-cost-tooltip" id="project-monthly-description" role="tooltip" popover="manual">Estimativa mensal para manter o projeto funcionando. Inclui despesas recorrentes de IA, como licenças e consumo de serviços, quando aplicáveis.</p>
+  <p class="project-cost-tooltip" id="project-total-description" role="tooltip" popover="manual">Soma dos custos de IA do projeto, incluindo desenvolvimento e sustentação. Considera licenças e consumo de serviços de IA quando aplicáveis.</p>
   <dl class="project-sheet-fields" id="project-sheet-fields">
    <div><dt>Código do projeto:</dt><dd id="project-sheet-code"></dd></div>
    <div><dt>Descrição:</dt><dd id="project-sheet-description"></dd></div>
@@ -1039,6 +1074,54 @@ const allocateDashboardTotal=(total,shares)=>{
  // Fictitious presentation data. Applicability and engagement formulas are not business rules.
  const methods=['IA Agêntica','IA Analítica','IA Pessoal','IA Processual'];
  const samples=projectExamples;
+ let activeCostTip;
+ let costTipExit;
+ function hideCostTip(){
+  clearTimeout(costTipExit);
+  if(!activeCostTip)return false;
+  activeCostTip.hidePopover();
+  activeCostTip=undefined;
+  return true;
+ }
+ for(const trigger of sheet.querySelectorAll('.project-cost-info')){
+  const tip=document.getElementById(trigger.getAttribute('aria-describedby'));
+  let pinned=false;
+  const show=()=>{
+   clearTimeout(costTipExit);
+   if(activeCostTip===tip)return;
+   hideCostTip();
+   activeCostTip=tip;
+   tip.showPopover();
+   const anchor=trigger.getBoundingClientRect();
+   const bounds=sheet.getBoundingClientRect();
+   const width=tip.offsetWidth;
+   const center=anchor.left+anchor.width/2;
+   const left=Math.max(bounds.left+8,Math.min(center-width/2,bounds.right-width-8));
+   const top=anchor.top-tip.offsetHeight-6;
+   tip.dataset.placement=top>=8?'above':'below';
+   tip.style.setProperty('--cost-tooltip-arrow-x',center-left+'px');
+   tip.style.left=left+'px';
+   tip.style.top=(top>=8?top:anchor.bottom+6)+'px';
+  };
+  trigger.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show();});
+  const scheduleHide=()=>{
+   if(!pinned&&trigger!==document.activeElement&&activeCostTip===tip){
+    costTipExit=setTimeout(hideCostTip,140);
+   }
+  };
+  trigger.addEventListener('pointerleave',scheduleHide);
+  tip.addEventListener('pointerenter',()=>clearTimeout(costTipExit));
+  tip.addEventListener('pointerleave',scheduleHide);
+  trigger.addEventListener('focus',()=>{if(trigger.matches(':focus-visible'))show();});
+  trigger.addEventListener('blur',()=>{pinned=false;if(activeCostTip===tip)hideCostTip();});
+  trigger.addEventListener('click',()=>{
+   if(pinned&&activeCostTip===tip){pinned=false;hideCostTip();return;}
+   pinned=true;
+   show();
+  });
+ }
+ sheet.querySelector('.directory-sheet-content').addEventListener('scroll',hideCostTip);
+ window.addEventListener('resize',hideCostTip);
  let active=null,closeTimer=null;
  const setText=(id,text)=>document.getElementById(id).textContent=text;
  const addMetric=(text,count,id)=>{
@@ -1098,6 +1181,7 @@ const allocateDashboardTotal=(total,shares)=>{
  };
  const close=(restoreFocus=true, immediate=false)=>{
   if(sheet.hidden||!sheet.classList.contains('is-open'))return;
+  hideCostTip();
   sheet.classList.remove('is-open');const origin=active;active=null;
   const finish=()=>{
    hideReportDetail(sheet);
@@ -1111,6 +1195,7 @@ const allocateDashboardTotal=(total,shares)=>{
   const index=rows.indexOf(event.target);if(index>=0)open(event.target,index);
  });
  bindReportDetailPanel(sheet,close,()=>{
+  if(hideCostTip())return true;
   const tooltip=sheet.querySelector('#project-owner-teams-tooltip');
   if(getComputedStyle(tooltip).visibility!=='visible')return false;
   tooltip.parentElement.setAttribute('data-tooltip-dismissed','');
@@ -1285,6 +1370,14 @@ function prepareStickyTableHeaders(){
   one('[data-current-profile]').textContent=selectedView.textContent.trim();
   const managementView=reportView==='gerente';
   const directorDirectory=reportView==='diretor'||managementView?{vp:'Adm & Financeiro',name:'Controladoria'}:null;
+  // Example catalog entries and sample usage for the nine-tool preview.
+  const additionalTools=[
+    {name:'BI Conversacional',licenses:12,project:5},
+    {name:'Claude',licenses:28,project:10},
+    {name:'Copilot Studio',licenses:16,project:7},
+    {name:'Cursor',licenses:8,project:3},
+  ];
+  for(const {name,project} of additionalTools)projectExamples[project].tools.push(name);
   const projects = all('#projetos tbody tr').map((row,i) => {
     const cell = j => row.cells[j].querySelector('.txt').textContent.trim();
     const sample = projectExamples[i % projectExamples.length];
@@ -1340,7 +1433,7 @@ function prepareStickyTableHeaders(){
   }
   const vp=one('#filter-vp'),dir=one('#filter-dir'),period=one('#filter-period'),status=one('#filter-status'),search=one('#filter-name');
   const projectTable=one('#project-table-viewport>table');
-  let directorConsumption;
+  let directorConsumption,directorAlert;
   if(directorDirectory){
     document.body.dataset.reportView='diretor';
     const context=one('#report-directory');
@@ -1350,6 +1443,9 @@ function prepareStickyTableHeaders(){
     one('.report-toolbar h1').setAttribute('aria-describedby',context.id);
     document.title='AURA · Relatório Executivo · '+context.textContent;
     one('.kpis>.kpi:nth-child(2) .metric>.txt').textContent='Colaboradores envolvidos';
+    directorAlert=one('#directory-sidesheet .directory-cost-alert').cloneNode(true);
+    directorAlert.classList.add('report-director-cost-alert');
+    one('.kpis').after(directorAlert);
 
     // Keep the standard filter controls available to the shared report code.
     const fixedFilters=document.createElement('div');
@@ -1622,6 +1718,13 @@ function prepareStickyTableHeaders(){
   const filteredTools=one('#filtered-tools');
   const toolsEmptyHeader=one('#tools-empty-header');
   const consolidatedTools=toolsTable.tBodies[0];
+  const toolTemplate=consolidatedTools.rows[0];
+  for(const {name,licenses} of additionalTools){
+    const row=toolTemplate.cloneNode(true);
+    const counts=[name,integer(licenses),integer(projects.filter(project=>project.tools.includes(name)).length)];
+    Array.from(row.cells).forEach((cell,index)=>cell.querySelector('.txt').textContent=counts[index]);
+    consolidatedTools.append(row);
+  }
   const consolidatedRows=new Map(Array.from(consolidatedTools.rows,row=>[row.cells[0].textContent.trim(),row]));
   const toolCatalog=[...consolidatedRows.keys()]
     .sort(new Intl.Collator('pt-BR',{sensitivity:'base'}).compare);
@@ -1655,12 +1758,21 @@ function prepareStickyTableHeaders(){
     if(custom&&(!fromField.value||!toField.value||!fromField.reportValidity()||!toField.reportValidity()))return;
     const bounds=custom?[fromField.value,toField.value]:ranges.get(period.value);
     const directory=dir.value?JSON.parse(dir.value):null;
-    scope=availableProjects.filter(p=>(!vp.value||vp.value===p.vp)&&(!directory||(directory[0]===p.vp&&directory[1]===p.dir))&&(!bounds||(iso(p.date)>=bounds[0]&&iso(p.date)<=bounds[1])));
+    const inPeriod=project=>!bounds||(iso(project.date)>=bounds[0]&&iso(project.date)<=bounds[1]);
+    scope=availableProjects.filter(p=>(!vp.value||vp.value===p.vp)&&(!directory||(directory[0]===p.vp&&directory[1]===p.dir))&&inPeriod(p));
+    const directoryKey=(vpName,dirName)=>JSON.stringify([vpName,dirName]);
+    const costsByDirectory=new Map();
+    for(const project of projects.filter(inPeriod)){
+      const key=directoryKey(project.vp,project.dir);
+      costsByDirectory.set(key,(costsByDirectory.get(key)??0)+project.cost);
+    }
+    const peerAverage=(vpName,dirName)=>averageOtherDirectories(costsByDirectory,directoryKey(vpName,dirName));
     const active=Boolean(directorDirectory||vp.value||directory||scope.length!==projects.length);
     local();
     const production=scope.filter(p=>p.status==='Em produção').length;
     const tokens=scope.reduce((sum,project)=>sum+(project.usage?.[tokenCategory]??0),0);
-    const totalCost=money(scope.reduce((sum,p)=>sum+p.cost,0));
+    const cost=scope.reduce((sum,p)=>sum+p.cost,0);
+    const totalCost=money(cost);
     const areaMetric=directorDirectory?integer(consumptionTotals(scope).people):new Set(scope.map(p=>p.dir)).size;
     const values=[scope.length,areaMetric,scope.reduce((sum,p)=>sum+p.agents,0),integer(tokens),totalCost];
     metrics.forEach((el,i)=>{
@@ -1677,6 +1789,7 @@ function prepareStickyTableHeaders(){
       renderFilteredTools(scope.length?toolCatalog.map(tool=>[tool,scope.filter(project=>project.tools.includes(tool)).length]):[]);
     }
     if(directorConsumption){
+      showDirectoryCostAlert(directorAlert,cost,peerAverage(directorDirectory.vp,directorDirectory.name));
       const {usage,costs}=consumptionTotals(scope);
       Array.from(directorConsumption.tBodies[0].rows).forEach((row,index)=>{
         row.cells[1].querySelector('.txt').textContent=integer(usage[index]);
@@ -1704,7 +1817,9 @@ function prepareStickyTableHeaders(){
         const counts=totals(directoryProjects);
         const showEmptyDirectory=showEmptyVp&&emptyDirectory[1]===dirName;
         button.hidden=active?!counts[0]&&!showEmptyDirectory:button.hasAttribute('data-filter-only');
-        if(active)button.dataset.filteredDetails=JSON.stringify(consumptionTotals(directoryProjects));
+        if(active)button.dataset.filteredDetails=JSON.stringify({
+          ...consumptionTotals(directoryProjects),peerCostAverage:peerAverage(name,dirName)
+        });
         button.querySelectorAll('.directory-study-value').forEach((el,i)=>write(el,counts[i],active));
         write(button.querySelector('.directory-projects'),counts[1]+' projetos em produção',active);
       }
