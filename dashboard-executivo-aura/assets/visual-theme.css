@@ -247,7 +247,14 @@ body[data-report-view="diretor"] .report-content > .overview {
   overflow-wrap: anywhere;
 }
 .tools-sheet-table .txt { white-space: normal; }
-.tools-sheet-table thead th { height: auto; padding-block-start: 0; vertical-align: top !important; }
+#tools-sidesheet .tools-sheet-table thead th {
+  height: auto !important;
+  padding-block: 0 12px !important;
+  vertical-align: top !important;
+}
+@container sheet-content (max-width: 360px) {
+  #tools-sidesheet .tools-sheet-table thead th { padding-block-end: 4px !important; }
+}
 .tools-sheet-table thead .txt { display: block; }
 .tools-sheet-table th:first-child { width: 48%; }
 .tools-sheet-table :is(th, td):nth-child(n + 2) { padding-inline-start: 8px; text-align: right; }
