@@ -117,7 +117,7 @@ body[data-report-view="diretor"] .report-content > .overview {
   #report-consumption-title .vp-alert-filter { width: 100%; flex-wrap: nowrap; }
 }
 .report-content .project-toolbar .filter-fields { width: min(100%, 620px); }
-.project-toolbar .filter-fields > .pulso-field:has([aria-label="Tipo de alerta"]) { flex: 0 1 232px; min-width: 160px; }
+.project-toolbar .filter-fields > .pulso-field:has(#filter-project-alert-trigger) { flex: 0 1 232px; min-width: 160px; }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
   margin-block-end: var(--report-card-gap);
