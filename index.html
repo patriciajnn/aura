@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/aura-favicon.svg">
   <link rel="stylesheet" href="aura-responde/style.css?tema=27">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=11" defer></script>
+  <script src="aura-responde/preview.js?texto=12" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
   <script src="aura-responde/avaliacao.js?fluxo=10" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
@@ -220,7 +220,7 @@
         <article class="reply" data-panel="review" aria-label="Aura" hidden>
           <span class="avatar" aria-hidden="true"></span>
           <div class="bubble form-bubble" tabindex="-1">
-            <p><strong>Preparei um resumo do projeto. Confira os dados antes de cadastrar.</strong></p>
+            <p><strong id="review-project-prompt">Preparei um resumo do projeto. Confira os dados antes de cadastrar.</strong></p>
             <dl class="project-summary">
               <dt id="review-title-label">Título sugerido</dt>
               <dd id="review-title"></dd>
@@ -228,7 +228,7 @@
               <dd id="review-description"></dd>
             </dl>
             <div class="shortcuts form-actions" role="group" aria-label="Revisão dos dados do projeto">
-              <button class="primary" type="button" data-step="registered">Cadastrar projeto</button>
+              <button class="primary" type="button" id="review-project-next" data-step="registered">Cadastrar projeto</button>
               <button type="button" data-step="edit">Editar dados</button>
               <button type="button" id="back-to-similar-projects" data-step="results">Voltar aos projetos</button>
             </div>
@@ -256,7 +256,7 @@
         <article class="reply" data-panel="registered" aria-label="Aura" hidden>
           <span class="avatar" aria-hidden="true"></span>
           <div class="bubble" tabindex="-1">
-            <p>Cadastrei seu projeto <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong>.</p>
+            <p><span id="registration-confirmation-intro">Cadastrei seu projeto</span> <strong><span data-registration-title></span> <span class="project-code">(<span data-registration-code>INI-1042</span>)</span></strong>.</p>
           </div>
         </article>
 

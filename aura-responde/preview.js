@@ -95,6 +95,13 @@ function startRegistration(forRelease = false, idea = '') {
   typedIdea = idea;
   registrationForRelease = forRelease;
   document.getElementById('review-description-label').textContent = forRelease ? 'Descrição' : 'Descrição sugerida';
+  document.getElementById('review-project-prompt').textContent = forRelease
+    ? 'Confira os dados do projeto antes de continuar.'
+    : 'Preparei um resumo do projeto. Confira os dados antes de cadastrar.';
+  document.getElementById('review-project-next').textContent = forRelease ? 'Continuar' : 'Cadastrar projeto';
+  document.getElementById('registration-confirmation-intro').textContent = forRelease
+    ? 'Confirmei os dados do projeto'
+    : 'Cadastrei seu projeto';
   for (const entry of document.querySelectorAll('#registration > [data-registration-history]')) entry.remove();
   document.querySelector('#project-start-prompt').textContent = forRelease
     ? 'Me conte o que seu projeto faz.'
