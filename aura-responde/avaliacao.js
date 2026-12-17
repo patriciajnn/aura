@@ -82,12 +82,11 @@
     if (returningProjects.length === 1) {
       const [id, project] = returningProjects[0];
       message.append('Que bom ter você de volta! Você cadastrou o projeto ', projectReference(project.title, id),
-        '. Se ele já estiver pronto, posso ajudar você a solicitar a liberação para uso.');
+        '. Se ele já estiver pronto, posso ajudar você a solicitar uma avaliação para uso.');
       const action = el('returning-welcome').querySelector('[data-menu-action="resume"]');
-      action.querySelector('strong').textContent = 'Solicitar liberação para uso';
-      action.querySelector('small').textContent = 'Confira os dados do projeto e responda às perguntas para que ele seja avaliado.';
+      action.querySelector('small').textContent = 'Confira os dados do seu projeto e responda a algumas perguntas para a RD Saúde avaliá-lo.';
     } else {
-      message.textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningProjects.length) + '. Se algum deles já estiver pronto, posso ajudar você a solicitar a liberação para uso.';
+      message.textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningProjects.length) + '. Se algum deles já estiver pronto, posso ajudar você a solicitar uma avaliação para uso.';
     }
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
