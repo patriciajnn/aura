@@ -1195,13 +1195,22 @@ const allocateDashboardTotal=(total,shares)=>{
  </div>
 </section>
 <script>
+const reportProjectAlertDescriptions=new Map([
+  ["Projeto paralisado", "Iniciativas de IA que tiveram seu desenvolvimento ou operação interrompidos."],
+  ["Custo acima do esperado", "Projetos com custos elevados em comparação ao orçamento previsto ou à média de iniciativas semelhantes."],
+  ["Aumento de custo", "Projetos que apresentaram crescimento nos custos em relação aos períodos anteriores."],
+  ["Baixo uso", "Projetos ou ferramentas de IA com baixa utilização em relação ao público esperado ou às licenças disponíveis."],
+  ["Baixo retorno", "Iniciativas cujos benefícios gerados estão abaixo dos resultados esperados."],
+  ["Possível duplicidade", "Identifica iniciativas com objetivos ou funcionalidades semelhantes, indicando possíveis sobreposições de soluções."],
+  ["Custo e ganhos com IA", "Compara os custos das iniciativas de IA com os ganhos financeiros ou benefícios mensuráveis gerados."],
+]);
 const reportProjectAlerts=new Map([
   ["Previsão de demanda por loja", ["Projeto paralisado"]],
-  ["Copiloto de implantação de CDS", ["Gasto acima da média", "Aumento de custo"]],
+  ["Copiloto de implantação de CDS", ["Custo acima do esperado", "Aumento de custo"]],
   ["Assistente de comunicação interna", ["Baixo uso"]],
   ["Conciliação automática de despesas", ["Baixo retorno"]],
   ["Assistente de suporte às lojas", ["Possível duplicidade"]],
-  ["Análise de desempenho comercial", ["Custo em relação ao ganho com IA"]],
+  ["Análise de desempenho comercial", ["Custo e ganhos com IA"]],
 ]);
 </script>
 <script id="project-sidesheet-interaction">
@@ -2093,7 +2102,7 @@ function prepareStickyTableHeaders(){
   if(directorDirectory)updateDashboard();
   else updateToolPreview(toolsTable);
 })();
-</script><script src="assets/pulso-fields.js?alertas=1"></script>
+</script><script src="assets/pulso-fields.js?alertas=2"></script>
 <div class="report-chat">
   <button type="button" class="report-chat-launcher" aria-label="Conversar com a Aura" title="Conversar com a Aura" aria-haspopup="dialog" aria-expanded="false" aria-controls="report-chat-panel">
     <picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/aura-logo.svg?orbe=1#orbe"><img src="../assets/images/aura-logo-abertura.svg?orbe=1#orbe" alt="" width="36" height="36"></picture>
