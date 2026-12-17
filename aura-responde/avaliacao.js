@@ -84,7 +84,7 @@
       message.append('Que bom ter você de volta! Você cadastrou o projeto ', projectReference(project.title, id),
         '. Se ele já estiver pronto, posso ajudar você a solicitar uma avaliação para uso.');
       const action = el('returning-welcome').querySelector('[data-menu-action="resume"]');
-      action.querySelector('small').textContent = 'Confira os dados do seu projeto e responda a algumas perguntas para a RD Saúde avaliá-lo.';
+      action.querySelector('small').textContent = 'Confira os dados do seu projeto e responda a algumas perguntas para o Comitê de IA avaliá-lo.';
     } else {
       message.textContent = 'Que bom ter você de volta! Você tem ' + projectCount(returningProjects.length) + '. Se algum deles já estiver pronto, posso ajudar você a solicitar uma avaliação para uso.';
     }
