@@ -2,8 +2,13 @@
   const el = id => document.getElementById(id);
   const form = el('eval-form');
   const steps = [...form.querySelectorAll('[data-eval]')];
+  const firstQuestionIndex = steps.findIndex(step => step.dataset.eval === 'tools');
   const reviewIndex = steps.length - 1;
   const dataTypesIndex = steps.findIndex(step => step.dataset.eval === 'types');
+  const questionProgress = el('eval-question-progress');
+  for (const step of steps.slice(firstQuestionIndex, reviewIndex)) {
+    step.querySelector('legend').setAttribute('aria-describedby', questionProgress.id);
+  }
   const reviewLabels = {
     identity: 'Dados do projeto',
     tools: 'Ferramentas utilizadas',
@@ -358,6 +363,19 @@
     show(reviewIndex, {archive: !cancelled});
   }
 
+  function updateQuestionProgress(index) {
+    questionProgress.hidden = index < firstQuestionIndex || index >= reviewIndex;
+    if (questionProgress.hidden) return;
+
+    const dataUse = checked('data')[0];
+    const skipsDataTypes = Boolean(dataUse) && dataUse !== 'Sim';
+    const longestPath = reviewIndex - firstQuestionIndex;
+    const shortestPath = longestPath - 1;
+    const total = dataUse ? (skipsDataTypes ? shortestPath : longestPath) : shortestPath + ' a ' + longestPath;
+    const question = index - firstQuestionIndex + 1 - Number(skipsDataTypes && index > dataTypesIndex);
+    questionProgress.textContent = 'Pergunta ' + question + ' de ' + total;
+  }
+
   function show(index, {firstMessage, archive = true} = {}) {
     if (archive && position >= 0 && index > position) {
       const key = steps[position].dataset.eval;
@@ -370,6 +388,7 @@
     if (index === 0) el('pending-projects').hidden = false;
     position = index;
     steps.forEach((step, i) => { step.hidden = step.disabled = i !== index; });
+    updateQuestionProgress(index);
     const step = steps[index];
     el('eval-error').textContent = '';
     const isReview = index === reviewIndex;

@@ -614,6 +614,12 @@ button:focus-visible, a:focus-visible, .bubble:focus-visible, .tool-options labe
 .tool-option-copy small { margin: 0; color: var(--aura-text-muted); }
 
 .evaluation .reply, .evaluation-history { width: min(100%, 520px); }
+.eval-question-progress {
+  margin-block-end: 6px;
+  color: var(--aura-text-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
 #eval-form { overflow-anchor: none; }
 #eval-error { color: #812720; }
 .eval-summary-row {
