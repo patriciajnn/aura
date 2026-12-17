@@ -161,9 +161,9 @@ function renderLicenseOptions(recommendCopilot) {
   licenseActions.querySelector('[data-step="tool"]').textContent = recommendCopilot ? 'Escolher outras ferramentas' : 'Escolher ferramentas';
   compareCopilot.closest('.scenario-preview').hidden = !recommendCopilot;
   const original = licenseStates.get(copilot);
-  compareCopilot.textContent = copilotStatus ? 'Ver cenário sem licença' : original && !original.active
-    ? 'Ver cenário com pedido ' + (original.approved ? 'aprovado' : 'pendente')
-    : 'Ver cenário com licença ativa';
+  compareCopilot.textContent = copilotStatus ? 'Simular cenário sem licença' : original && !original.active
+    ? 'Simular cenário com pedido ' + (original.approved ? 'aprovado' : 'pendente')
+    : 'Simular cenário com licença ativa';
   for (const input of licenseForm.querySelectorAll('[name=tool]')) {
     const state = currentLicense(input.value);
     input.disabled = Boolean(state);
@@ -368,7 +368,7 @@ function archiveChatMessage(message, destination, before) {
     prompt.textContent = form.querySelector('fieldset:not([hidden]) > legend')?.textContent || form.getAttribute('aria-label');
     form.replaceWith(prompt);
   }
-  for (const button of copy.querySelectorAll('button:not(#eval-alternate)')) button.remove();
+  for (const button of copy.querySelectorAll('button:not(#eval-alternate, [data-project-details])')) button.remove();
   copy.removeAttribute('id');
   copy.removeAttribute('tabindex');
   for (const element of copy.querySelectorAll('[id], [tabindex]')) {
@@ -376,7 +376,7 @@ function archiveChatMessage(message, destination, before) {
     element.removeAttribute('tabindex');
   }
   for (const label of copy.querySelectorAll('label[for]')) label.removeAttribute('for');
-  for (const control of copy.querySelectorAll('button, input, select, textarea, fieldset')) {
+  for (const control of copy.querySelectorAll('button:not([data-project-details]), input, select, textarea, fieldset')) {
     control.disabled = true;
   }
   destination.insertBefore(copy, before);

@@ -457,7 +457,81 @@ p, ul { margin: 0; }
   min-height: 24px;
   margin-top: 2px;
 }
-.project-contact:hover { color: var(--aura-accent); }
+.project-list button.project-contact {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+.project-contact:hover { color: var(--aura-accent-hover); }
+
+.chat:has(> #similar-project-detail[open]:not(:modal)) {
+  --chat-inset: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 40%);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+#similar-project-detail {
+  box-sizing: border-box;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--aura-text);
+  background: var(--aura-surface);
+}
+#similar-project-detail[open] { display: flex; flex-direction: column; }
+#similar-project-detail[open]:not(:modal) {
+  position: static;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-inline-start: 1px solid var(--aura-divider);
+}
+#similar-project-detail:modal {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 420px);
+  height: 100%;
+}
+#similar-project-detail::backdrop { background: rgb(11 17 22 / 38%); }
+.similar-project-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 12px 12px 20px;
+  border-bottom: 1px solid var(--aura-divider);
+}
+.similar-project-detail-header h2 {
+  margin: 0;
+  align-self: center;
+  font-size: 18px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.similar-project-detail-header h2:focus { outline: none; }
+.similar-project-detail-header button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+.similar-project-detail-header button:hover { background: var(--aura-hover); }
+.similar-project-detail-header button:focus-visible { outline: 2px solid var(--aura-focus); }
+.similar-project-detail-body { min-height: 0; overflow: auto; padding: 20px; }
+.similar-project-detail-body p { margin: 0; }
+.similar-project-detail-body h3 { margin: 20px 0 6px; font-size: 1rem; }
+.similar-project-detail-body .project-contact { margin-top: 10px; }
+
 .project-contact:focus-visible { outline: 2px solid var(--aura-focus); outline-offset: 3px; }
 .request-code { display: block; }
 

@@ -160,7 +160,7 @@
     const next = document.createElement('p');
     next.textContent = denied
       ? 'O pedido foi reprovado porque todas as licenças disponíveis já estão em uso. [explicacao sobre o que usuario pode fazer e se fizer sentido oferecer acoes aqui mesmo]'
-      : 'Vou avisar você por aqui quando houver novidade. Você também verá um aviso no sininho.';
+      : 'Vou avisar você por aqui quando houver novidade. O sininho também vai sinalizar a novidade.';
     const update = el('return-update');
     update.querySelector('.bubble').append(intro, request, statuses, next);
     if (multipleUpdates) {

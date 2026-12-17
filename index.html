@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/aura-favicon.svg">
-  <link rel="stylesheet" href="aura-responde/style.css?tema=25">
+  <link rel="stylesheet" href="aura-responde/style.css?tema=26">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=10" defer></script>
+  <script src="aura-responde/preview.js?texto=11" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
-  <script src="aura-responde/avaliacao.js?fluxo=8" defer></script>
+  <script src="aura-responde/avaliacao.js?fluxo=9" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
+  <script src="aura-responde/projetos-semelhantes.js" defer></script>
   <script src="assets/user-account.js?perfil=6" defer></script>
   <link rel="stylesheet" href="assets/sidebar.css?nav=15">
 </head>
@@ -103,7 +104,7 @@
     <p class="bubble" id="returning-projects-message"></p>
     <div class="shortcuts choice-cards" data-menu-options>
       <button type="button" data-menu-action="resume"><strong>Solicitar avaliação do meu projeto</strong><small>Escolha um dos seus projetos cadastrados e responda a algumas perguntas para o Comitê de IA avaliá-lo.</small></button>
-      <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Veja as opções de cadastro, liberação para uso e consulta sobre IA.</small></button>
+      <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Acesse as opções de cadastro, avaliação de projetos e consulta sobre IA.</small></button>
     </div>
   </article>
   <article class="reply" id="return-update" aria-label="Aura" hidden>
@@ -128,7 +129,7 @@
       <button type="button" data-info-topic="marketplace" data-answer="Posso orientar você sobre as ferramentas aprovadas pela RD Saúde. Em Ferramentas disponíveis, cada ferramenta tem uma descrição e orientações para pedir ou ativar uma licença. Para conhecer o Copilot, consulte a documentação abaixo." data-link="https://learn.microsoft.com/en-us/copilot/" data-link-label="documentação do Microsoft Copilot"><strong>Ferramentas disponíveis na empresa</strong><small>Ferramentas de IA homologadas, como solicitá-las e como ativá-las.</small></button>
       <button type="button" data-info-topic="politicas" data-answer="Posso orientar você sobre as regras de uso de IA na RD Saúde. Se você solicitar a liberação de um projeto, vou perguntar quais ferramentas e dados ele usa e quem vai usá-lo. A RD Saúde usa essas respostas na avaliação." data-link="https://www.nist.gov/itl/ai-risk-management-framework" data-link-label="referência pública sobre gestão de riscos em IA"><strong>Políticas e normas</strong><small>Onde encontrar as políticas oficiais de uso de IA.</small></button>
       <button type="button" data-info-topic="academia" data-answer="Se você está começando, recomendo procurar um curso de IA generativa na AcademIA, o espaço de aprendizagem da RD Saúde. Você pode praticar com tarefas do dia a dia, como resumir um texto ou organizar ideias." data-link="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-business-chat/" data-link-label="curso público de introdução à IA generativa"><strong>AcademIA</strong><small>Cursos e treinamentos disponíveis sobre IA.</small></button>
-      <button type="button" data-info-topic="metodologias" data-answer="Posso explicar a diferença entre Wide e Deep. Projetos Wide costumam usar ferramentas prontas para automatizar tarefas. Projetos Deep podem precisar de trabalho de ciência de dados para criar ou adaptar modelos de IA. Para ver um exemplo de ferramentas prontas, consulte a introdução ao Power Platform." data-link="https://learn.microsoft.com/en-us/training/paths/pl-900-power-platform-fundamentals/" data-link-label="introdução a ferramentas de automação"><strong>Metodologias</strong><small>Entender se sua ideia é um projeto Deep (Cientistas de Dados) ou Wide (n8n, Lovable, Alteryx...).</small></button>
+      <button type="button" data-info-topic="metodologias" data-answer="Posso explicar a diferença entre Wide e Deep. Projetos Wide costumam usar ferramentas prontas para automatizar tarefas. Projetos Deep podem precisar de trabalho de ciência de dados para criar ou adaptar modelos de IA. Para conhecer exemplos de ferramentas prontas, consulte a introdução ao Power Platform." data-link="https://learn.microsoft.com/en-us/training/paths/pl-900-power-platform-fundamentals/" data-link-label="introdução a ferramentas de automação"><strong>Metodologias</strong><small>Entender se sua ideia é um projeto Deep (Cientistas de Dados) ou Wide (n8n, Lovable, Alteryx...).</small></button>
     </div>
   </div>
 </article>
@@ -165,37 +166,42 @@
           <span class="avatar" aria-hidden="true"></span>
           <div class="bubble" tabindex="-1">
             <div id="similar-projects-intro">Encontrei 3 projetos parecidos com o seu.</div>
-            <p id="similar-projects-choices">Você pode conversar com quem criou um deles no Teams para ver se atende ao que você precisa. Se preferir criar o seu, posso seguir com o cadastro.</p>
+            <p id="similar-projects-choices">Você pode abrir os detalhes de cada projeto ou conversar com quem o criou pelo Teams. Se preferir criar o seu, posso seguir com o cadastro.</p>
             <ul class="project-list" role="list">
-              <li data-example="meetings">
+              <li data-project-summary="Organiza decisões de reuniões do Teams em atas com responsáveis e próximos passos." data-example="meetings">
                 <strong>Atas e ações de reuniões no Teams <span class="project-code">(INI-1037)</span></strong>
                 <span>É o mais próximo da sua ideia. Também usa reuniões do Teams como ponto de partida. Você pode aproveitar o modelo de ata para registrar o que foi decidido e quem ficou com cada ação.</span>
+                <button class="project-contact" data-project-details type="button" aria-haspopup="dialog" aria-controls="similar-project-detail">Detalhes do projeto</button>
                 <a href="https://teams.microsoft.com/l/chat/0/0?users=mariana.lima%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">
                   <span>Conversar com Mariana Lima no Teams</span>
                 </a>
               </li>
-              <li data-example="meetings">
+              <li data-project-summary="Registra tarefas que surgem nas reuniões e reúne responsáveis e prazos em um quadro do Planner." data-example="meetings">
                 <strong>Acompanhamento de ações no Planner <span class="project-code">(INI-1038)</span></strong>
                 <span>Ajuda na etapa depois da reunião. Você pode aproveitar o quadro do Planner para acompanhar quem ficou com cada tarefa e conferir os prazos.</span>
+                <button class="project-contact" data-project-details type="button" aria-haspopup="dialog" aria-controls="similar-project-detail">Detalhes do projeto</button>
                 <a href="https://teams.microsoft.com/l/chat/0/0?users=rafael.costa%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">
                   <span>Conversar com Rafael Costa no Teams</span>
                 </a>
               </li>
-              <li data-example="meetings">
+              <li data-project-summary="Reúne resumos, decisões e encaminhamentos das reuniões em uma biblioteca no SharePoint." data-example="meetings">
                 <strong>Resumos de reuniões no SharePoint <span class="project-code">(INI-1039)</span></strong>
                 <span>Tem em comum com sua ideia o registro das decisões. Você pode usar a organização da biblioteca como referência para que a equipe encontre depois o que ficou combinado.</span>
+                <button class="project-contact" data-project-details type="button" aria-haspopup="dialog" aria-controls="similar-project-detail">Detalhes do projeto</button>
                 <a href="https://teams.microsoft.com/l/chat/0/0?users=camila.santos%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">
                   <span>Conversar com Camila Santos no Teams</span>
                 </a>
               </li>
-              <li data-example="scheduling" hidden>
+              <li data-project-summary="Compara a disponibilidade dos participantes e sugere horários para reuniões." data-example="scheduling" hidden>
                 <strong>Assistente de agendamento de reuniões <span class="project-code">(INI-1036)</span></strong>
                 <span>Também ajuda a marcar reuniões. Você pode aproveitar a forma como o projeto compara a disponibilidade dos participantes e sugere horários em comum.</span>
+                <button class="project-contact" data-project-details type="button" aria-haspopup="dialog" aria-controls="similar-project-detail">Detalhes do projeto</button>
                 <a href="https://teams.microsoft.com/l/chat/0/0?users=rafael.costa%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">Conversar com Rafael Costa no Teams</a>
               </li>
-              <li data-example="rules" hidden>
+              <li data-project-summary="Organiza as regras de negócio da área, incluindo quando se aplicam e quem responde por cada uma." data-example="rules" hidden>
                 <strong>Catálogo de regras de negócio <span class="project-code">(INI-1041)</span></strong>
                 <span>Também organiza regras de uma área. Você pode aproveitar o modelo que registra cada regra, quando ela se aplica e quem responde por ela.</span>
+                <button class="project-contact" data-project-details type="button" aria-haspopup="dialog" aria-controls="similar-project-detail">Detalhes do projeto</button>
                 <a href="https://teams.microsoft.com/l/chat/0/0?users=camila.santos%40example.com" target="_blank" rel="noopener noreferrer" class="project-contact">Conversar com Camila Santos no Teams</a>
               </li>
             </ul>
@@ -314,7 +320,7 @@
   <article class="reply" aria-label="Aura"><span class="avatar" aria-hidden="true"></span>
     <form class="bubble form-bubble" id="eval-form">
       <fieldset class="tool-options" data-eval="choose" disabled hidden><legend tabindex="-1">Para qual projeto você quer solicitar liberação para uso?</legend>
-<p id="choose-project-context">A RD Saúde avalia o projeto antes que as pessoas comecem a usá-lo. Em alguns casos, o Comitê de IA também precisa analisá-lo.</p><p id="choose-project-hint">Posso ajudar você a revisar um projeto cadastrado ou a cadastrar um projeto que já está pronto.</p><div class="shortcuts choice-cards" id="pending-projects" data-choice-group></div>
+<p id="choose-project-context">Responda a algumas perguntas para o Comitê de IA avaliar se seu projeto pode ser disponibilizado para uso.</p><p id="choose-project-hint">Posso ajudar você a revisar um projeto cadastrado ou a cadastrar um projeto que já está pronto.</p><div class="shortcuts choice-cards" id="pending-projects" data-choice-group></div>
 </fieldset>
 <fieldset class="tool-options" data-eval="identity" disabled hidden><legend tabindex="-1">Confira os dados que tenho do projeto</legend>
 <div class="preview-form">
@@ -375,7 +381,7 @@
       <p id="eval-error" role="alert"></p>
       <div class="shortcuts" role="group" aria-label="Navegação da avaliação"><button class="primary" id="eval-next">Continuar</button><button type="button" id="eval-back">Voltar</button></div>
     </form>
-    <div class="bubble" id="eval-receipt" hidden tabindex="-1"><strong id="eval-status"></strong><p id="eval-message"></p><div class="shortcuts"><button type="button" id="eval-alternate">Ver outro resultado simulado</button></div></div>
+    <div class="bubble" id="eval-receipt" hidden tabindex="-1"><strong id="eval-status"></strong><p id="eval-message"></p><div class="shortcuts"><button type="button" id="eval-alternate">Simular outro resultado</button></div></div>
   </article>
 </div>
 </div>
@@ -388,6 +394,20 @@
     <p id="chat-feedback" role="status"></p>
   </form>
       </footer>
+      <dialog id="similar-project-detail" aria-labelledby="similar-project-title">
+        <header class="similar-project-detail-header">
+          <h2 id="similar-project-title" tabindex="-1"></h2>
+          <form method="dialog">
+            <button type="submit" aria-label="Fechar detalhes do projeto">×</button>
+          </form>
+        </header>
+        <div class="similar-project-detail-body">
+          <p id="similar-project-summary"></p>
+          <h3>Como pode ajudar</h3>
+          <p id="similar-project-relevance"></p>
+          <div id="similar-project-contact"></div>
+        </div>
+      </dialog>
     </section>
   </main>
 <div class="sidebar-coming-soon" id="sidebar-coming-soon" role="tooltip" popover="manual">Em breve</div>
