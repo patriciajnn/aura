@@ -64,7 +64,7 @@
     if (!option) return;
     const source = new URL(frame.dataset.src, location.href);
     source.searchParams.set('cenario', option.dataset.auraScenario);
-    if (frame.src !== source.href) frame.src = source.href;
+    if (frame.src !== source.href || option.dataset.auraScenario === 'fora-do-escopo') frame.src = source.href;
     for (const button of scenarioButtons) button.setAttribute('aria-checked', String(button === option));
     if (document.documentElement.classList.contains('mobile-navigation-open')) {
       document.querySelector('#collapse').click();

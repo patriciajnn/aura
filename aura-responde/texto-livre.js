@@ -15,17 +15,23 @@ function appendUserRequest(request, destination = document.querySelector('#welco
   const history = document.querySelector('#welcome');
   const reportConversation = new URLSearchParams(location.search).get('conversa') === 'relatorio';
   const storageKey = 'aura.report-chat';
+  const outOfScopeExample = 'Quantos dias de férias ainda tenho?';
   const responseText = '[Seguir as orientacoes do documento para o caso em que o cliente digita algo]';
 
   function readConversation() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey));
+      const messages = Array.isArray(saved?.messages)
+        ? saved.messages.filter(message => typeof message === 'string')
+        : [];
       return {
-        messages: Array.isArray(saved?.messages) ? saved.messages.filter(message => typeof message === 'string') : [],
-        draft: typeof saved?.draft === 'string' ? saved.draft : ''
+        // Older previews stored the simulated question as a typed message.
+        messages: saved?.version === 2 ? messages : messages.filter(message => message !== outOfScopeExample),
+        draft: typeof saved?.draft === 'string' ? saved.draft : '',
+        version: 2
       };
     } catch {
-      return {messages: [], draft: ''};
+      return {messages: [], draft: '', version: 2};
     }
   }
 
@@ -60,6 +66,7 @@ function appendUserRequest(request, destination = document.querySelector('#welco
   }
 
   if (reportConversation) {
+    saveConversation();
     input.value = conversation.draft;
     for (const request of conversation.messages) appendReply(request);
     if (conversation.messages.length) history.scrollTop = history.scrollHeight;
@@ -77,6 +84,11 @@ function appendUserRequest(request, destination = document.querySelector('#welco
       input.value = saved.draft;
     });
   }
+
+  form.addEventListener('aura:out-of-scope-example', () => {
+    const {reply, bubble} = appendReply(outOfScopeExample);
+    revealChatMessage(reply, bubble);
+  });
 
   form.addEventListener('submit', event => {
     event.preventDefault();

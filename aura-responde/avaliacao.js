@@ -503,7 +503,9 @@
     openFlow('evaluation', {returning: true});
   });
   if (scenario === 'fora-do-escopo') {
-    messageInput.value = 'Quantos dias de férias ainda tenho?';
-    messageForm.requestSubmit();
+    const url = new URL(location.href);
+    url.searchParams.delete('cenario');
+    history.replaceState(history.state, '', url);
+    messageForm.dispatchEvent(new Event('aura:out-of-scope-example'));
   }
 })();
