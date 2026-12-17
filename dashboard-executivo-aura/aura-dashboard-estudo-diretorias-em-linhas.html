@@ -904,7 +904,7 @@ th[aria-sort=descending] .table-sort-indicator::after{bottom:4px}
  <div class="directory-sheet-content">
   <div class="directory-cost-alert" hidden>
    <strong>Custo acima do esperado</strong>
-   <p>[descricao do alerta]</p>
+   <p>O custo total com IA desta diretoria está acima da média das demais diretorias no mesmo período.</p>
   </div>
   <div class="directory-sheet-metrics-wrap"><dl class="directory-sheet-metrics">
    <div class="directory-sheet-metric"><dt>Projetos<br>cadastrados</dt><dd id="directory-sheet-projects"></dd></div>
@@ -977,6 +977,7 @@ function formatReportVp(name){
  return name&&name!=='CEO'&&name!=='COO'?'VP '+name:name;
 }
 const readDashboardNumber=text=>Number(text.replace(/[^\d,-]/g,'').replace(',','.'));
+const directoryCostAlertDescription=document.querySelector('#directory-sidesheet .directory-cost-alert p').textContent;
 const directoryCostThreshold=1.5;
 const reportMoney=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const directoryPercentage=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1});
@@ -997,7 +998,7 @@ function markDirectoryCost(button,cost,average){
  const vp=button.closest('.vp-open-group').querySelector('.vp-compare-row th>.txt').textContent.trim();
  const above=hasHighDirectoryCost(vp,cost,average);
  button.toggleAttribute('data-high-cost',above);
- if(above)button.setAttribute('aria-description','Custo acima do esperado.');
+ if(above)button.setAttribute('aria-description',directoryCostAlertDescription);
  else button.removeAttribute('aria-description');
 }
 function showDirectoryCostAlert(alert,vp,cost,average){
@@ -1005,7 +1006,8 @@ function showDirectoryCostAlert(alert,vp,cost,average){
  alert.hidden=!above;
  if(above&&alert.classList.contains('report-director-cost-alert')){
   alert.querySelector('p').textContent=
-   directoryPercentage.format(cost/average-1)+' acima da média das outras diretorias no mesmo período ('+reportMoney.format(average)+'). Na prévia, o alerta aparece a partir de 50% acima da média.';
+   directoryCostAlertDescription+' A diferença foi de '+directoryPercentage.format(cost/average-1)+
+   ' em relação à média de '+reportMoney.format(average)+'. Na prévia, o alerta aparece a partir de 50% acima da média.';
  }
 }
 const allocateDashboardTotal=(total,shares)=>{
@@ -1103,7 +1105,7 @@ const allocateDashboardTotal=(total,shares)=>{
   icon.className='directory-cost-indicator';
   icon.setAttribute('aria-hidden','true');
   icon.setAttribute('data-category-tooltip','');
-  icon.dataset.reportTooltip='Custo acima do esperado.\n[descricao do alerta]';
+  icon.dataset.reportTooltip='Custo acima do esperado.\n'+directoryCostAlertDescription;
   button.querySelector('.directory-info>.txt').prepend(icon);
   markDirectoryCost(button,consolidatedDirectoryCosts.get(button),averageOtherDirectories(consolidatedDirectoryCosts,button));
   button.onclick=()=>open(button);
