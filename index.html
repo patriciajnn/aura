@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/aura-favicon.svg">
   <link rel="stylesheet" href="aura-responde/style.css?tema=25">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=9" defer></script>
+  <script src="aura-responde/preview.js?texto=10" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=3" defer></script>
-  <script src="aura-responde/avaliacao.js?fluxo=5" defer></script>
+  <script src="aura-responde/avaliacao.js?fluxo=6" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
   <script src="assets/user-account.js?perfil=6" defer></script>
   <link rel="stylesheet" href="assets/sidebar.css?nav=15">
@@ -86,6 +87,8 @@
           <a href="?cenario=licencas-existentes" data-aura-scenario="licencas-existentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licença ativa e pedido em andamento</a>
           <a href="?cenario=varias-novidades" data-aura-scenario="varias-novidades" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno com várias novidades</a>
           <a href="?cenario=licenca-reprovada" data-aura-scenario="licenca-reprovada" role="menuitemradio" aria-checked="false" tabindex="-1">Licença reprovada</a>
+          <a href="?cenario=comite-agendado" data-aura-scenario="comite-agendado" role="menuitemradio" aria-checked="false" tabindex="-1">Reunião agendada com o Comitê de IA</a>
+          <a href="?cenario=comite-liberou" data-aura-scenario="comite-liberou" role="menuitemradio" aria-checked="false" tabindex="-1">Projeto liberado pelo Comitê de IA</a>
           <a href="?cenario=fora-do-escopo" data-aura-scenario="fora-do-escopo" role="menuitemradio" aria-checked="false" tabindex="-1">Pergunta fora do escopo</a>
           <a href="?cenario=liberados" data-aura-scenario="liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</a>
         </div>
@@ -103,7 +106,7 @@
       <button type="button" data-menu-action="welcome"><strong>Fazer outra coisa</strong><small>Veja as opções de cadastro, liberação para uso e consulta sobre IA.</small></button>
     </div>
   </article>
-  <article class="reply" id="license-update" aria-label="Aura" hidden>
+  <article class="reply" id="return-update" aria-label="Aura" hidden>
     <span class="avatar" aria-hidden="true"></span>
     <div class="bubble"></div>
   </article>
@@ -215,7 +218,7 @@
             <dl class="project-summary">
               <dt id="review-title-label">Título sugerido</dt>
               <dd id="review-title"></dd>
-              <dt>Descrição</dt>
+              <dt id="review-description-label">Descrição sugerida</dt>
               <dd id="review-description"></dd>
             </dl>
             <div class="shortcuts form-actions" role="group" aria-label="Revisão dos dados do projeto">

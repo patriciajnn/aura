@@ -32,6 +32,8 @@
   }
   const denied = scenario === 'licenca-reprovada';
   const multipleUpdates = scenario === 'varias-novidades';
+  const committeeScheduled = scenario === 'comite-agendado';
+  const committeeApproved = scenario === 'comite-liberou';
   const licenseScenario = multipleUpdates || denied || scenario === 'licencas-pendentes' || scenario === 'licencas-parciais';
   if (licenseScenario) {
     projects.set('INI-1037', {
@@ -89,6 +91,48 @@
     }
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
+  } else if (committeeScheduled || committeeApproved) {
+    const projectCode = 'INI-1038';
+    const projectTitle = 'Consulta de materiais da equipe';
+    projects.set(projectCode, {
+      title: projectTitle,
+      description: 'Localizar materiais internos.',
+      tools: [],
+      approved: committeeApproved,
+      inReview: committeeScheduled
+    });
+    const status = committeeApproved ? 'Projeto liberado para uso' : 'Reunião agendada com o Comitê de IA';
+    const heading = document.createElement('strong');
+    heading.textContent = status;
+    const intro = document.createElement('p');
+    const details = document.createElement('p');
+    const next = document.createElement('p');
+    if (committeeScheduled) {
+      intro.append('Agendei uma reunião para o Comitê de IA avaliar os riscos do projeto ',
+        projectReference(projectTitle, projectCode), '.');
+      details.textContent = '18 de dezembro de 2026, das 14h às 14h30 (horário de Brasília), pelo Microsoft Teams.';
+      next.textContent = 'Consulte o convite no seu calendário. Aguarde a liberação do Comitê antes de disponibilizar o projeto.';
+    } else {
+      intro.append('O Comitê de IA concluiu a avaliação e liberou o projeto ',
+        projectReference(projectTitle, projectCode), ' para uso.');
+      next.textContent = 'Você já pode disponibilizá-lo ao público indicado no pedido de avaliação.';
+    }
+    const update = el('return-update');
+    const title = document.createElement('p');
+    title.append(heading);
+    const bubble = update.querySelector('.bubble');
+    bubble.append(title, intro);
+    if (committeeScheduled) bubble.append(details);
+    bubble.append(next);
+    update.hidden = false;
+    el('welcome-message').textContent = 'O que você gostaria de fazer agora?';
+
+    const notification = document.querySelector('.sidebar-notification-list li:last-child');
+    notification.querySelector('h3').textContent = status;
+    notification.querySelector('.sidebar-notification-description').textContent =
+      committeeScheduled
+        ? 'Reunião para avaliar o projeto ' + projectReference(projectTitle, projectCode).textContent + '. ' + details.textContent
+        : intro.textContent + ' ' + next.textContent;
   } else if (licenseScenario) {
     const projectCode = 'INI-1037';
     const project = projects.get(projectCode);
@@ -118,7 +162,7 @@
     next.textContent = denied
       ? 'O pedido foi reprovado porque todas as licenças disponíveis já estão em uso. [explicacao sobre o que usuario pode fazer e se fizer sentido oferecer acoes aqui mesmo]'
       : 'Vou avisar você por aqui quando houver novidade. Você também verá um aviso no sininho.';
-    const update = el('license-update');
+    const update = el('return-update');
     update.querySelector('.bubble').append(intro, request, statuses, next);
     if (multipleUpdates) {
       intro.replaceChildren('Que bom ter você de volta! Tenho duas novidades desde a nossa última conversa.');

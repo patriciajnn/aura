@@ -118,8 +118,9 @@ body[data-report-view="diretor"] .report-content > .overview {
 }
 .report-content .project-toolbar .filter-fields { width: min(100%, 620px); }
 .project-toolbar .filter-fields > .pulso-field:has(#filter-project-alert-trigger) { flex: 0 1 232px; min-width: 160px; }
-:is(#filter-project-alert-trigger, #filter-status-trigger, #filter-vp-alert-trigger) .text-threepulse {
-  transform: translateY(1px);
+/* Compensate for RD Modern's text metrics without moving the chevron. */
+.filter-fields button[role="combobox"] .text-threepulse {
+  transform: translateY(.375px);
 }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
