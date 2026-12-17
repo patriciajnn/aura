@@ -278,10 +278,8 @@
       openFlow('registration', {forRelease: true, keepCurrentHistory: false});
       return;
     }
-    if (!returning) {
-      const newProjectButton = addProjectButton('Cadastrar outro projeto', () => openFlow('registration', {forRelease: true, keepCurrentHistory: false}));
-      newProjectButton.classList.add('compact-action');
-    }
+    const newProjectButton = addProjectButton('Outro projeto', () => openFlow('registration', {forRelease: true, keepCurrentHistory: false}));
+    newProjectButton.classList.add('compact-action');
     show(0);
   }
 
