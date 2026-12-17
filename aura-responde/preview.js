@@ -94,7 +94,6 @@ let hasMatches = true;
 function startRegistration(forRelease = false, idea = '') {
   typedIdea = idea;
   registrationForRelease = forRelease;
-  document.getElementById('review-description-label').textContent = forRelease ? 'Descrição' : 'Descrição sugerida';
   document.getElementById('review-project-prompt').textContent = forRelease
     ? 'Confira os dados do projeto antes de continuar.'
     : 'Preparei um resumo do projeto. Confira os dados antes de cadastrar.';
