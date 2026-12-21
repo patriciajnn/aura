@@ -300,9 +300,9 @@ button:disabled { opacity: 1; }
 .chat-progress progress {
   display: block;
   width: 100%;
-  height: 4px;
+  height: 8px;
   appearance: none;
-  border: 0;
+  border: 1px solid var(--aura-border-control);
   border-radius: 999px;
   background: var(--aura-surface-subtle);
   accent-color: var(--aura-accent);
