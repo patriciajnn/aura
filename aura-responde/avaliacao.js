@@ -355,6 +355,9 @@
     if (index === 0) el('pending-projects').hidden = false;
     position = index;
     steps.forEach((step, i) => { step.hidden = step.disabled = i !== index; });
+    const includesDataTypes = checked('data')[0] === 'Sim';
+    const skippedQuestion = !includesDataTypes && index > dataTypesIndex ? 1 : 0;
+    updateChatProgress('Progresso da avaliação', index - skippedQuestion, steps.length - Number(!includesDataTypes));
     const step = steps[index];
     el('eval-error').textContent = '';
     const isReview = index === reviewIndex;
@@ -465,12 +468,16 @@
     }
     if (!el('info-topics').hidden) archiveInfo();
     for (const id of ['registration', 'evaluation']) el(id).hidden = id !== flow;
+    if (flow === 'welcome' || flow === 'info') updateChatProgress();
     if (flow === 'evaluation' || flow === 'registration') welcome.append(el(flow));
     if (request) appendUserRequest(request);
     if (flow === 'info') openInfoTopics();
     syncMessageComposer();
     if (flow === 'evaluation') start(resumeCode, confirmation, returning);
-    if (flow === 'registration') startRegistration(forRelease, idea);
+    if (flow === 'registration') {
+      if (forRelease) updateChatProgress('Progresso da avaliação', 1, steps.length - 1);
+      startRegistration(forRelease, idea);
+    }
     if (flow === 'welcome') {
       updateMainMenuOrder();
       showWelcomeOptions({instant: Boolean(active), confirmation, promptText});

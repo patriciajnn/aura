@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/aura-favicon.svg">
-  <link rel="stylesheet" href="aura-responde/style.css?tema=29">
+  <link rel="stylesheet" href="aura-responde/style.css?tema=30">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=13" defer></script>
+  <script src="aura-responde/preview.js?texto=14" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=4" defer></script>
-  <script src="aura-responde/avaliacao.js?fluxo=15" defer></script>
+  <script src="aura-responde/avaliacao.js?fluxo=16" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
   <script src="aura-responde/projetos-semelhantes.js" defer></script>
   <script src="assets/user-account.js?perfil=6" defer></script>
@@ -26,13 +26,13 @@
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     Menu
   </button>
-  <img class="mobile-menu-logo" src="assets/images/aura-logo-flat.svg?marca=1" alt="Aura" width="96" height="32">
+  <img class="mobile-menu-logo" src="assets/images/aura-logo.svg?marca=3d" alt="Aura" width="96" height="32">
 </div>
 <div class="mobile-menu-backdrop" aria-hidden="true"></div>
   <aside class="app-sidebar" id="app-sidebar" aria-label="Barra lateral da Aura">
     <div class="app-brand">
       <script src="assets/sidebar.js?menu=8"></script>
-      <span class="sidebar-label"><img class="sidebar-logo" src="assets/images/aura-logo-flat.svg?marca=1" alt="Aura"></span>
+      <span class="sidebar-label"><img class="sidebar-logo" src="assets/images/aura-logo.svg?marca=3d" alt="Aura"></span>
       <button type="button" id="sidebar-toggle" aria-controls="app-navigation" aria-expanded="false" aria-label="Expandir menu" title="Expandir menu">
         <svg class="app-symbol" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path class="sidebar-toggle-expand" d="m7 8 4 4-4 4m6-8 4 4-4 4"/><path class="sidebar-toggle-collapse" d="m11 8-4 4 4 4m6-8-4 4 4 4"/></svg>
         <svg class="mobile-menu-close-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -97,6 +97,9 @@
   <main class="shell" id="aura-responde">
     <h1 class="page-title">Aura Responde</h1>
 <section class="chat" aria-label="Prévia da conversa">
+<div class="chat-progress" id="chat-progress" hidden>
+  <progress aria-label="Progresso" value="0" max="1"></progress>
+</div>
 <div class="history" id="welcome">
   <article class="reply" id="returning-welcome" aria-label="Aura" hidden>
     <span class="avatar" aria-hidden="true"></span>

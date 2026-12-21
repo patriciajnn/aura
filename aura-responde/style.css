@@ -285,6 +285,22 @@ button:disabled { opacity: 1; }
   overflow: hidden;
 }
 
+.chat-progress { padding: 10px var(--chat-inset) 0; }
+.chat-progress progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--aura-surface-subtle);
+  accent-color: var(--aura-accent);
+  overflow: hidden;
+}
+.chat-progress progress::-webkit-progress-bar { background: var(--aura-surface-subtle); }
+.chat-progress progress::-webkit-progress-value { background: var(--aura-accent); }
+.chat-progress progress::-moz-progress-bar { background: var(--aura-accent); }
+
 .history {
   flex: 1;
   overflow: auto;
@@ -470,8 +486,10 @@ p, ul { margin: 0; }
   --chat-inset: 16px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 40%);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
+.chat:has(> #similar-project-detail[open]:not(:modal)) > .history { grid-row: 2; }
+.chat:has(> #similar-project-detail[open]:not(:modal)) > .composer { grid-row: 3; }
 #similar-project-detail {
   box-sizing: border-box;
   max-width: none;

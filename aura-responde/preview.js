@@ -32,6 +32,16 @@ let title = '';
 let description = '';
 
 const chatMessageAnimations = new WeakMap();
+const chatProgress = document.getElementById('chat-progress');
+const progressBar = chatProgress.querySelector('progress');
+
+function updateChatProgress(label, completed, total) {
+  chatProgress.hidden = !label;
+  if (!label) return;
+  progressBar.setAttribute('aria-label', label);
+  progressBar.max = total;
+  progressBar.value = completed;
+}
 
 function animateChatMessage(message, delay = 0) {
   chatMessageAnimations.get(message)?.cancel();
@@ -191,6 +201,13 @@ function renderLicenseOptions(recommendCopilot) {
 
 function showStep(step, tools = '', firstMessage) {
   syncMessageComposer();
+  if (!registrationForRelease) {
+    const total = hasMatches ? 3 : 2;
+    if (step === 'results') updateChatProgress('Progresso do cadastro', 1, total);
+    else if (step === 'review' || step === 'edit') updateChatProgress('Progresso do cadastro', total - 1, total);
+    else if (step === 'registered') updateChatProgress('Progresso do cadastro', total, total);
+    else updateChatProgress();
+  }
   if (step === 'requested') {
     const code = 'LIC-' + nextLicenseNumber++;
     document.querySelector('#license-code').textContent = code;
