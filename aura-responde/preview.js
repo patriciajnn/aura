@@ -33,12 +33,13 @@ let description = '';
 
 const chatMessageAnimations = new WeakMap();
 const chatProgress = document.getElementById('chat-progress');
+const progressLabel = document.getElementById('chat-progress-label');
 const progressBar = chatProgress.querySelector('progress');
 
 function updateChatProgress(label, completed, total) {
   chatProgress.hidden = !label;
   if (!label) return;
-  progressBar.setAttribute('aria-label', label);
+  progressLabel.textContent = label;
   progressBar.max = total;
   progressBar.value = completed;
 }

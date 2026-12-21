@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/aura-favicon.svg">
-  <link rel="stylesheet" href="aura-responde/style.css?tema=30">
+  <link rel="stylesheet" href="aura-responde/style.css?tema=31">
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
-  <script src="aura-responde/preview.js?texto=14" defer></script>
+  <script src="aura-responde/preview.js?texto=15" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=4" defer></script>
   <script src="aura-responde/avaliacao.js?fluxo=16" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
@@ -98,7 +98,8 @@
     <h1 class="page-title">Aura Responde</h1>
 <section class="chat" aria-label="Prévia da conversa">
 <div class="chat-progress" id="chat-progress" hidden>
-  <progress aria-label="Progresso" value="0" max="1"></progress>
+  <p id="chat-progress-label">Progresso</p>
+  <progress aria-labelledby="chat-progress-label" value="0" max="1"></progress>
 </div>
 <div class="history" id="welcome">
   <article class="reply" id="returning-welcome" aria-label="Aura" hidden>

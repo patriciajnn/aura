@@ -285,7 +285,18 @@ button:disabled { opacity: 1; }
   overflow: hidden;
 }
 
-.chat-progress { padding: 10px var(--chat-inset) 0; }
+.chat-progress {
+  flex: none;
+  padding: 12px var(--chat-inset);
+  border-block-end: 1px solid var(--aura-divider);
+  background: var(--aura-surface);
+}
+.chat-progress p {
+  margin: 0 0 6px;
+  color: var(--aura-text);
+  font-size: .875rem;
+  font-weight: 600;
+}
 .chat-progress progress {
   display: block;
   width: 100%;
