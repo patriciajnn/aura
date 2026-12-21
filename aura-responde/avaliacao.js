@@ -6,11 +6,6 @@
   const dataTypesIndex = steps.findIndex(step => step.dataset.eval === 'types');
   const chatProgress = el('chat-progress');
   const progressBar = chatProgress.querySelector('progress');
-  const registrationReviewProgress = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.intersectionRatio >= 1)) return;
-    registrationReviewProgress.disconnect();
-    updateEvaluationProgress(1, false);
-  }, {root: el('welcome'), threshold: 1});
   const reviewLabels = {
     identity: 'Dados do projeto',
     tools: 'Ferramentas utilizadas',
@@ -468,8 +463,6 @@
     else move(-1);
   };
   function openFlow(flow, {idea, request, promptText, forRelease = false, resumeCode, returning = false, keepCurrentHistory = true, completed = false, confirmation} = {}) {
-    registrationReviewProgress.disconnect();
-    registrationReviewProgress.takeRecords();
     const welcome = el('welcome');
     const active = ['registration', 'evaluation'].map(el).find(history => !history.hidden);
     if (active && keepCurrentHistory) {
@@ -488,10 +481,7 @@
     if (flow === 'info') openInfoTopics();
     syncMessageComposer();
     if (flow === 'evaluation') start(resumeCode, confirmation, returning);
-    if (flow === 'registration') {
-      startRegistration(forRelease, idea);
-      if (forRelease) registrationReviewProgress.observe(el('review-project-prompt'));
-    }
+    if (flow === 'registration') startRegistration(forRelease, idea);
     if (flow === 'welcome') {
       updateMainMenuOrder();
       showWelcomeOptions({instant: Boolean(active), confirmation, promptText});
