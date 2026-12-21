@@ -118,10 +118,13 @@ body[data-report-view="diretor"] .report-content > .overview {
 }
 .report-content .project-toolbar .filter-fields { width: min(100%, 620px); }
 .project-toolbar .filter-fields > .pulso-field:has(#filter-project-alert-trigger) { flex: 0 1 232px; min-width: 160px; }
-/* Compensate for RD Modern's text metrics without moving the chevron. */
+/* Align the visible text in RD Modern independently of the control icons. */
 .filter-fields button[role="combobox"] .text-threepulse {
-  transform: translateY(.375px);
+  transform: translateY(var(--report-select-text-offset, 1px));
 }
+#filter-vp-alert-trigger { --report-select-text-offset: -.5px; }
+#dashboard-filters .area-combo-input { transform: translateY(1px); }
+#dashboard-filters .period-value { transform: translateY(-.75px); }
 .report-content .kpis {
   grid-template-columns: minmax(min-content, 1.35fr) repeat(3, minmax(min-content, 1fr)) minmax(min-content, 1.2fr);
   margin-block-end: var(--report-card-gap);
@@ -886,6 +889,7 @@ table[data-scroll-headings] > thead .txt br { display: none; }
   .project-toolbar .pulso-field :is(input[data-testid="search-bar"], button[role="combobox"] .text-threepulse) {
     font-size: var(--font-size-fourpulse, 16px);
   }
+  .project-toolbar button[role="combobox"] { --report-select-text-offset: .5px; }
 
   :is(#projetos, .sticky-table-context.recent, .vp-comparison-table-wrap, .sticky-table-context.vp) { --project-alert-space: 32px; }
   #project-table-viewport .project-alert-indicator { inset-block-start: 6px; }
