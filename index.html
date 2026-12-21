@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="assets/user-account.css?sidebar=14">
   <script src="aura-responde/preview.js?texto=13" defer></script>
   <script src="aura-responde/texto-livre.js?avatar=4" defer></script>
-  <script src="aura-responde/avaliacao.js?fluxo=13" defer></script>
+  <script src="aura-responde/avaliacao.js?fluxo=14" defer></script>
   <script src="aura-responde/mobile-keyboard.js?ui=2" defer></script>
   <script src="aura-responde/projetos-semelhantes.js" defer></script>
   <script src="assets/user-account.js?perfil=6" defer></script>
@@ -88,7 +88,6 @@
           <a href="?cenario=licencas-existentes" data-aura-scenario="licencas-existentes" role="menuitemradio" aria-checked="false" tabindex="-1">Licença ativa e pedido em andamento</a>
           <a href="?cenario=varias-novidades" data-aura-scenario="varias-novidades" role="menuitemradio" aria-checked="false" tabindex="-1">Retorno com várias novidades</a>
           <a href="?cenario=licenca-reprovada" data-aura-scenario="licenca-reprovada" role="menuitemradio" aria-checked="false" tabindex="-1">Licença reprovada</a>
-          <a href="?cenario=comite-agendado" data-aura-scenario="comite-agendado" role="menuitemradio" aria-checked="false" tabindex="-1">Reunião agendada com o Comitê de IA</a>
           <a href="?cenario=comite-liberou" data-aura-scenario="comite-liberou" role="menuitemradio" aria-checked="false" tabindex="-1">Projeto liberado pelo Comitê de IA</a>
           <a href="?cenario=fora-do-escopo" data-aura-scenario="fora-do-escopo" role="menuitemradio" aria-checked="false" tabindex="-1">Pergunta fora do escopo</a>
           <a href="?cenario=liberados" data-aura-scenario="liberados" role="menuitemradio" aria-checked="false" tabindex="-1">Só projetos liberados</a>
@@ -381,7 +380,17 @@
       <p id="eval-error" role="alert"></p>
       <div class="shortcuts" role="group" aria-label="Navegação da avaliação"><button class="primary" id="eval-next">Continuar</button><button type="button" id="eval-back">Voltar</button></div>
     </form>
-    <div class="bubble" id="eval-receipt" hidden tabindex="-1"><strong id="eval-status"></strong><p id="eval-message"></p><div class="shortcuts"><button type="button" id="eval-alternate">Simular outro resultado</button></div></div>
+    <div class="bubble" id="eval-receipt" hidden tabindex="-1">
+      <strong id="eval-status"></strong>
+      <p id="eval-message"></p>
+      <div id="eval-meeting" hidden>
+        <p id="eval-meeting-time"></p>
+        <p>Aguarde a liberação do Comitê antes de disponibilizar o projeto.</p>
+        <a class="project-contact" href="https://teams.microsoft.com/v2/calendar" target="_blank" rel="noopener noreferrer">Abrir calendário do Teams</a>
+        <p><small>Horário ilustrativo da prévia.</small></p>
+      </div>
+      <div class="shortcuts"><button type="button" id="eval-alternate">Simular outro resultado</button></div>
+    </div>
   </article>
 </div>
 </div>

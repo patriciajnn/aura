@@ -32,7 +32,6 @@
   }
   const denied = scenario === 'licenca-reprovada';
   const multipleUpdates = scenario === 'varias-novidades';
-  const committeeScheduled = scenario === 'comite-agendado';
   const committeeApproved = scenario === 'comite-liberou';
   const licenseScenario = multipleUpdates || denied || scenario === 'licencas-pendentes' || scenario === 'licencas-parciais';
   if (licenseScenario) {
@@ -90,48 +89,34 @@
     }
     el('welcome-message').closest('.reply').hidden = true;
     el('returning-welcome').hidden = false;
-  } else if (committeeScheduled || committeeApproved) {
+  } else if (committeeApproved) {
     const projectCode = 'INI-1038';
     const projectTitle = 'Consulta de materiais da equipe';
     projects.set(projectCode, {
       title: projectTitle,
       description: 'Localizar materiais internos.',
       tools: [],
-      approved: committeeApproved,
-      inReview: committeeScheduled
+      approved: true
     });
-    const status = committeeApproved ? 'Projeto liberado para uso' : 'Reunião agendada com o Comitê de IA';
+    const status = 'Projeto liberado para uso';
     const heading = document.createElement('strong');
     heading.textContent = status;
     const intro = document.createElement('p');
-    const details = document.createElement('p');
     const next = document.createElement('p');
-    if (committeeScheduled) {
-      intro.append('Agendei uma reunião para o Comitê de IA avaliar os riscos do projeto ',
-        projectReference(projectTitle, projectCode), '.');
-      details.textContent = '18 de dezembro de 2026, das 14h às 14h30 (horário de Brasília), pelo Microsoft Teams.';
-      next.textContent = 'Consulte o convite no seu calendário. Aguarde a liberação do Comitê antes de disponibilizar o projeto.';
-    } else {
-      intro.append('O Comitê de IA concluiu a avaliação e liberou o projeto ',
-        projectReference(projectTitle, projectCode), ' para uso.');
-      next.textContent = 'Você já pode disponibilizá-lo ao público indicado no pedido de avaliação.';
-    }
+    intro.append('O Comitê de IA concluiu a avaliação e liberou o projeto ',
+      projectReference(projectTitle, projectCode), ' para uso.');
+    next.textContent = 'Você já pode disponibilizá-lo ao público indicado no pedido de avaliação.';
     const update = el('return-update');
     const title = document.createElement('p');
     title.append(heading);
     const bubble = update.querySelector('.bubble');
-    bubble.append(title, intro);
-    if (committeeScheduled) bubble.append(details);
-    bubble.append(next);
+    bubble.append(title, intro, next);
     update.hidden = false;
     el('welcome-message').textContent = 'O que você gostaria de fazer agora?';
 
     const notification = document.querySelector('.sidebar-notification-list li:last-child');
     notification.querySelector('h3').textContent = status;
-    notification.querySelector('.sidebar-notification-description').textContent =
-      committeeScheduled
-        ? 'Reunião para avaliar o projeto ' + projectReference(projectTitle, projectCode).textContent + '. ' + details.textContent
-        : intro.textContent + ' ' + next.textContent;
+    notification.querySelector('.sidebar-notification-description').textContent = intro.textContent + ' ' + next.textContent;
   } else if (licenseScenario) {
     const projectCode = 'INI-1037';
     const project = projects.get(projectCode);
@@ -399,26 +384,45 @@
     form.hidden = true;
     el('eval-receipt').hidden = false;
     const projectCode = code;
-    const projectName = projects.get(projectCode).title;
+    const project = projects.get(projectCode);
     const confirmation = el('eval-receipt');
+    const meeting = el('eval-meeting');
+    // Demonstration rule. Production will use the risk returned by the evaluation.
+    const highRiskExample = checked('human')[0] === 'Sim';
     const setOutcome = (status, message, approved) => {
       status.textContent = approved ? 'Projeto liberado para uso' : 'Projeto encaminhado ao Comitê de IA';
       message.replaceChildren(
         approved ? 'Recebi a confirmação de que você já pode disponibilizar ' : 'Encaminhei ',
-        projectReference(projectName, projectCode),
+        projectReference(project.title, projectCode),
         approved ? ' para o público informado.' : ' para análise. Aguarde o contato do Comitê de IA antes de disponibilizar o projeto.'
       );
-      projects.get(projectCode).approved = approved;
-      projects.get(projectCode).inReview = !approved;
+      project.approved = approved;
+      project.inReview = !approved;
     };
-    setOutcome(el('eval-status'), el('eval-message'), false);
+    meeting.hidden = !highRiskExample;
+    el('eval-alternate').parentElement.hidden = highRiskExample;
+    if (highRiskExample) {
+      el('eval-status').textContent = 'Reunião agendada com o Comitê de IA';
+      el('eval-message').replaceChildren('Agendei uma reunião para o Comitê de IA avaliar os riscos do projeto ',
+        projectReference(project.title, projectCode), '.');
+      const exampleDate = new Date();
+      exampleDate.setDate(exampleDate.getDate() + 1);
+      const dateLabel = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'long'}).format(exampleDate);
+      el('eval-meeting-time').textContent = dateLabel + ', das 14h às 14h30 (horário de Brasília), pelo Microsoft Teams.';
+      project.approved = false;
+      project.inReview = true;
+    } else {
+      setOutcome(el('eval-status'), el('eval-message'), false);
+    }
     const archived = archiveChatMessage(confirmation.closest('.reply'), el('welcome'), null);
-    const alternate = archived.querySelector('button');
-    alternate.disabled = false;
-    alternate.addEventListener('click', () => {
-      setOutcome(archived.querySelector('strong'), archived.querySelector('p'), !projects.get(projectCode).approved);
-      updateMainMenuOrder();
-    });
+    if (!highRiskExample) {
+      const alternate = archived.querySelector('button');
+      alternate.disabled = false;
+      alternate.addEventListener('click', () => {
+        setOutcome(archived.querySelector('strong'), archived.querySelector('p'), !project.approved);
+        updateMainMenuOrder();
+      });
+    }
     openFlow('welcome', {keepCurrentHistory: false, confirmation: archived});
   }
 
