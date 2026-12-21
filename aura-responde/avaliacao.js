@@ -386,43 +386,32 @@
     const projectCode = code;
     const project = projects.get(projectCode);
     const confirmation = el('eval-receipt');
-    const meeting = el('eval-meeting');
-    // Demonstration rule. Production will use the risk returned by the evaluation.
-    const highRiskExample = checked('human')[0] === 'Sim';
-    const setOutcome = (status, message, approved) => {
-      status.textContent = approved ? 'Projeto liberado para uso' : 'Projeto encaminhado ao Comitê de IA';
-      message.replaceChildren(
-        approved ? 'Recebi a confirmação de que você já pode disponibilizar ' : 'Encaminhei ',
+    const exampleDate = new Date();
+    exampleDate.setDate(exampleDate.getDate() + 1);
+    const dateLabel = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'long'}).format(exampleDate);
+    el('eval-meeting-time').textContent = dateLabel + ', das 14h às 14h30 (horário de Brasília), pelo Microsoft Teams.';
+    const archived = archiveChatMessage(confirmation.closest('.reply'), el('welcome'), null);
+    const bubble = archived.querySelector('.bubble');
+    const setOutcome = approved => {
+      bubble.querySelector('strong').textContent =
+        approved ? 'Projeto liberado para uso' : 'Reunião agendada com o Comitê de IA';
+      bubble.querySelector('p').replaceChildren(
+        approved ? 'Recebi a confirmação de que você já pode disponibilizar ' : 'Agendei uma reunião para o Comitê de IA avaliar os riscos do projeto ',
         projectReference(project.title, projectCode),
-        approved ? ' para o público informado.' : ' para análise. Aguarde o contato do Comitê de IA antes de disponibilizar o projeto.'
+        approved ? ' para o público informado.' : '.'
       );
+      bubble.querySelector('[data-eval-meeting]').hidden = approved;
       project.approved = approved;
       project.inReview = !approved;
     };
-    meeting.hidden = !highRiskExample;
-    el('eval-alternate').parentElement.hidden = highRiskExample;
-    if (highRiskExample) {
-      el('eval-status').textContent = 'Reunião agendada com o Comitê de IA';
-      el('eval-message').replaceChildren('Agendei uma reunião para o Comitê de IA avaliar os riscos do projeto ',
-        projectReference(project.title, projectCode), '.');
-      const exampleDate = new Date();
-      exampleDate.setDate(exampleDate.getDate() + 1);
-      const dateLabel = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'long'}).format(exampleDate);
-      el('eval-meeting-time').textContent = dateLabel + ', das 14h às 14h30 (horário de Brasília), pelo Microsoft Teams.';
-      project.approved = false;
-      project.inReview = true;
-    } else {
-      setOutcome(el('eval-status'), el('eval-message'), false);
-    }
-    const archived = archiveChatMessage(confirmation.closest('.reply'), el('welcome'), null);
-    if (!highRiskExample) {
-      const alternate = archived.querySelector('button');
-      alternate.disabled = false;
-      alternate.addEventListener('click', () => {
-        setOutcome(archived.querySelector('strong'), archived.querySelector('p'), !project.approved);
-        updateMainMenuOrder();
-      });
-    }
+    // The preview opens with the Committee outcome. The control below also simulates approval.
+    setOutcome(false);
+    const alternate = archived.querySelector('button');
+    alternate.disabled = false;
+    alternate.addEventListener('click', () => {
+      setOutcome(!project.approved);
+      updateMainMenuOrder();
+    });
     openFlow('welcome', {keepCurrentHistory: false, confirmation: archived});
   }
 
