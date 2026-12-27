@@ -159,7 +159,9 @@
     if (denied) {
       const guidance = document.createElement('p');
       guidance.textContent = 'Se tiver dúvidas sobre a decisão ou precisar de uma alternativa para o projeto, fale com a equipe de IA e informe o código do pedido.';
-      bubble.append(guidance);
+      const previewNote = document.createElement('p');
+      previewNote.textContent = '(fazer uma mensagem personalizada para cada tipo de motivo explicando o que o usuário pode fazer)';
+      bubble.append(guidance, previewNote);
     }
     if (multipleUpdates) {
       intro.replaceChildren('Que bom ter você de volta! Tenho duas novidades desde a nossa última conversa.');
