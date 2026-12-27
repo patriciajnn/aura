@@ -86,8 +86,11 @@ function appendUserRequest(request, destination = document.querySelector('#welco
   }
 
   form.addEventListener('aura:out-of-scope-example', () => {
-    const {reply, bubble} = appendReply(outOfScopeExample);
-    revealChatMessage(reply, bubble);
+    appendUserRequest(outOfScopeExample, history);
+    lockMenuOptions();
+    showWelcomeOptions({
+      promptText: 'Não consigo consultar seu saldo de férias. Para essa informação, procure a equipe de RH. Posso ajudar você com projetos e informações sobre IA na RD Saúde. Escolha uma opção abaixo ou me diga o que você precisa.'
+    });
   });
 
   form.addEventListener('submit', event => {
