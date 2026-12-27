@@ -151,10 +151,16 @@
     }
     const next = document.createElement('p');
     next.textContent = denied
-      ? 'O pedido foi reprovado porque todas as licenças disponíveis já estão em uso. [explicacao sobre o que usuario pode fazer e se fizer sentido oferecer acoes aqui mesmo]'
+      ? 'Todas as licenças do Microsoft 365 Copilot estão em uso no momento.'
       : 'Vou avisar você por aqui quando houver novidade. O sininho também vai sinalizar a novidade.';
     const update = el('return-update');
-    update.querySelector('.bubble').append(intro, request, statuses, next);
+    const bubble = update.querySelector('.bubble');
+    bubble.append(intro, request, statuses, next);
+    if (denied) {
+      const guidance = document.createElement('p');
+      guidance.textContent = 'Se tiver dúvidas sobre a decisão ou precisar de uma alternativa para o projeto, fale com a equipe de IA e informe o código do pedido.';
+      bubble.append(guidance);
+    }
     if (multipleUpdates) {
       intro.replaceChildren('Que bom ter você de volta! Tenho duas novidades desde a nossa última conversa.');
       const news = document.createElement('ul');
@@ -165,7 +171,7 @@
       release.append('O Comitê de IA liberou o projeto ', projectReference(projects.get('INI-1038').title, 'INI-1038'), ' para uso. Você já pode disponibilizá-lo para o público indicado.');
       next.textContent = 'A Ferramenta de exemplo A continua aguardando aprovação no mesmo pedido. Vou avisar você quando houver uma resposta.';
       news.append(license, release);
-      update.querySelector('.bubble').replaceChildren(intro, news, next);
+      bubble.replaceChildren(intro, news, next);
     }
     update.hidden = false;
     el('welcome-message').textContent = 'O que você gostaria de fazer agora?';
