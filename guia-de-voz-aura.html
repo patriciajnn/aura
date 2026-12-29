@@ -1,28 +1,67 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Documentos da Aura</title><style>
-*{box-sizing:border-box}body{max-width:740px;margin:48px auto;padding:0 24px;color:#19352d;font:16px/1.55 system-ui,sans-serif}h1,h2{line-height:1.2}h1{font-size:2.1rem}h2{margin-top:1.7em;font-size:1.25rem}dt{font-weight:650;margin-top:.7em}dd{margin:0}a{color:#185747}@media print{body{margin:0;max-width:none;font-size:11pt}h2,dt{break-after:avoid}}
-</style>
-<link rel="stylesheet" href="assets/documentos-menu.css?v=1">
-</head><body><main>
-<nav class="document-nav" aria-label="Documentos e protótipo da Aura">
-  <ul>
-    <li><a href="aura-responde/orientacoes-para-desenvolvimento.html" target="_blank" rel="noopener">Aura Responde</a></li>
-    <li><a href="dashboard-executivo-aura/regras-de-exibicao-de-dados.html" target="_blank" rel="noopener">Relatório Executivo</a></li>
-    <li><a href="aura-responde/orientacoes-para-desenvolvimento.html#tom-de-voz-e-aplicacao-da-marca" target="_blank" rel="noopener">Tom de voz</a></li>
-    <li><a href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html" target="_blank" rel="noopener">Protótipo do Relatório Executivo</a></li>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentos da Aura</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f7f9f8;
+      color: #19352d;
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    main {
+      max-width: 49rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 3rem);
+    }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.2; }
+    .document-links {
+      margin: 0;
+      padding: 0 clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid #d8e5df;
+      border-radius: .75rem;
+      background: #fff;
+      list-style: none;
+    }
+    .document-links li { padding: 1rem 0; scroll-margin-top: 1rem; }
+    .document-links li + li { border-top: 1px solid #d8e5df; }
+    .document-links a { color: #185747; font-weight: 650; text-underline-offset: .18em; }
+    .document-links a:focus-visible { outline: 2px solid #185747; outline-offset: 3px; }
+    .document-links p { margin: .25rem 0 0; color: #46615a; }
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="documentos-do-time">Documentos da Aura</h1>
+  <ul class="document-links">
+    <li>
+      <a href="aura-responde/orientacoes-para-desenvolvimento.html" target="_blank" rel="noopener">Aura Responde — orientações para desenvolvimento</a>
+      <p>Fluxos de cadastro e avaliação, consulta sobre IA e regras de funcionamento da conversa.</p>
+    </li>
+    <li>
+      <a href="dashboard-executivo-aura/regras-de-exibicao-de-dados.html" target="_blank" rel="noopener">Relatório Executivo — regras de exibição de dados</a>
+      <p>Visões do relatório, filtros, estados dos dados, tabelas, alertas e painéis de detalhe.</p>
+    </li>
+    <li>
+      <a href="aura-responde/orientacoes-para-desenvolvimento.html#tom-de-voz-e-aplicacao-da-marca" target="_blank" rel="noopener">Tom de voz da Aura</a>
+      <p>Seção das orientações com a personalidade da Aura, a escolha de palavras e exemplos de mensagens.</p>
+    </li>
+    <li id="cenarios-de-uso-pendentes">
+      <a href="aura-responde/orientacoes-para-desenvolvimento.html#o-que-esta-simulado" target="_blank" rel="noopener">Cenários disponíveis na prévia</a>
+      <p>Exemplos que já podem ser testados, como licença reprovada, pergunta fora do escopo e liberação pelo Comitê de IA.</p>
+    </li>
+    <li id="pendencias-equipe-aura">
+      <a id="pendencias" href="aura-responde/orientacoes-para-desenvolvimento.html#pendencias-para-a-equipe-apos-a-entrega" target="_blank" rel="noopener">Pendências para a equipe após a entrega</a>
+      <p>Decisões e integrações que a equipe ainda precisa definir para a Aura Responde.</p>
+    </li>
+    <li>
+      <a href="dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html" target="_blank" rel="noopener">Protótipo da Aura</a>
+      <p>Abre no Relatório Executivo. Use “Conversar com a Aura” para abrir o chat sobre o relatório.</p>
+    </li>
   </ul>
-</nav>
-<h1>Documentos da Aura</h1>
-<p>O tom de voz, as regras da conversa e as orientações de implementação agora estão no mesmo documento.</p>
-<h2 id="documentos-do-time">Documentos para o time</h2>
-<ul>
-<li><a href="aura-responde/orientacoes-para-desenvolvimento.html" target="_blank" rel="noopener">Aura Responde — orientações para desenvolvimento</a></li>
-<li><a href="aura-responde/orientacoes-para-desenvolvimento.html#tom-de-voz-e-aplicacao-da-marca" target="_blank" rel="noopener">Tom de voz da Aura</a></li>
-<li><a href="dashboard-executivo-aura/regras-de-exibicao-de-dados.html" target="_blank" rel="noopener">Relatório Executivo — regras de exibição de dados</a></li>
-</ul>
-<h2 id="pendencias">Status e pendências da Aura Responde</h2>
-<ul>
-<li id="cenarios-de-uso-pendentes"><a href="aura-responde/orientacoes-para-desenvolvimento.html#o-que-esta-simulado" target="_blank" rel="noopener">Cenários disponíveis na prévia</a></li>
-<li id="pendencias-equipe-aura"><a href="aura-responde/orientacoes-para-desenvolvimento.html#pendencias-para-a-equipe-apos-a-entrega" target="_blank" rel="noopener">Pendências para a equipe após a entrega</a></li>
-</ul>
-</main></body></html>
+</main>
+</body>
+</html>
