@@ -260,3 +260,12 @@ article .opening-groups > section + section {
 @media print {
   .opening-example { break-inside: avoid; }
 }
+
+.flow-step + .flow-step {
+  margin-block-start: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.flow-step figcaption {
+  margin-block-end: .5rem;
+  color: var(--muted);
+}
