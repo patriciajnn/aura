@@ -59,13 +59,17 @@
   launcher.addEventListener('click', openPanel);
   const profileMenu = document.querySelector('.user-account-menu');
   const scenarioButtons = [...profileMenu.querySelectorAll('button[data-aura-scenario]')];
-  profileMenu.addEventListener('click', event => {
-    const option = event.target.closest('button[data-aura-scenario]');
-    if (!option) return;
+  function selectScenario(option) {
     const source = new URL(frame.dataset.src, location.href);
     source.searchParams.set('cenario', option.dataset.auraScenario);
     if (frame.src !== source.href || option.dataset.auraScenario === 'fora-do-escopo') frame.src = source.href;
     for (const button of scenarioButtons) button.setAttribute('aria-checked', String(button === option));
+  }
+
+  profileMenu.addEventListener('click', event => {
+    const option = event.target.closest('button[data-aura-scenario]');
+    if (!option) return;
+    selectScenario(option);
     if (document.documentElement.classList.contains('mobile-navigation-open')) {
       document.querySelector('#collapse').click();
     }
@@ -93,4 +97,11 @@
   frame.addEventListener('load', () => {
     frame.contentDocument?.addEventListener('keydown', handleEscape);
   });
+
+  const requestedScenario = new URLSearchParams(location.search).get('cenario');
+  const initialScenario = scenarioButtons.find(button => button.dataset.auraScenario === requestedScenario);
+  if (initialScenario) {
+    selectScenario(initialScenario);
+    setExpanded(true);
+  }
 })();
