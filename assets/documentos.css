@@ -269,3 +269,7 @@ article .opening-groups > section + section {
   margin-block-end: .5rem;
   color: var(--muted);
 }
+
+.evaluation-outcomes > li + li {
+  margin-block-start: 1.5rem;
+}

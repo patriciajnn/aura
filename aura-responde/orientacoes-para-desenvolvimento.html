@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde — orientações para desenvolvimento</title>
-  <link rel="stylesheet" href="../assets/documentos.css?v=5">
+  <link rel="stylesheet" href="../assets/documentos.css?v=6">
   <link rel="stylesheet" href="../assets/documentos-menu.css?v=3">
 </head>
 <body>
@@ -334,9 +334,24 @@
 <figure class="opening-example"><figcaption>Uso fora do ambiente da RD Saúde</figcaption><img src="etapas-do-chat/avaliacao-4-ambiente.png" width="564" height="362" alt="A Aura pergunta se alguma parte do projeto funciona fora do ambiente controlado pela empresa." loading="lazy" decoding="async"></figure><figure class="opening-example"><figcaption>Recomendações ou decisões sem revisão humana</figcaption><img src="etapas-do-chat/avaliacao-4-revisao-humana.png" width="564" height="308" alt="A pessoa indica se o projeto recomenda ou decide algo sem revisão humana." loading="lazy" decoding="async"></figure><figure class="opening-example"><figcaption>Obrigação legal ou do setor</figcaption><img src="etapas-do-chat/avaliacao-4-obrigacao-legal.png" width="564" height="288" alt="A Aura pergunta se há obrigação legal ou do setor envolvida." loading="lazy" decoding="async"></figure></div></section>
 <section aria-labelledby="conferencia-envio-e-resultado">
 <h3 id="conferencia-envio-e-resultado"><span class="section-number" aria-hidden="true">4.3</span> <span class="section-title">Como revisar, enviar e comunicar o resultado</span></h3><div class="flow-step"><p><strong>5. Conferir e enviar.</strong> Mostrar o resumo com “Editar” por seção. Na edição, preencher a resposta atual e oferecer “Salvar alteração” e “Cancelar”. Preservar as demais respostas e ajustar perguntas dependentes quando necessário. “Enviar para avaliação” confirma o envio.</p>
-<figure class="opening-example"><figcaption>Trecho da revisão antes de enviar</figcaption><img src="revisao-do-pedido-de-avaliacao.png" width="568" height="598" alt="O resumo apresenta o projeto e as respostas, com a ação Editar em cada bloco." loading="lazy" decoding="async"></figure></div><div class="flow-step"><p><strong>6. Comunicar o resultado.</strong>  Se liberado, informar que o projeto já pode ser disponibilizado. Na prévia, o envio mostra a reunião com o Comitê de IA. “Simular outro resultado” alterna para a liberação. “Conferir reunião no Outlook” abre o calendário geral. A avaliação de risco e o agendamento com link da reunião dependem da implementação. Na confirmação da reunião, informe o nome e o código do projeto e o horário. Quando houver liberação, diga para qual público ele pode ser disponibilizado.</p>
-
-<figure class="opening-example"><figcaption>Resultado com reunião no Comitê de IA</figcaption><img src="etapas-do-chat/avaliacao-6-reuniao-com-comite.png" width="466" height="293" alt="A Aura confirma a reunião, informa a data e apresenta a ação Conferir reunião no Outlook." loading="lazy" decoding="async"></figure></div></section>
+<figure class="opening-example"><figcaption>Trecho da revisão antes de enviar</figcaption><img src="revisao-do-pedido-de-avaliacao.png" width="568" height="598" alt="O resumo apresenta o projeto e as respostas, com a ação Editar em cada bloco." loading="lazy" decoding="async"></figure></div><div class="flow-step">
+<p><strong>6. Comunicar o resultado.</strong> Apresente o resultado na conversa. Na prévia, “Simular outro resultado” alterna entre a liberação direta e a reunião com o Comitê de IA.</p>
+<ul class="evaluation-outcomes">
+  <li>
+    <p><strong>Liberação direta para uso.</strong> Após o envio, a Aura confirma que o projeto já pode ser disponibilizado para o público informado.</p>
+    <figure class="opening-example"><img src="etapas-do-chat/avaliacao-6-liberacao-apos-envio.png" width="467" height="177" alt="A Aura confirma que o projeto já pode ser disponibilizado para o público informado." loading="lazy" decoding="async"></figure>
+  </li>
+  <li>
+    <p><strong>Reunião com o Comitê de IA.</strong> Para projetos de alto risco, a Aura informa o nome e o código do projeto, os dados da reunião e a ação “Conferir reunião no Outlook”. A pessoa deve aguardar a liberação antes de disponibilizar o projeto.</p>
+    <figure class="opening-example"><img src="etapas-do-chat/avaliacao-6-reuniao-com-comite.png" width="466" height="293" alt="A Aura confirma a reunião com o Comitê de IA e pede que a pessoa aguarde a liberação do projeto." loading="lazy" decoding="async"></figure>
+  </li>
+  <li>
+    <p><strong>Liberação após análise do Comitê de IA.</strong> No retorno ao chat, a Aura informa que o Comitê concluiu a análise e que o projeto pode ser disponibilizado ao público indicado. O aviso também aparece no sininho.</p>
+    <figure class="opening-example"><img src="cenarios-de-abertura/comite-liberou.png" width="472" height="486" alt="No retorno ao chat, a Aura avisa que o Comitê de IA liberou o projeto para uso." loading="lazy" decoding="async"></figure>
+  </li>
+</ul>
+<p>Na prévia, o link do Outlook abre o calendário geral. A avaliação de risco e o agendamento com link da reunião dependem da implementação.</p>
+</div></section>
 </section>
 <section aria-labelledby="consultar-informacoes-sobre-ia">
 <h2 id="consultar-informacoes-sobre-ia"><span class="section-number" aria-hidden="true">5</span> <span class="section-title">Consultar informações sobre IA</span></h2><p><strong>Temas e respostas.</strong>  Oferecer “Portfólio de projetos”, “Ferramentas disponíveis na empresa”, “Políticas e normas”, “AcademIA” e “Metodologias”, com uma descrição por tema. A prévia mostra “[Conteúdo sobre o assunto]” e “[Ação possível em relação ao assunto]”. No produto, responder no chat, incluir uma referência quando houver e aceitar outra pergunta.</p>
