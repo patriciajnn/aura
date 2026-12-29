@@ -71,16 +71,17 @@ section > :last-child { margin-block-end: 0; }
 }
 
 .contents {
-  position: sticky;
   top: 1rem;
-  max-height: calc(100dvh - 2rem);
-  overflow-y: auto;
   padding: 1.1rem;
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: var(--surface);
   font-size: .875rem;
   line-height: 1.4;
+}
+
+@media (width > 820px) {
+  .contents[data-fits-viewport] { position: sticky; }
 }
 
 .contents h2 {
@@ -183,12 +184,6 @@ thead th { background: var(--tint); }
   main { padding-block-start: 1.25rem; }
 
   .document-layout { grid-template-columns: minmax(0, 1fr); }
-
-  .contents {
-    position: static;
-    max-height: none;
-    overflow: visible;
-  }
 }
 
 @media print {
