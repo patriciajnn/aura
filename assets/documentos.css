@@ -248,6 +248,14 @@ article .opening-groups > section + section {
   margin: 0;
 }
 
+.opening-example.flow-entry {
+  margin-block: .75rem 1.25rem;
+}
+
+.flow-entry figcaption {
+  margin-block-end: .5rem;
+}
+
 .opening-example + .opening-example {
   margin-block-start: clamp(1.5rem, 3vw, 2rem);
 }
