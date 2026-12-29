@@ -11,10 +11,10 @@
 }
 
 .document-nav .document-nav-prototype {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .4em;
+  display: inline-block;
+  white-space: nowrap;
   text-decoration: underline;
+  text-decoration-skip-ink: none;
   text-underline-offset: .18em;
 }
 
