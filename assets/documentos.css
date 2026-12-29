@@ -1,0 +1,95 @@
+:root {
+  color: #19352d;
+  background: #fff;
+  font: 100%/1.6 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 5vw, 3rem) 4rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin: 1rem 0;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin: 2.25rem 0 .75rem;
+  scroll-margin-top: 1rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 .75rem;
+}
+
+p, table {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: #185747;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+
+a:focus-visible {
+  outline: 2px solid #185747;
+  outline-offset: 3px;
+}
+
+.contents {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #d6e4df;
+  border-radius: .5rem;
+  background: #f4f7f6;
+}
+
+.contents h2, .contents ul {
+  margin-top: 0;
+}
+
+ul {
+  padding-inline-start: 1.35rem;
+}
+
+li + li {
+  margin-block-start: .3rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: .6rem .5rem;
+  border: 1px solid #d6e4df;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background: #f4f7f6;
+}
+
+@media print {
+  main { max-width: none; padding: 0; }
+  .back-link, .contents { display: none; }
+  h2, h3 { break-after: avoid; }
+  tr { break-inside: avoid; }
+}

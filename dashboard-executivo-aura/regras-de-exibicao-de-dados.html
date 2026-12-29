@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório Executivo da Aura</title>
+  <link rel="stylesheet" href="../assets/documentos.css">
+</head>
+<body>
+<main>
+<nav class="back-link" aria-label="Documentos da Aura">
+  <a href="../guia-de-voz-aura.html#documentos-do-time">Documentos da Aura</a>
+</nav>
+<header>
+<h1>Relatório Executivo da Aura</h1>
+<p>Orientações para desenvolvimento</p>
+<p>Use os links para abrir a visão correspondente. Os dados, as datas e os alertas da prévia são exemplos. As decisões e fontes que a equipe ainda precisa fechar ficam na última seção.</p>
+</header>
+<nav class="contents" aria-label="Neste documento">
+  <h2>Neste documento</h2>
+  <ul>
+    <li><a href="#por-onde-comecar">Por onde começar</a></li>
+    <li><a href="#zero-dado-indisponivel-e-recorte-vazio">Zero, dado indisponível e recorte vazio</a></li>
+    <li><a href="#alertas-de-projeto-diretoria-e-vp">Alertas de projeto, diretoria e VP</a></li>
+    <li><a href="#visao-por-vp-e-paineis-laterais">Visão por VP e painéis laterais</a></li>
+    <li><a href="#pendencias-para-a-equipe-apos-a-entrega">Pendências para a equipe após a entrega</a></li>
+  </ul>
+</nav>
+<article>
+<h2 id="por-onde-comecar">Por onde começar</h2>
+<p><strong>CEO ou COO.</strong> Abre o consolidado, com filtros VP, Diretoria e Período. Mostra Visão por VP e mantém as colunas VP e Diretoria em Projetos recentes.</p>
+<p><a href="https://patriciajnn.github.io/aura/dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html">Abrir a visão CEO ou COO</a></p>
+<p><strong>Diretor.</strong> Abre Diretoria de Controladoria. Mantém Período, troca Diretorias com projetos por Colaboradores envolvidos e mostra a tabela de consumo e custo no lugar de Visão por VP. Em Projetos recentes, a coluna Gerência ocupa o lugar de VP e Diretoria.</p>
+<p><a href="https://patriciajnn.github.io/aura/dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html?visao=diretor">Abrir a visão Diretor</a></p>
+<p><strong>Gerente Executivo ou Gerente.</strong> Usa o mesmo layout e os mesmos dados de exemplo da diretoria. O título de contexto acrescenta a Gerência de Planejamento e Controles Financeiros. A prévia não aplica um novo recorte de dados por gerência.</p>
+<p><a href="https://patriciajnn.github.io/aura/dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html?visao=gerente">Abrir a visão Gerente Executivo ou Gerente</a></p>
+<h3 id="o-que-cada-filtro-afeta">O que cada filtro afeta</h3>
+<p><strong>Filtros do relatório.</strong> VP, Diretoria e Período definem o recorte dos indicadores, gráficos e tabelas. Escolher VP restringe a lista de diretorias. Escolher uma diretoria define a VP correspondente. Para voltar ao consolidado, use Todas as VPs, Todas as diretorias e Todo o período.</p>
+<p><strong>Filtros de uma tabela.</strong> Custo das diretorias filtra Visão por VP. Alertas, Status e Nome ou código do projeto filtram Projetos recentes. Esses filtros não recalculam os indicadores do topo.</p>
+<p><strong>No mobile.</strong> Filtros abre os controles do relatório e o resumo mostra os filtros ativos. O botão de resultados recolhe os controles. A rolagem horizontal fica dentro das tabelas.</p>
+<h2 id="zero-dado-indisponivel-e-recorte-vazio">Zero, dado indisponível e recorte vazio</h2>
+<p>Ao aplicar um filtro, identifique a situação antes de formatar o número ou decidir se há gráfico para mostrar.</p>
+<table>
+<thead>
+<tr>
+<th scope="col"><strong>Situação</strong></th>
+<th scope="col"><strong>Exibição</strong></th>
+<th scope="col"><strong>Como aplicar</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Zero calculado</strong></th>
+<td>0, 0% (0) ou R$ 0,00</td>
+<td>Use o formato da métrica. Com projetos no recorte, uma categoria sem ocorrência tem base válida e pode mostrar 0% (0).</td>
+</tr>
+<tr>
+<th scope="row"><strong>Métrica indisponível</strong></th>
+<td>Sem dados</td>
+<td>Use quando faltar informação para calcular a métrica. Essa é uma regra do produto. A prévia não oferece um cenário próprio para esse estado.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Recorte sem projetos</strong></th>
+<td>Nenhum projeto neste recorte.</td>
+<td>Mostre a mensagem em gráficos e listas. Contagens e somas calculáveis continuam em zero. Sem projetos, os gráficos não têm base para exibir percentuais.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tokens utilizados.</strong> Na prévia, valores ausentes de tokens entram como zero na soma. Se todo o recorte estiver sem valor de tokens, o indicador mostra 0, mesmo com projetos.</p>
+<p><strong>Método e Origem.</strong> Mostre percentual e contagem. A prévia posiciona em branco dentro da barra o rótulo de Método quando falta espaço à direita. Se a origem dos projetos estiver indisponível, o produto deve explicar a falta do dado no próprio gráfico.</p>
+<p><strong>Como reproduzir o recorte vazio.</strong> Na visão CEO ou COO, selecione Digital em VP e Infraestrutura em Diretoria. Confira os indicadores zerados e a linha Infraestrutura visível com a VP aberta. Método dos projetos, Origem dos projetos, Ferramentas e Projetos recentes mostram “Nenhum projeto neste recorte.”</p>
+<p><strong>Busca sem correspondências.</strong> Com projetos no recorte, uma busca ou um filtro local sem resultados em Projetos recentes mostra “Nenhum projeto encontrado.”</p>
+<h3 id="ferramentas">Ferramentas</h3>
+<p>Com projetos no recorte, liste as ferramentas em ordem alfabética. Na prévia, o cartão mostra cinco itens e “Ver lista completa” abre o painel lateral com as nove ferramentas, Soluções de terceiros e Soluções internas. O fornecedor aparece no tooltip do nome quando há um fornecedor cadastrado na amostra.</p>
+<p>A coluna Projetos muda com o recorte e mostra 0 para ferramentas sem uso. A prévia reaproveita os números de Licenças do catálogo consolidado quando os filtros mudam.</p>
+<h2 id="alertas-de-projeto-diretoria-e-vp">Alertas de projeto, diretoria e VP</h2>
+<h3 id="projetos-recentes">Projetos recentes</h3>
+<p>O ícone laranja fica antes do nome do projeto. A reserva para o ícone mantém nomes e descrições alinhados. O tooltip explica um alerta único ou lista os títulos quando houver vários. O clique abre o painel do projeto com os alertas no mesmo quadro.</p>
+<table>
+<thead>
+<tr>
+<th scope="col"><strong>Alerta</strong></th>
+<th scope="col"><strong>Descrição exibida no painel do projeto</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><strong>Projeto paralisado</strong></th>
+<td>Iniciativas de IA que tiveram seu desenvolvimento ou operação interrompidos.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Custo acima do esperado</strong></th>
+<td>Projetos com custos elevados em comparação ao orçamento previsto ou à média de iniciativas semelhantes.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Aumento de custo</strong></th>
+<td>Projetos que apresentaram crescimento nos custos em relação aos períodos anteriores.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Baixo uso</strong></th>
+<td>Projetos ou ferramentas de IA com baixa utilização em relação ao público esperado ou às licenças disponíveis.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Baixo retorno</strong></th>
+<td>Iniciativas cujos benefícios gerados estão abaixo dos resultados esperados.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Possível duplicidade</strong></th>
+<td>Identifica iniciativas com objetivos ou funcionalidades semelhantes, indicando possíveis sobreposições de soluções.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Custo e ganhos com IA</strong></th>
+<td>Compara os custos das iniciativas de IA com os ganhos financeiros ou benefícios mensuráveis gerados.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Como testar.</strong> Em Alertas, selecione Custo acima do esperado. Abra Copiloto de implantação de CDS para conferir também Aumento de custo no painel.</p>
+<p><strong>Projetos recentes.</strong> A prévia usa uma ordem inicial definida pelo conjunto de exemplos. Os cabeçalhos ordenam a tabela e “Voltar aos mais recentes” restaura a ordem inicial. No produto, a ordem inicial deve usar a data e hora da última mudança de status, da mais recente para a mais antiga. Uma mudança de Em desenvolvimento para Em produção deve atualizar essa posição.</p>
+<h2 id="visao-por-vp-e-paineis-laterais">Visão por VP e painéis laterais</h2>
+<p><strong>Custo acima do esperado.</strong> Na prévia, uma diretoria sinalizada tem custo total com IA pelo menos 50% acima da média das demais diretorias no mesmo período. O cálculo exclui a própria diretoria. Os exemplos de alerta são restritos a Comercial e Operações de Farmácias. O limite fica para validação da equipe.</p>
+<p><strong>Linha da VP.</strong> Se houver uma diretoria sinalizada, o tooltip identifica a diretoria e o ícone abre seu painel. Se houver várias, o tooltip lista os nomes e o clique expande a VP e foca a primeira linha sinalizada.</p>
+<p><strong>Linha e painel da diretoria.</strong> O ícone usa o mesmo tamanho de 20 px do alerta de projeto. O tooltip mostra Custo acima do esperado e a explicação. O painel repete a explicação logo após o cabeçalho. Ao fechar um painel aberto pelo alerta da VP, o foco volta ao botão de origem.</p>
+<p><strong>Filtro Custo das diretorias.</strong> Todos os tipos inclui todas as VPs do recorte. Acima do esperado mantém as que têm diretoria sinalizada. Normal mantém as demais.</p>
+<p><strong>Painel do projeto.</strong> O painel mostra status, Código do projeto, Descrição, Gerência, Responsável de negócio, Método e Ferramentas utilizadas. Mostra Custo mensal, Custo total com IA e Retorno do projeto. Custo total com IA considera custos de IA de desenvolvimento e sustentação. As explicações desses três indicadores ainda estão provisórias na prévia.</p>
+<p><strong>Painel da diretoria.</strong> Projetos em produção aparece como contagem. Colaboradores treinados e Colaboradores envolvidos aparecem como percentual e valor absoluto entre parênteses, com dados de exemplo. A tabela de consumo tem Categoria, Consumo e Custo (R$), com valores numéricos alinhados à direita.</p>
+<h2 id="pendencias-para-a-equipe-apos-a-entrega">Pendências para a equipe após a entrega</h2>
+<ul>
+<li><strong>Fontes e cálculos.</strong> Confirmar os dados de consumo e custos, a base dos percentuais de colaboradores e a data de referência da ordenação. Definir a fonte do valor orçado de CAPEX/OPEX e quando deve aparecer nos projetos que passaram por TAP.</li>
+<li><strong>Alertas.</strong> Validar o limite de 50% e a base de comparação de diretorias. Definir os critérios de disparo dos alertas dos projetos. As sete descrições e o painel de alertas já estão na prévia.</li>
+<li><strong>Tooltips financeiros.</strong> Escrever o texto definitivo de Custo mensal, Custo total com IA e Retorno do projeto, com a composição de cada indicador.</li>
+<li><strong>Informação indisponível.</strong> Implementar o estado Sem dados quando uma métrica estiver indisponível e a mensagem específica no gráfico quando faltar informação sobre origem.</li>
+</ul>
+<h3 id="referencias-de-apresentacao">Referências de apresentação</h3>
+<p><a href="https://www2.census.gov/about/policies/quality/quality-standards.pdf#page=130">U.S. Census Bureau — padrão E2 sobre apresentação de resultados</a></p>
+<p><a href="https://guidance.publishing.service.gov.uk/formatting-content/text-formatting/tables/">GOV.UK — orientação para tabelas</a></p>
+</article>
+</main>
+</body>
+</html>
