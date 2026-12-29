@@ -1,0 +1,48 @@
+.document-nav {
+  margin-block: 0 1rem;
+}
+
+.document-nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.document-nav li {
+  margin: 0;
+}
+
+.document-nav a {
+  display: block;
+  padding: .45rem .7rem;
+  border-radius: .4rem;
+  color: #185747;
+  font-size: .875rem;
+  font-weight: 550;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.document-nav a[aria-current="page"] {
+  color: #10342d;
+  background: #e2efe8;
+  font-weight: 700;
+}
+
+.document-nav a:hover {
+  background: #edf5f1;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.document-nav a:focus-visible {
+  outline: 2px solid #16664f;
+  outline-offset: 2px;
+}
+
+@media print {
+  .document-nav { display: none; }
+}

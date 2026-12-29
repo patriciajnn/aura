@@ -4,12 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Responde — orientação para desenvolvimento</title>
-  <link rel="stylesheet" href="../assets/documentos.css?v=2">
+  <link rel="stylesheet" href="../assets/documentos.css?v=3">
+  <link rel="stylesheet" href="../assets/documentos-menu.css?v=1">
 </head>
 <body>
 <main>
-<nav class="back-link" aria-label="Documentos da Aura">
-  <a href="../guia-de-voz-aura.html#documentos-do-time" target="_blank" rel="noopener">Documentos da Aura</a>
+<nav class="document-nav" aria-label="Documentos e protótipo da Aura">
+  <ul>
+    <li><a href="orientacoes-para-desenvolvimento.html" aria-current="page">Aura Responde</a></li>
+    <li><a href="../dashboard-executivo-aura/regras-de-exibicao-de-dados.html" target="_blank" rel="noopener">Relatório Executivo</a></li>
+    <li><a href="../guia-de-voz-aura.html" target="_blank" rel="noopener">Guia de tom de voz</a></li>
+    <li><a href="../dashboard-executivo-aura/aura-dashboard-estudo-diretorias-em-linhas.html" target="_blank" rel="noopener">Protótipo do Relatório Executivo</a></li>
+  </ul>
 </nav>
 <header>
 <h1>Aura Responde — orientação para desenvolvimento</h1>
@@ -18,72 +24,146 @@
 <nav class="contents" aria-labelledby="indice-do-documento">
 <h2 id="indice-do-documento">Neste documento</h2>
 <ul>
-<li><a href="#por-onde-comecar">Como acessar e iniciar uma conversa</a>
+<li><a href="#por-onde-comecar"><span class="section-number" aria-hidden="true">1</span> <span class="section-title">Como acessar e iniciar uma conversa</span></a>
 <ul>
-<li><a href="#o-que-muda-na-abertura">Cenários e mensagens de abertura da Aura</a></li>
-<li><a href="#acesso-a-aura-pelo-relatorio-executivo">Como abrir a Aura pelo Relatório Executivo</a></li>
+<li><a href="#o-que-muda-na-abertura"><span class="section-number" aria-hidden="true">1.1</span> <span class="section-title">Cenários e mensagens de abertura da Aura</span></a>
+<ul>
+<li><a href="#primeiro-uso-e-projetos"><span class="section-number" aria-hidden="true">1.1.1</span> <span class="section-title">Primeiro acesso e situação dos projetos</span></a></li>
+<li><a href="#situacao-dos-pedidos-de-licenca"><span class="section-number" aria-hidden="true">1.1.2</span> <span class="section-title">Situação dos pedidos de licença</span></a></li>
+<li><a href="#novidades-no-retorno"><span class="section-number" aria-hidden="true">1.1.3</span> <span class="section-title">Novidades no retorno ao chat</span></a></li>
 </ul></li>
-<li><a href="#cadastrar-uma-ideia-de-projeto">Cadastrar uma ideia de projeto</a>
-<ul>
-<li><a href="#etapas-do-cadastro">Etapas do cadastro e do pedido de licença</a></li>
-<li><a href="#cenarios-de-cadastro-previstos-para-o-produto">Outros cenários de cadastro</a></li>
+<li><a href="#acesso-a-aura-pelo-relatorio-executivo"><span class="section-number" aria-hidden="true">1.2</span> <span class="section-title">Como abrir a Aura pelo Relatório Executivo</span></a></li>
 </ul></li>
-<li><a href="#solicitar-avaliacao-do-meu-projeto">Solicitar avaliação do meu projeto</a>
+<li><a href="#cadastrar-uma-ideia-de-projeto"><span class="section-number" aria-hidden="true">2</span> <span class="section-title">Cadastrar uma ideia de projeto</span></a>
 <ul>
-<li><a href="#escolha-ou-cadastro-do-projeto">Como começar com um projeto novo ou cadastrado</a></li>
-<li><a href="#perguntas-da-avaliacao">O que perguntar durante a avaliação</a></li>
-<li><a href="#conferencia-envio-e-resultado">Como revisar, enviar e comunicar o resultado</a></li>
+<li><a href="#etapas-do-cadastro"><span class="section-number" aria-hidden="true">2.1</span> <span class="section-title">Etapas do cadastro e do pedido de licença</span></a></li>
+<li><a href="#cenarios-de-cadastro-previstos-para-o-produto"><span class="section-number" aria-hidden="true">2.2</span> <span class="section-title">Outros cenários de cadastro</span></a></li>
 </ul></li>
-<li><a href="#consultar-informacoes-sobre-ia">Consultar informações sobre IA</a></li>
-<li><a href="#regras-de-conversa-e-tom-de-voz">Regras de conversa e tom de voz</a>
+<li><a href="#solicitar-avaliacao-do-meu-projeto"><span class="section-number" aria-hidden="true">3</span> <span class="section-title">Solicitar avaliação do meu projeto</span></a>
 <ul>
-<li><a href="#texto-livre-e-perguntas-fora-do-escopo">Texto livre e perguntas fora do escopo</a>
-<ul>
-<li><a href="#consultas-de-status-por-texto-livre-no-produto">Status de projetos e licenças por texto livre</a></li>
+<li><a href="#escolha-ou-cadastro-do-projeto"><span class="section-number" aria-hidden="true">3.1</span> <span class="section-title">Como começar com um projeto novo ou cadastrado</span></a></li>
+<li><a href="#perguntas-da-avaliacao"><span class="section-number" aria-hidden="true">3.2</span> <span class="section-title">O que perguntar durante a avaliação</span></a></li>
+<li><a href="#conferencia-envio-e-resultado"><span class="section-number" aria-hidden="true">3.3</span> <span class="section-title">Como revisar, enviar e comunicar o resultado</span></a></li>
 </ul></li>
-<li><a href="#historico-e-navegacao">Como manter o histórico e retomar o menu</a>
+<li><a href="#consultar-informacoes-sobre-ia"><span class="section-number" aria-hidden="true">4</span> <span class="section-title">Consultar informações sobre IA</span></a></li>
+<li><a href="#regras-de-conversa-e-tom-de-voz"><span class="section-number" aria-hidden="true">5</span> <span class="section-title">Regras de conversa e tom de voz</span></a>
 <ul>
-<li><a href="#escolhas-e-respostas-no-historico">Como registrar escolhas e respostas no histórico</a></li>
-</ul></li>
-<li><a href="#tom-de-voz-e-aplicacao-da-marca">Como escrever as mensagens da Aura</a></li>
-</ul></li>
-<li><a href="#status-do-prototipo-da-aura-responde">O que a prévia simula e o que falta implementar</a>
+<li><a href="#texto-livre-e-perguntas-fora-do-escopo"><span class="section-number" aria-hidden="true">5.1</span> <span class="section-title">Texto livre e perguntas fora do escopo</span></a>
 <ul>
-<li><a href="#o-que-esta-simulado">Cenários disponíveis na prévia</a></li>
-<li><a href="#dados-e-confirmacoes-no-produto">Dados e confirmações no produto</a></li>
-<li><a href="#pendencias-para-a-equipe-apos-a-entrega">Pendências para a equipe após a entrega</a></li>
+<li><a href="#consultas-de-status-por-texto-livre-no-produto"><span class="section-number" aria-hidden="true">5.1.1</span> <span class="section-title">Status de projetos e licenças por texto livre</span></a></li>
+</ul></li>
+<li><a href="#historico-e-navegacao"><span class="section-number" aria-hidden="true">5.2</span> <span class="section-title">Como manter o histórico e retomar o menu</span></a>
+<ul>
+<li><a href="#escolhas-e-respostas-no-historico"><span class="section-number" aria-hidden="true">5.2.1</span> <span class="section-title">Como registrar escolhas e respostas no histórico</span></a></li>
+</ul></li>
+<li><a href="#tom-de-voz-e-aplicacao-da-marca"><span class="section-number" aria-hidden="true">5.3</span> <span class="section-title">Como escrever as mensagens da Aura</span></a></li>
+</ul></li>
+<li><a href="#status-do-prototipo-da-aura-responde"><span class="section-number" aria-hidden="true">6</span> <span class="section-title">O que a prévia simula e o que falta implementar</span></a>
+<ul>
+<li><a href="#o-que-esta-simulado"><span class="section-number" aria-hidden="true">6.1</span> <span class="section-title">Cenários disponíveis na prévia</span></a></li>
+<li><a href="#dados-e-confirmacoes-no-produto"><span class="section-number" aria-hidden="true">6.2</span> <span class="section-title">Dados e confirmações no produto</span></a></li>
+<li><a href="#pendencias-para-a-equipe-apos-a-entrega"><span class="section-number" aria-hidden="true">6.3</span> <span class="section-title">Pendências para a equipe após a entrega</span></a></li>
 </ul></li>
 </ul>
 </nav>
 <article>
 <section aria-labelledby="por-onde-comecar">
-<h2 id="por-onde-comecar">Como acessar e iniciar uma conversa</h2>
+<h2 id="por-onde-comecar"><span class="section-number" aria-hidden="true">1</span> <span class="section-title">Como acessar e iniciar uma conversa</span></h2>
 <p>A Aura Responde ajuda colaboradores da RD Saúde a cadastrar ideias, avaliar projetos prontos e tirar dúvidas sobre IA. A pessoa também pode escrever no campo do rodapé.</p>
 <p><strong>Cadastrar uma ideia de projeto.</strong> Para quem está começando e pode precisar de licenças. <a href="https://patriciajnn.github.io/aura/?cenario=primeiro#open-registration" target="_blank" rel="noopener">Abrir cenário e escolher este cartão</a></p>
 <p><strong>Solicitar avaliação do meu projeto.</strong> Para quem já tem um projeto pronto para disponibilizar. <a href="https://patriciajnn.github.io/aura/?cenario=projeto-unico#returning-welcome" target="_blank" rel="noopener">Abrir cenário e escolher este cartão</a></p>
 <p><strong>Consultar informações sobre IA.</strong> Para dúvidas sobre projetos, ferramentas, normas, cursos e metodologias. <a href="https://patriciajnn.github.io/aura/?cenario=primeiro#open-info" target="_blank" rel="noopener">Abrir cenário e escolher este cartão</a></p>
 <section aria-labelledby="o-que-muda-na-abertura">
-<h3 id="o-que-muda-na-abertura">Cenários e mensagens de abertura da Aura</h3>
-<p><strong>Primeiro uso.</strong> A Aura se apresenta e oferece as três opções do menu.</p>
-<p><strong>Retorno sem projetos.</strong> Acolher a pessoa de volta e oferecer ajuda com um projeto ou uma dúvida.</p>
-<p><strong>Um projeto para avaliar.</strong> Mostrar o nome e o código na abertura. “Solicitar avaliação do meu projeto” abre a conferência dos dados. “Fazer outra coisa” abre o menu principal.</p>
-<p><strong>Dois projetos para avaliar.</strong> Informar a quantidade. “Solicitar avaliação do meu projeto” abre a lista de projetos elegíveis, com nome, código e descrição. Projetos liberados ou em análise ficam fora da lista.</p>
-<p><strong>Só projetos liberados.</strong> Informar que os projetos cadastrados já estão liberados para uso e oferecer as três opções do menu.</p>
-<p><strong>Retorno com pedidos de licença.</strong> Há cenários de licenças pendentes, aprovação parcial e reprovação. Mostrar projeto, código do pedido e situação de cada ferramenta.</p>
+<h3 id="o-que-muda-na-abertura"><span class="section-number" aria-hidden="true">1.1</span> <span class="section-title">Cenários e mensagens de abertura da Aura</span></h3>
+<section aria-labelledby="primeiro-uso-e-projetos">
+<h4 id="primeiro-uso-e-projetos"><span class="section-number" aria-hidden="true">1.1.1</span> <span class="section-title">Primeiro acesso e situação dos projetos</span></h4>
+<figure class="opening-example">
+  <figcaption><strong>Primeiro uso</strong><p>A Aura se apresenta e oferece as três opções do menu.</p></figcaption>
+  <a href="cenarios-de-abertura/primeiro.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Primeiro uso">
+    <img src="cenarios-de-abertura/primeiro.png" width="472" height="354" loading="lazy" decoding="async" alt="Olá! Sou a Aura, assistente da área de IA da RD Saúde. Como posso ajudar você hoje?">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Retorno sem projetos</strong><p>A Aura acolhe a pessoa de volta e oferece ajuda com um projeto ou uma dúvida.</p></figcaption>
+  <a href="cenarios-de-abertura/retorno-sem-projetos.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Retorno sem projetos">
+    <img src="cenarios-de-abertura/retorno-sem-projetos.png" width="472" height="354" loading="lazy" decoding="async" alt="Que bom ter você de volta! Posso ajudar você com um projeto ou uma dúvida sobre IA.">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Um projeto para avaliar</strong><p>A Aura mostra o nome e o código. “Solicitar avaliação do meu projeto” abre a conferência dos dados. “Fazer outra coisa” abre o menu principal.</p></figcaption>
+  <a href="cenarios-de-abertura/projeto-unico.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Um projeto para avaliar">
+    <img src="cenarios-de-abertura/projeto-unico.png" width="472" height="275" loading="lazy" decoding="async" alt="Que bom ter você de volta! Você cadastrou o projeto Atas e ações de reuniões no Teams (INI-1037). Se ele já estiver pronto, posso ajudar você a solicitar uma avaliação para uso.">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Dois projetos para avaliar</strong><p>A Aura informa a quantidade. “Solicitar avaliação do meu projeto” abre a lista de projetos elegíveis, com nome, código e descrição. Projetos liberados ou em análise ficam fora da lista.</p></figcaption>
+  <a href="cenarios-de-abertura/pendentes.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Dois projetos para avaliar">
+    <img src="cenarios-de-abertura/pendentes.png" width="472" height="275" loading="lazy" decoding="async" alt="Que bom ter você de volta! Você tem 2 projetos cadastrados. Se algum deles já estiver pronto, posso ajudar você a solicitar uma avaliação para uso.">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Só projetos liberados</strong><p>A Aura informa que os projetos cadastrados já estão liberados e oferece as três opções do menu.</p></figcaption>
+  <a href="cenarios-de-abertura/liberados.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Só projetos liberados">
+    <img src="cenarios-de-abertura/liberados.png" width="472" height="354" loading="lazy" decoding="async" alt="Que bom ter você de volta! Seus projetos cadastrados já estão liberados para uso. Como posso ajudar você agora?">
+  </a>
+</figure>
+</section>
+<section aria-labelledby="situacao-dos-pedidos-de-licenca">
+<h4 id="situacao-dos-pedidos-de-licenca"><span class="section-number" aria-hidden="true">1.1.2</span> <span class="section-title">Situação dos pedidos de licença</span></h4>
+<figure class="opening-example">
+  <figcaption><strong>Licenças pendentes</strong><p>A Aura identifica o projeto e o código do pedido e informa quais licenças aguardam aprovação.</p></figcaption>
+  <a href="cenarios-de-abertura/licencas-pendentes.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Licenças pendentes">
+    <img src="cenarios-de-abertura/licencas-pendentes.png" width="472" height="557" loading="lazy" decoding="async" alt="Que bom ter você de volta! As duas licenças que você pediu para o projeto Atas e ações de reuniões no Teams (INI-1037) ainda aguardam aprovação. Pedido LIC-10481 Microsoft 365 Copilot — aguardando aprovação Ferramenta de exemplo A — aguardando aprovação Vou avisar você por aqui quando houver novidade. O sininho também vai sinalizar a novidade.">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Uma licença aprovada e outra pendente</strong><p>A Aura informa a situação de cada ferramenta no mesmo pedido.</p></figcaption>
+  <a href="cenarios-de-abertura/licencas-parciais.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Uma licença aprovada e outra pendente">
+    <img src="cenarios-de-abertura/licencas-parciais.png" width="472" height="557" loading="lazy" decoding="async" alt="Que bom ter você de volta! Tenho uma atualização sobre as licenças do projeto Atas e ações de reuniões no Teams (INI-1037). Pedido LIC-10481 Microsoft 365 Copilot — licença aprovada Ferramenta de exemplo A — aguardando aprovação Vou avisar você por aqui quando houver novidade. O sininho também vai sinalizar a novidade.">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Licença ativa e pedido em andamento</strong><p>A Aura diferencia a ferramenta que a pessoa já pode usar daquela que ainda aguarda aprovação.</p></figcaption>
+  <a href="cenarios-de-abertura/licencas-existentes.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Licença ativa e pedido em andamento">
+    <img src="cenarios-de-abertura/licencas-existentes.png" width="472" height="396" loading="lazy" decoding="async" alt="Que bom ter você de volta! Você já tem uma licença ativa do Microsoft 365 Copilot. Seu pedido LIC-10481 para a Ferramenta de exemplo A ainda aguarda aprovação. Como posso ajudar você hoje?">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Licença reprovada</strong><p>A Aura explica o motivo e indica o que a pessoa pode fazer naquele caso.</p></figcaption>
+  <a href="cenarios-de-abertura/licenca-reprovada.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Licença reprovada">
+    <img src="cenarios-de-abertura/licenca-reprovada.png" width="472" height="657" loading="lazy" decoding="async" alt="Que bom ter você de volta! Recebi a resposta sobre seu pedido de licença para o projeto Atas e ações de reuniões no Teams (INI-1037). Pedido LIC-10481 Microsoft 365 Copilot — licença reprovada Todas as licenças do Microsoft 365 Copilot estão em uso no momento. Se tiver dúvidas sobre a decisão ou precisar de uma alternativa para o projeto, fale com a equipe de IA e informe o código do pedido. (fazer uma mensagem personalizada para cada tipo de motivo explicando o que o usuário pode fazer)">
+  </a>
+</figure>
+</section>
+<section aria-labelledby="novidades-no-retorno">
+<h4 id="novidades-no-retorno"><span class="section-number" aria-hidden="true">1.1.3</span> <span class="section-title">Novidades no retorno ao chat</span></h4>
+<figure class="opening-example">
+  <figcaption><strong>Retorno com várias novidades</strong><p>A Aura reúne as novidades em uma mensagem e informa o que ainda está pendente.</p></figcaption>
+  <a href="cenarios-de-abertura/varias-novidades.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Retorno com várias novidades">
+    <img src="cenarios-de-abertura/varias-novidades.png" width="472" height="624" loading="lazy" decoding="async" alt="Que bom ter você de volta! Tenho duas novidades desde a nossa última conversa. A licença do Microsoft 365 Copilot foi aprovada para o projeto Atas e ações de reuniões no Teams (INI-1037) (pedido LIC-10481). O Comitê de IA liberou o projeto Consulta de materiais da equipe (INI-1038) para uso. Você já pode disponibilizá-lo para o público indicado. A Ferramenta de exemplo A continua aguardando aprovação no mesmo pedido. Vou avisar você quando houver uma resposta.">
+  </a>
+</figure>
+<figure class="opening-example">
+  <figcaption><strong>Projeto liberado pelo Comitê de IA</strong><p>A Aura informa que a avaliação foi concluída e que o projeto pode ser disponibilizado ao público indicado.</p></figcaption>
+  <a href="cenarios-de-abertura/comite-liberou.png" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho original: Projeto liberado pelo Comitê de IA">
+    <img src="cenarios-de-abertura/comite-liberou.png" width="472" height="486" loading="lazy" decoding="async" alt="Projeto liberado para uso O Comitê de IA concluiu a avaliação e liberou o projeto Consulta de materiais da equipe (INI-1038) para uso. Você já pode disponibilizá-lo ao público indicado no pedido de avaliação.">
+  </a>
+</figure>
+</section>
 <p><a href="https://patriciajnn.github.io/aura/" target="_blank" rel="noopener">Abrir a prévia e alternar os cenários no menu de usuário</a></p>
 
 </section>
 <section aria-labelledby="acesso-a-aura-pelo-relatorio-executivo">
-<h3 id="acesso-a-aura-pelo-relatorio-executivo">Como abrir a Aura pelo Relatório Executivo</h3>
+<h3 id="acesso-a-aura-pelo-relatorio-executivo"><span class="section-number" aria-hidden="true">1.2</span> <span class="section-title">Como abrir a Aura pelo Relatório Executivo</span></h3>
 <p>Mostre sempre o ícone e o rótulo “Conversar com a Aura” no botão flutuante do relatório. O rótulo continua visível ao fechar o chat, recarregar a página ou voltar ao relatório. Use o mesmo texto como nome acessível.</p>
 
 </section>
 </section>
 <section aria-labelledby="cadastrar-uma-ideia-de-projeto">
-<h2 id="cadastrar-uma-ideia-de-projeto">Cadastrar uma ideia de projeto</h2>
+<h2 id="cadastrar-uma-ideia-de-projeto"><span class="section-number" aria-hidden="true">2</span> <span class="section-title">Cadastrar uma ideia de projeto</span></h2>
 
 <section aria-labelledby="etapas-do-cadastro">
-<h3 id="etapas-do-cadastro">Etapas do cadastro e do pedido de licença</h3>
+<h3 id="etapas-do-cadastro"><span class="section-number" aria-hidden="true">2.1</span> <span class="section-title">Etapas do cadastro e do pedido de licença</span></h3>
 <p><strong>1. Entender a ideia.</strong> Pedir uma descrição do projeto e avaliar se ela basta para buscar projetos semelhantes e recomendar ferramentas. Se faltar contexto, fazer uma pergunta específica por vez. Na prévia, a troca aparece como “[pergunta complementar da aura para entender melhor o projeto]” e “[resposta à pergunta complementar]”.</p>
 <p><strong>2. Apresentar projetos parecidos.</strong> Mostrar até três, com nome (código), semelhança e o que pode ser aproveitado. “Detalhes do projeto” abre o painel lateral. O contato abre o Teams. “Já encontrei um projeto” conclui a conversa. “Quero criar meu projeto” abre a conferência.</p>
 <p><strong>3. Conferir e cadastrar.</strong> Mostrar “Título sugerido” e “Descrição sugerida”. “Editar dados” abre “Título” e “Descrição”, com “Salvar e revisar” e “Cancelar edição”. Após “Cadastrar projeto” e a confirmação do sistema, informar nome e código. Recomendar a ferramenta em outra mensagem.</p>
@@ -92,7 +172,7 @@
 
 </section>
 <section aria-labelledby="cenarios-de-cadastro-previstos-para-o-produto">
-<h3 id="cenarios-de-cadastro-previstos-para-o-produto">Outros cenários de cadastro</h3>
+<h3 id="cenarios-de-cadastro-previstos-para-o-produto"><span class="section-number" aria-hidden="true">2.2</span> <span class="section-title">Outros cenários de cadastro</span></h3>
 <p>No produto, inclua também os dois caminhos abaixo.</p>
 <p><strong>A ideia surgiu em conversa livre.</strong> Quando a pessoa decidir cadastrá-la, aproveitar o que ela já contou sobre o objetivo e o resultado esperado. Perguntar apenas o que faltar. Usar essas informações para sugerir título e descrição e permitir que a pessoa os edite antes de confirmar o cadastro.</p>
 <p><strong>A busca não encontrou projetos parecidos.</strong> Com a ideia já descrita, abrir diretamente a revisão do título sugerido e da descrição. Pular a lista de projetos e a escolha entre reaproveitar um projeto ou criar o próprio.</p>
@@ -100,44 +180,44 @@
 </section>
 </section>
 <section aria-labelledby="solicitar-avaliacao-do-meu-projeto">
-<h2 id="solicitar-avaliacao-do-meu-projeto">Solicitar avaliação do meu projeto</h2>
+<h2 id="solicitar-avaliacao-do-meu-projeto"><span class="section-number" aria-hidden="true">3</span> <span class="section-title">Solicitar avaliação do meu projeto</span></h2>
 
 <section aria-labelledby="escolha-ou-cadastro-do-projeto">
-<h3 id="escolha-ou-cadastro-do-projeto">Como começar com um projeto novo ou cadastrado</h3>
+<h3 id="escolha-ou-cadastro-do-projeto"><span class="section-number" aria-hidden="true">3.1</span> <span class="section-title">Como começar com um projeto novo ou cadastrado</span></h3>
 <p><strong>1. Identificar o projeto.</strong> Se houver projetos elegíveis, mostrar a lista e a opção “Outro projeto”. Um projeto cadastrado abre a conferência de “Nome do projeto” e “Descrição”. “Escolher outro projeto” volta à lista quando ela está disponível.</p>
 <p><strong>Se o projeto ainda precisa de cadastro.</strong> Sem projetos elegíveis ou ao escolher “Outro projeto”, perguntar “Me conte o que seu projeto faz.” Reutilizar o cadastro com “Título sugerido” e “Descrição sugerida”. Nesse caminho, “Continuar” confirma os dados e segue com o mesmo código. Pular projetos parecidos e licenças. A barra de progresso começa na mensagem de confirmação do título e da descrição e acompanha as perguntas.</p>
 
 </section>
 <section aria-labelledby="perguntas-da-avaliacao">
-<h3 id="perguntas-da-avaliacao">O que perguntar durante a avaliação</h3>
+<h3 id="perguntas-da-avaliacao"><span class="section-number" aria-hidden="true">3.2</span> <span class="section-title">O que perguntar durante a avaliação</span></h3>
 <p><strong>2. Perguntar sobre ferramentas e público.</strong> Listar os nomes das ferramentas e marcar as que tiveram licença solicitada. Permitir mudanças e aceitar nomes em “Outras ferramentas utilizadas (opcional)”. Permitir a seleção de mais de um público entre “Minha equipe”, “Outras áreas da empresa”, “Lojas ou centros de distribuição” e “Clientes ou parceiros externos”.</p>
 <p><strong>3. Perguntar sobre dados.</strong> Perguntar se o projeto usa informações de planilhas, arquivos ou sistemas. Apenas “Sim” permite escolher entre dados pessoais, dados pessoais sensíveis, outras informações e “Não sei identificar”.</p>
 <p><strong>4. Perguntar sobre riscos e obrigações.</strong> Fazer perguntas separadas sobre uso fora do ambiente controlado da RD Saúde, recomendações ou decisões sem revisão humana e obrigação legal ou do setor. Cada pergunta aceita “Sim”, “Não” ou “Não sei”.</p>
 
 </section>
 <section aria-labelledby="conferencia-envio-e-resultado">
-<h3 id="conferencia-envio-e-resultado">Como revisar, enviar e comunicar o resultado</h3>
+<h3 id="conferencia-envio-e-resultado"><span class="section-number" aria-hidden="true">3.3</span> <span class="section-title">Como revisar, enviar e comunicar o resultado</span></h3>
 <p><strong>5. Conferir e enviar.</strong> Mostrar o resumo com “Editar” por seção. Na edição, preencher a resposta atual e oferecer “Salvar alteração” e “Cancelar”. Preservar as demais respostas e ajustar perguntas dependentes quando necessário. “Enviar para avaliação” confirma o envio.</p>
 <p><strong>6. Comunicar o resultado.</strong>  Se liberado, informar que o projeto já pode ser disponibilizado. Na prévia, o envio mostra a reunião com o Comitê de IA. “Simular outro resultado” alterna para a liberação. “Conferir reunião no Outlook” abre o calendário geral. A avaliação de risco e o agendamento com link da reunião dependem da implementação.</p>
 
 </section>
 </section>
 <section aria-labelledby="consultar-informacoes-sobre-ia">
-<h2 id="consultar-informacoes-sobre-ia">Consultar informações sobre IA</h2>
+<h2 id="consultar-informacoes-sobre-ia"><span class="section-number" aria-hidden="true">4</span> <span class="section-title">Consultar informações sobre IA</span></h2>
 <p><strong>Temas e respostas.</strong>  Oferecer “Portfólio de projetos”, “Ferramentas disponíveis na empresa”, “Políticas e normas”, “AcademIA” e “Metodologias”, com uma descrição por tema. A prévia mostra “[Conteúdo sobre o assunto]” e “[Ação possível em relação ao assunto]”. No produto, responder no chat, incluir uma referência quando houver e aceitar outra pergunta.</p>
 <p>Quando a pessoa quiser consultar informações, identificar o assunto e direcionar para um dos temas atendidos.</p>
 
 </section>
 <section aria-labelledby="regras-de-conversa-e-tom-de-voz">
-<h2 id="regras-de-conversa-e-tom-de-voz">Regras de conversa e tom de voz</h2>
+<h2 id="regras-de-conversa-e-tom-de-voz"><span class="section-number" aria-hidden="true">5</span> <span class="section-title">Regras de conversa e tom de voz</span></h2>
 
 <section aria-labelledby="texto-livre-e-perguntas-fora-do-escopo">
-<h3 id="texto-livre-e-perguntas-fora-do-escopo">Texto livre e perguntas fora do escopo</h3>
+<h3 id="texto-livre-e-perguntas-fora-do-escopo"><span class="section-number" aria-hidden="true">5.1</span> <span class="section-title">Texto livre e perguntas fora do escopo</span></h3>
 <p>Na prévia, o texto digitado recebe uma indicação para seguir as regras deste documento. O exemplo “Pergunta fora do escopo” fica no menu de cenários.</p>
 <p><strong>Ideia escrita no chat.</strong> Identificar a ideia, pedir esclarecimentos se necessário, mostrar projetos parecidos e oferecer o cadastro.</p>
 <p><strong>Pergunta fora do escopo.</strong> Explique o limite da Aura para o pedido. Indique a área responsável, quando identificada. Diga que a Aura ajuda com projetos e informações sobre IA na RD Saúde e ofereça as três opções do menu. Preserve a pergunta no histórico e mantenha o campo de texto disponível.</p>
 <section aria-labelledby="consultas-de-status-por-texto-livre-no-produto">
-<h4 id="consultas-de-status-por-texto-livre-no-produto">Status de projetos e licenças por texto livre</h4>
+<h4 id="consultas-de-status-por-texto-livre-no-produto"><span class="section-number" aria-hidden="true">5.1.1</span> <span class="section-title">Status de projetos e licenças por texto livre</span></h4>
 <p>No produto, reconhecer a intenção pelo sentido da mensagem, mesmo quando a pessoa não usar a palavra “status”. Apresentar o resultado na própria conversa.</p>
 <p><strong>Pedidos de licença.</strong> Para perguntas como “Meu pedido de licença do Copilot já foi aprovado?” ou “Como estão meus pedidos de licença?”, mostrar o pedido mencionado ou a lista de pedidos da pessoa. Identificar o código do pedido, o projeto e a situação de cada ferramenta: aguardando aprovação, aprovada ou reprovada.</p>
 <p><strong>Projetos.</strong> Para pedidos como “Quero ver todos os meus projetos” ou “Em que pé estão meus projetos?”, listar todos os projetos da pessoa. Mostrar cada um como nome (código), com a situação atual informada pelo sistema, inclusive os que aguardam avaliação, estão em análise ou já foram liberados para uso.</p>
@@ -145,11 +225,11 @@
 </section>
 </section>
 <section aria-labelledby="historico-e-navegacao">
-<h3 id="historico-e-navegacao">Como manter o histórico e retomar o menu</h3>
+<h3 id="historico-e-navegacao"><span class="section-number" aria-hidden="true">5.2</span> <span class="section-title">Como manter o histórico e retomar o menu</span></h3>
 <p><strong>Manter a conversa legível.</strong> Preservar o histórico. Após uma resposta, manter o balão do colaborador e o início da próxima mensagem da Aura juntos na área visível. Se o balão do colaborador for maior que o espaço disponível, mostrar seu final junto ao início da resposta. Aplicar em todos os fluxos as regras de <a href="#escolhas-e-respostas-no-historico">registro de escolhas e respostas no histórico</a>. “Voltar aos projetos” reapresenta a lista abaixo.</p>
 <p><strong>Encerrar um fluxo.</strong>  Após o resultado, perguntar “O que você gostaria de fazer agora?” e mostrar os três cartões em outra mensagem. Manter o campo de texto disponível. No produto, reconhecer pedidos como “voltar ao início” ou “menu principal” e acrescentar as opções sem enviar o fluxo interrompido.</p>
 <section aria-labelledby="escolhas-e-respostas-no-historico">
-<h4 id="escolhas-e-respostas-no-historico">Como registrar escolhas e respostas no histórico</h4>
+<h4 id="escolhas-e-respostas-no-historico"><span class="section-number" aria-hidden="true">5.2.1</span> <span class="section-title">Como registrar escolhas e respostas no histórico</span></h4>
 <p><strong>Escolha que avança a conversa.</strong> Assim que a pessoa clicar, recolher as opções daquele turno e mostrar uma única mensagem do colaborador com o título escolhido. Em seguida, apresentar a próxima mensagem da Aura. Essa regra vale na abertura, na retomada e ao concluir qualquer fluxo.</p>
 <p><strong>Exemplo de escolha no chat.</strong> Clicar em “Outro projeto” recolhe aquela lista e registra “Outro projeto” como mensagem do colaborador. O mesmo vale para “Ferramentas disponíveis na empresa”, “Quero criar meu projeto” e “Já encontrei um projeto”.</p>
 <p><strong>Cadastro e licença.</strong> Registrar as escolhas “Editar dados”, “Cadastrar projeto”, “Solicitar licença do Copilot”, “Escolher outras ferramentas” e “Concluir sem pedir licença”. O clique expressa a intenção da pessoa. A Aura confirma o cadastro ou a abertura do pedido em uma mensagem própria, com o código retornado pelo sistema.</p>
@@ -160,7 +240,7 @@
 </section>
 </section>
 <section aria-labelledby="tom-de-voz-e-aplicacao-da-marca">
-<h3 id="tom-de-voz-e-aplicacao-da-marca">Como escrever as mensagens da Aura</h3>
+<h3 id="tom-de-voz-e-aplicacao-da-marca"><span class="section-number" aria-hidden="true">5.3</span> <span class="section-title">Como escrever as mensagens da Aura</span></h3>
 <p><strong>Persona e linguagem.</strong> A Aura representa a área de IA da RD Saúde e orienta pessoas de qualquer área, inclusive iniciantes. Fala em primeira pessoa ao agir, trata o colaborador por “você” e atribui decisões à equipe responsável. Usar “projeto”, “liberação para uso” e “enviar para avaliação” de modo consistente.</p>
 <p><strong>Aplicação da marca.</strong> Amplitude &amp; Potência se traduz em clareza sobre resultados e responsabilidades. Zelo &amp; Autenticidade aparece quando a Aura aproveita o contexto e faz perguntas pertinentes. Pulso &amp; Inteligência pede frases curtas e um próximo passo claro.</p>
 <p><strong>Mensagens de referência.</strong>  No primeiro uso, apresentar a Aura. No retorno, adaptar a saudação ao contexto. Em falha recuperável, dizer “Não consegui enviar seu pedido. Quer que eu tente de novo?”</p>
@@ -169,22 +249,22 @@
 </section>
 </section>
 <section aria-labelledby="status-do-prototipo-da-aura-responde">
-<h2 id="status-do-prototipo-da-aura-responde">O que a prévia simula e o que falta implementar</h2>
+<h2 id="status-do-prototipo-da-aura-responde"><span class="section-number" aria-hidden="true">6</span> <span class="section-title">O que a prévia simula e o que falta implementar</span></h2>
 
 <section aria-labelledby="o-que-esta-simulado">
-<h3 id="o-que-esta-simulado">Cenários disponíveis na prévia</h3>
+<h3 id="o-que-esta-simulado"><span class="section-number" aria-hidden="true">6.1</span> <span class="section-title">Cenários disponíveis na prévia</span></h3>
 <p><strong>Avaliação e Comitê de IA.</strong> A barra de progresso já aparece na avaliação. A prévia simula a reunião para alto risco e a abertura “Projeto liberado pelo Comitê de IA”, com aviso na conversa e no sininho.</p>
 <p>A prévia inclui os cenários de licença reprovada, pergunta fora do escopo, licença ativa com pedido em andamento e retorno com várias novidades.</p>
 
 </section>
 <section aria-labelledby="dados-e-confirmacoes-no-produto">
-<h3 id="dados-e-confirmacoes-no-produto">Dados e confirmações no produto</h3>
+<h3 id="dados-e-confirmacoes-no-produto"><span class="section-number" aria-hidden="true">6.2</span> <span class="section-title">Dados e confirmações no produto</span></h3>
 <p>Na prévia, os projetos, os pedidos de licença e os resultados da avaliação são exemplos. No produto, a Aura consulta os registros da empresa. Por exemplo, depois de receber a confirmação de que um pedido de licença foi aberto, ela mostra o código do pedido na conversa.</p>
 <p>A IA ajuda a entender a ideia, encontrar projetos parecidos e recomendar ferramentas. As regras da RD Saúde definem quais projetos podem seguir para avaliação, quais ferramentas estão disponíveis, quem recebe os avisos e quando um projeto pode ser disponibilizado para uso.</p>
 
 </section>
 <section aria-labelledby="pendencias-para-a-equipe-apos-a-entrega">
-<h3 id="pendencias-para-a-equipe-apos-a-entrega">Pendências para a equipe após a entrega</h3>
+<h3 id="pendencias-para-a-equipe-apos-a-entrega"><span class="section-number" aria-hidden="true">6.3</span> <span class="section-title">Pendências para a equipe após a entrega</span></h3>
 <p>As decisões e integrações da equipe estão reunidas na lista de pendências do guia.</p>
 <p><a href="https://patriciajnn.github.io/aura/guia-de-voz-aura.html#pendencias-equipe-aura" target="_blank" rel="noopener">Consultar a lista de pendências da Aura Responde após a entrega</a></p>
 
