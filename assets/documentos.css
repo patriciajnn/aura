@@ -223,11 +223,22 @@ article .section-number {
   min-width: 0;
 }
 
+article .opening-groups > section {
+  margin-block-start: 1.75rem;
+  padding-inline-start: .5rem;
+  border-inline-start: 0;
+}
+
+article .opening-groups > section + section {
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+}
+
 .opening-example {
-  margin: 0 0 1rem;
-  padding: .85rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: .65rem;
+  margin: 0;
+}
+
+.opening-example + .opening-example {
+  margin-block-start: clamp(1.5rem, 3vw, 2rem);
 }
 
 .opening-example figcaption p {
@@ -244,8 +255,6 @@ article .section-number {
   display: block;
   max-width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
 }
 
 @media print {
