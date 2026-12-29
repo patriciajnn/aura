@@ -1,15 +1,19 @@
 (() => {
   const widget = document.querySelector('.report-chat');
   const launcher = widget.querySelector('.report-chat-launcher');
+  const sidebarTrigger = document.querySelector('[data-report-chat-trigger]');
   const panel = widget.querySelector('.report-chat-panel');
   const frame = widget.querySelector('.report-chat-frame');
   const close = panel.querySelector('.report-chat-close');
   const expand = panel.querySelector('.report-chat-expand');
+  let returnFocus = launcher;
 
-  function openPanel() {
+  function openPanel(trigger = launcher) {
     if (panel.open) return;
+    returnFocus = trigger;
     panel.hidden = false;
     launcher.setAttribute('aria-expanded', 'true');
+    sidebarTrigger.setAttribute('aria-expanded', 'true');
     launcher.hidden = true;
     if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
     panel.show();
@@ -44,8 +48,10 @@
     expand.title = 'Ampliar chat';
     launcher.hidden = false;
     launcher.setAttribute('aria-expanded', 'false');
+    sidebarTrigger.setAttribute('aria-expanded', 'false');
     const sheetClose = widget.closest('dialog:modal')?.querySelector('.directory-sheet.is-open .directory-sheet-close');
-    (sheetClose || launcher).focus({preventScroll: true});
+    const focusTarget = returnFocus.getClientRects().length ? returnFocus : launcher;
+    (sheetClose || focusTarget).focus({preventScroll: true});
     if (wasExpanded) leaveExpandedHistory();
   }
 
@@ -56,7 +62,16 @@
     else closePanel();
   }
 
-  launcher.addEventListener('click', openPanel);
+  launcher.addEventListener('click', () => openPanel());
+  sidebarTrigger.addEventListener('click', () => {
+    let trigger = sidebarTrigger;
+    if (document.documentElement.classList.contains('mobile-navigation-open')) {
+      document.querySelector('#collapse').click();
+      trigger = document.querySelector('.mobile-menu-toggle');
+    }
+    openPanel(trigger);
+    expand.focus({preventScroll: true});
+  });
   const profileMenu = document.querySelector('.user-account-menu');
   const scenarioButtons = [...profileMenu.querySelectorAll('button[data-aura-scenario]')];
   function selectScenario(option) {
